@@ -4,10 +4,11 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { frnge } from '@/lib/config';
+import { headers } from 'next/headers';
 import { contactSettings } from '@/lib/contact-settings';
 
 export async function submitInquiry(data: FormData) {
-  const settings = contactSettings();
+  const settings = contactSettings((await headers()).get('host'));
   const unavailable = { ok: false, message: 'The form is temporarily unavailable. Try again later.' };
   if (settings.mode !== 'mail' && settings.mode !== 'preview') return unavailable;
 
@@ -37,7 +38,8 @@ export async function submitInquiry(data: FormData) {
     });
     if (!verification.ok) return unavailable;
     const check = await verification.json();
-    if (check.success !== true || (settings.mode === 'mail' && check.action !== 'contact')) return challengeFailed;
+    if (check.success !== true || (settings.mode === 'mail' &&
+        (check.action !== 'contact' || !['frn.ge', 'www.frn.ge'].includes(check.hostname)))) return challengeFailed;
 
     // Preserve the same delivery key when a visitor retries after a lost response.
     const key = createHash('sha256').update(JSON.stringify([id, email, message])).digest('hex');

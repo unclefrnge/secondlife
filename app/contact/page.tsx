@@ -1,4 +1,5 @@
 import { frnge, siteMetadata } from '@/lib/config';
+import { headers } from 'next/headers';
 import { contactSettings } from '@/lib/contact-settings';
 import shell from '../home.module.css';
 import styles from './contact.module.css';
@@ -10,7 +11,7 @@ export const metadata = { title: 'contact · FRNGE' };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ submitted?: string }> }) {
   const { submitted } = await searchParams;
-  const settings = contactSettings();
+  const settings = contactSettings((await headers()).get('host'));
   return (
     <main className={shell.page}>
       <div className={shell.window}>

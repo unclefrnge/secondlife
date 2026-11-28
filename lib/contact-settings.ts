@@ -1,7 +1,8 @@
 // Read settings only on the server. The page passes the public widget key to the form.
-export function contactSettings() {
+export function contactSettings(host: string | null) {
   const previewInbox = process.env.CONTACT_PREVIEW_INBOX;
-  if (previewInbox && !process.env.VERCEL) {
+  if (previewInbox && !process.env.VERCEL && process.env.NODE_ENV === 'development' &&
+      /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host ?? '')) {
     return {
       mode: 'preview' as const,
       directory: previewInbox,
