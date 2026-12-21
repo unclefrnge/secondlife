@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { paintWallpaper, type Wallpaper } from './wallpapers';
 import styles from './welcome-window.module.css';
 
-export function WallpaperCanvas({ scene, running, className = styles.wallpaper }: { scene: Wallpaper; running: boolean; className?: string }) {
+export function WallpaperCanvas({ scene, running, brightness = 100, speed = 'normal', className = styles.wallpaper }: { scene: Wallpaper; running: boolean; brightness?: number; speed?: 'slow' | 'normal'; className?: string }) {
   const surface = useRef<HTMLCanvasElement>(null);
   const frame = useRef(0);
   useEffect(() => {
@@ -23,7 +23,7 @@ export function WallpaperCanvas({ scene, running, className = styles.wallpaper }
     const sync = () => {
       window.clearInterval(timer);
       if (running && !motion.matches && !document.hidden) {
-        timer = window.setInterval(() => { frame.current = (frame.current + 1) % 192; paint(); }, 125);
+        timer = window.setInterval(() => { frame.current = (frame.current + 1) % 192; paint(); }, speed === 'slow' ? 250 : 125);
       }
     };
     const observer = new ResizeObserver(resize);
@@ -38,6 +38,6 @@ export function WallpaperCanvas({ scene, running, className = styles.wallpaper }
       motion.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [scene, running]);
-  return <canvas className={className} ref={surface} aria-hidden="true" />;
+  }, [scene, running, speed]);
+  return <canvas style={{ filter: `brightness(${brightness}%)` }} className={className} ref={surface} aria-hidden="true" />;
 }

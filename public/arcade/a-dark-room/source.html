@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Dark Room · Source and licence</title>
+  <style>
+    @font-face { font-family: Chamber; src: url('/fonts/IBMPlexSans-Regular.woff2') format('woff2'); }
+    @font-face { font-family: Pixel; src: url('/fonts/GeistPixel-Square.woff2') format('woff2'); }
+    body { max-width: 37rem; margin: 2rem auto; padding: 0 1rem; color: #e5e8dc; background: #191e17; font: 1rem/1.5 Chamber, sans-serif; }
+    h1 { margin: .65rem 0; font: 2rem/1.2 Pixel, sans-serif; } h2 { margin-top: 1.6rem; font: 1.2rem/1.3 Pixel, sans-serif; }
+    a { color: #cbdbaf; } li { margin-block: .45rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="img/doublespeak.svg" alt="" width="42" height="33">
+    <h1>A Dark Room</h1>
+    <p>A minimalist text adventure by Michael Townsend and the <a href="https://www.doublespeakgames.com/">Doublespeak Games</a> contributors.</p>
+    <p>The browser game and its ChamberOS modifications are available under the
+      <a href="LICENSE.md">Mozilla Public License 2.0</a>. The base for this version is
+      <a href="https://github.com/doublespeakgames/adarkroom/tree/1fada4620b6c66bd07bf15a3f1eb8223df8bc1d7">Doublespeak’s repository at 1fada46</a>.</p>
+    <h2>Local source files</h2>
+    <ul>
+      <li><a href="index.html" download>Download the game’s HTML</a></li>
+      <li><a href="css/chamber.css">ChamberOS stylesheet</a> and <a href="script/layout.js">window layout</a></li>
+      <li><a href="script/engine.js">Game engine and saves</a></li>
+      <li><a href="script/header.js">Location buttons</a> and <a href="script/room.js">room titles</a></li>
+      <li>Location transitions in <a href="script/path.js">Path</a>, <a href="script/world.js">World</a>, <a href="script/ship.js">Ship</a> and <a href="script/space.js">Space</a></li>
+      <li><a href="script/Button.js">Button controls</a> and <a href="script/events.js">event dialogs</a></li>
+      <li><a href="script/audio.js">Game audio</a></li>
+      <li><a href="../session.js">ChamberOS window and sound integration</a></li>
+    </ul>
+  </main>
+</body>
+</html>

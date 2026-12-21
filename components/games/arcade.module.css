@@ -1,0 +1,37 @@
+.library, .game {
+  display: flex; flex: 1; flex-direction: column; min-height: 0;
+  color: #e5e8dc; background: #191e17; font-family: var(--font-sans);
+}
+.library { container-type: inline-size; }
+.library ul {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 7.5rem)); align-content: start;
+  gap: .75rem .5rem; flex: 1; min-height: 0; overflow: auto;
+  margin: 0; padding: 1rem .75rem; list-style: none;
+}
+.library li :is(a, button) {
+  display: grid; justify-items: center; align-content: start; gap: .45rem;
+  width: 100%; padding: .5rem .125rem; cursor: pointer;
+  text-align: center; font: 400 .94rem/1.25 var(--font-identity);
+}
+.library li img { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; }
+.library li span { max-width: 100%; padding: 2px 4px; overflow-wrap: anywhere; }
+.library li :is(a, button):is(:hover, :focus-visible) span { color: #192218; background: var(--accent); }
+@container (max-width: 31rem) {
+  .library ul { grid-template-columns: repeat(2, minmax(0, 7.5rem)); }
+}
+.game footer :is(a, button):hover { background: #2c3727; }
+.library footer, .game footer { padding: 0 .8rem; background: #20271d; border-top: 1px solid #424c3c; color: #c2ccb9; font-size: .8rem; }
+.library footer { padding-block: .5rem; }
+.game { position: relative; }
+.game iframe { display: block; width: 100%; min-height: 0; flex: 1; border: 0; background: #161c14; }
+.game[data-active='false'] iframe { pointer-events: none; }
+.game footer { position: absolute; inset: auto 0 0; height: 45px; box-sizing: border-box; pointer-events: none;
+  background: transparent; border-color: transparent; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-inline: .55rem; }
+.game footer :is(a, button) { pointer-events: auto; display: inline-flex; align-items: center; gap: .4rem; padding: 0 .35rem; min-height: 40px; }
+.game footer a { gap: .55rem; text-decoration: none; }
+.game footer a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+.game footer:has(.speaker) { background: #20271d; border-color: #424c3c; }
+.game footer .speaker { justify-content: center; width: 44px; min-height: 44px; flex: none; cursor: pointer; }
+.speaker[aria-pressed=true] { color: #e0efc4; }
+.library :is(a, button):focus-visible, .game footer :focus-visible { outline: 2px solid #bfd296; outline-offset: -2px; }
+@media (pointer: coarse) { .game footer :is(a, button) { min-height: 44px; } }

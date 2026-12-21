@@ -10,6 +10,14 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Chamber Pixel';
+  src: url('/fonts/ChamberPixelLatin-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0100-017F,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF,U+FFFD;
+}
 
 @font-face {
   font-family: 'Chamber GothicByte';
@@ -26,6 +34,14 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Chamber Sans';
+  src: url('/fonts/ChamberSansLatin-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0100-017F,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF,U+FFFD;
+}
 
 @font-face {
   font-family: 'Chamber Sans';
@@ -34,6 +50,14 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Chamber Sans';
+  src: url('/fonts/ChamberSansLatin-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0100-017F,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF,U+FFFD;
+}
 
 @font-face {
   font-family: 'Chamber Sans';
@@ -41,6 +65,14 @@
   font-weight: 400;
   font-style: italic;
   font-display: swap;
+}
+@font-face {
+  font-family: 'Chamber Sans';
+  src: url('/fonts/ChamberSansLatin-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0100-017F,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF,U+FFFD;
 }
 
 @layer utilities {
@@ -75,6 +107,7 @@
 }
 
 :root {
+  --paper: #e5e8dc;
   --color-bg: #0b0b0c;
   --color-surface: #111113;
   --color-text: #f3f1ea;
@@ -121,164 +154,6 @@ a {
 
 ::selection {
   background: rgba(242, 242, 240, 0.2);
-}
-
-@media (max-width: 767px) {
-  .chamber-desktop {
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-    padding-top: calc(2.5rem + env(safe-area-inset-top, 0px));
-    padding-left: env(safe-area-inset-left, 0px);
-    padding-right: env(safe-area-inset-right, 0px);
-  }
-
-  .chamber-topbar {
-    height: calc(2.5rem + env(safe-area-inset-top, 0px));
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-left: env(safe-area-inset-left, 0px);
-    padding-right: env(safe-area-inset-right, 0px);
-  }
-
-  .chamber-workspace-layout {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-    height: auto;
-    padding-top: 0;
-  }
-
-  .chamber-workspace {
-    flex: 1;
-    min-height: 0;
-    height: auto;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding-bottom: 0.75rem;
-  }
-
-  .chamber-taskbar {
-    position: relative;
-    flex-shrink: 0;
-    max-height: 30dvh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  .chamber-taskbar button {
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-}
-
-@keyframes window-pop {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.985);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-.animate-window-pop {
-  animation: window-pop 180ms var(--ease-calm);
-}
-
-@keyframes chamber-window-minimise {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1, 1);
-    clip-path: inset(0 0 0 0);
-  }
-
-  42% {
-    opacity: 0.88;
-    transform: translate3d(0, 16vh, 0) scale(0.78, 0.54);
-    clip-path: inset(8% 3% 8% 3%);
-  }
-
-  74% {
-    opacity: 0.55;
-    transform: translate3d(var(--chamber-minimise-x, 0px), calc(var(--chamber-minimise-y, 70vh) - 12vh), 0) scale(0.38, 0.16);
-    clip-path: inset(24% 6% 24% 6%);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--chamber-minimise-x, 0px), var(--chamber-minimise-y, 70vh), 0) scale(0.08, 0.025);
-    clip-path: inset(46% 8% 46% 8%);
-  }
-}
-
-@keyframes chamber-task-tile-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(7px) scale(0.7);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.chamber-window-minimising {
-  pointer-events: none !important;
-  transform-origin: 50% 100%;
-  animation: chamber-window-minimise 280ms steps(6, end) forwards !important;
-  will-change: transform, opacity, clip-path;
-}
-
-.chamber-task-tile {
-  animation: chamber-task-tile-arrive 150ms steps(3, end);
-}
-
-@keyframes chamber-logo-trace {
-  from {
-    stroke-dashoffset: 210;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes chamber-logo-pulse {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(0.92);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.chamber-logo-path {
-  stroke-dasharray: 210;
-  stroke-dashoffset: 210;
-  animation: chamber-logo-trace 1000ms ease-out forwards;
-}
-
-.chamber-logo-delay {
-  animation-delay: 120ms;
-}
-
-.chamber-logo-delay-2 {
-  animation-delay: 240ms;
-}
-
-.chamber-logo-dot {
-  animation: chamber-logo-pulse 1200ms ease-in-out infinite;
-  transform-origin: center;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { chooseGrocerScene, grocerProgress, TILL_SLIP } from '@/lib/grocer-quest';
+import { readShift, workShift, type ShiftAction } from '@/lib/grocer-shift';
 import { closeGate, deliveredFiles, emptyWorld, gateProgress, gateStage, HANDOVER_FILE, INTERCOM_KEY, nextGateUpdate, readHandover, readWorld, replyToGate, type ClosingChoice, type ReplyChoice, type WorldSave } from '@/lib/intercom';
 
 export function useChamberWorld() {
@@ -88,6 +89,8 @@ export function useChamberWorld() {
   if (grocer.hasSlip) deliveredFileIds.push(TILL_SLIP);
   return {
     ready, durable, stage, progress: gateProgress(save), deliveredFileIds, grocer,
+    shift: readShift(save),
+    takeTillAction: (turn: number, action: ShiftAction) => persist(current => workShift(current, turn, action)),
     visitGrocer: (next: Parameters<typeof chooseGrocerScene>[1]) => persist(current => chooseGrocerScene(current, next)),
     reply: (choice: ReplyChoice) => persist((current, time) => replyToGate(current, choice, time)),
     close: (choice: ClosingChoice) => persist((current, time) => closeGate(current, choice, time)),

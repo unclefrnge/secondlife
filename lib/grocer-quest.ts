@@ -15,7 +15,7 @@ export const grocerScenes: Record<SceneId, Scene> = {
   },
   card: {
     title: 'track one',
-    text: 'There’s one recording on the card. Two till beeps, a shopping trolley with a bad wheel, then two more beeps. Someone in the queue leans in. “Sorry, whose mix is this?”',
+    text: 'Two till beeps, a trolley squeak, two more beeps. Ghost holds his phone to the grille. “Start that again? I’m doing Gogo’s playlist.” On the recording you can hear the same shutter coming down.',
     choices: [['open the file details', 'properties'], ['find the trolley', 'trolley']]
   },
   bread: {
@@ -25,7 +25,7 @@ export const grocerScenes: Record<SceneId, Scene> = {
   },
   properties: {
     title: '06:12 on Tuesday',
-    text: 'The file was made before the shop opened. The cashier remembers that morning. She was holding the microphone while somebody fetched a longer lead. She is still waiting for her headphones back.',
+    text: 'The file says 06:12 on Tuesday. In the comments Knight wrote “borrowed long lead”. The cashier squints at the next field. “Did he write who borrowed my headphones? Those cost more.”',
     choices: [['borrow the shop headphones', 'listening'], ['follow the lead to the bakery', 'bakery-door']]
   },
   trolley: {
@@ -40,7 +40,7 @@ export const grocerScenes: Record<SceneId, Scene> = {
   },
   returns: {
     title: 'customer returns',
-    text: 'The cashier turns her stool round. You go to the other side of the counter. “Morning again.” She lays the card and both loaves on a tea towel and gets out the book.',
+    text: 'The cashier turns her stool round and opens the returns book at Maria’s report on PJ. There’s a loaf under his arm in the CCTV still. “Ag, that’s withdrawals.” She turns the book over. Returns start at the back.',
     choices: [['look up the original order', 'shift-book'], ['see if rehearsal needs the bread', 'practice']]
   },
   listening: {
@@ -93,11 +93,11 @@ export const grocerScenes: Record<SceneId, Scene> = {
   },
   'track-id': {
     title: 'bakery_final_final.wav',
-    text: 'You read the name off the screen. Three people write it down. The cashier draws a little star beside the second loaf on your slip. “That one’s the single.”'
+    text: 'Ghost writes bakery_final_final.wav on his shopping list. Knight asks for a clean copy. The baker looks at the flour in the card slot. “How clean?”'
   },
   'side-b': {
     title: 'closing time',
-    text: 'After a minute the squeaky wheel stops. A voice very close to the microphone says, “Is that still on?” A man buying a single tomato starts the applause.'
+    text: 'Ghost plays the whole take. Right at the end, a voice asks how much for half a litre of vinegar. “Ninety-seven rand,” says the cashier, in perfect time with herself.'
   },
   rehearsal: {
     title: 'catering',

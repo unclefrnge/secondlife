@@ -1,0 +1,59 @@
+@property --chamber-boot-fill {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 100%;
+}
+
+@property --chamber-boot-logo-opacity {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  background: #1a2017;
+}
+
+.logo {
+  max-width: min(46.4vw, 43.2svh);
+  opacity: var(--chamber-boot-logo-opacity);
+}
+
+.track {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(2.5rem, 15svh, 10rem));
+  margin-inline: auto;
+  width: min(37vw, 11.25rem);
+  height: 5px;
+  border-radius: 999px;
+  color: var(--paper);
+  background-color: #495244;
+}
+
+.track::before {
+  content: '';
+  display: block;
+  width: var(--chamber-boot-fill);
+  height: 100%;
+  border-radius: inherit;
+  background-color: currentColor;
+}
+
+@media (forced-colors: active) {
+  .track {
+    forced-color-adjust: none;
+    color: CanvasText;
+    background-color: GrayText;
+  }
+}
+
+@media print {
+  .screen { display: none; }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ChamberOS · player study</title>
+  <link rel="stylesheet" href="study.css">
+  <script defer src="runtime.js"></script>
+</head>
+<body>
+  <canvas id="wallpaper" aria-hidden="true"></canvas>
+  <header class="system"><span class="wordmark"><i aria-hidden="true"></i> ChamberOS</span><span>player study</span></header>
+  <main>
+    <section class="window files" aria-labelledby="files-title">
+      <header class="bar"><h1 id="files-title"><span class="folder-icon" aria-hidden="true"></span> files</h1><button id="restore" hidden>show player</button></header>
+      <nav class="path" aria-label="Folder path"><button id="root">releases</button><span id="crumb"></span></nav>
+      <div class="files-heading"><h2 id="folder-name"></h2><span id="folder-info"></span></div>
+      <ul id="entries"></ul>
+      <footer class="files-foot"><button id="pick">open local audio…</button><input id="local" type="file" accept="audio/*,.flac,.m4a,.mp3,.wav,.ogg,.opus,.aiff" multiple hidden></footer>
+    </section>
+    <section id="player" class="window player" aria-labelledby="player-title" hidden>
+      <header class="bar"><h2 id="player-title" tabindex="-1"><span class="player-icon" aria-hidden="true"></span> player</h2><div class="win-actions"><button id="min" aria-label="Minimise player" title="Minimise player">−</button><button id="close" aria-label="Close player and stop" title="Close player and stop">×</button></div></header>
+      <div class="inner">
+        <div id="chamber">
+          <div class="display">
+            <div class="display-line"><span id="release"></span><span id="position"></span></div>
+            <h3 id="track"></h3>
+            <div class="timing"><div><span id="elapsed">0:00</span> <span id="total"></span></div><span id="state"></span></div>
+          </div>
+          <media-controller id="deck" audio nohotkeys><audio id="audio" slot="media" preload="metadata" playsinline></audio></media-controller>
+          <media-time-range mediacontroller="deck"></media-time-range>
+          <div class="transport">
+            <div class="buttons">
+              <button id="prev" aria-label="Previous track" title="Previous track"><span class="prev-glyph" aria-hidden="true"></span></button>
+              <media-play-button mediacontroller="deck"><span slot="play">▶ <span>play</span></span><span slot="pause">Ⅱ <span>pause</span></span></media-play-button>
+              <button id="next" aria-label="Next track" title="Next track"><span class="next-glyph" aria-hidden="true"></span></button>
+            </div>
+            <div class="level"><media-mute-button mediacontroller="deck"></media-mute-button><media-volume-range mediacontroller="deck"></media-volume-range></div>
+          </div>
+        </div>
+        <div id="classic" hidden><media-theme-winamp id="winamp"></media-theme-winamp><p id="classic-track"></p></div>
+        <p id="notice" role="status" hidden></p>
+        <details id="queue"><summary>release queue <span id="queue-count"></span></summary><ol id="queue-list"></ol></details>
+      </div>
+      <footer class="face"><label for="skin">player skin</label><select id="skin"><option value="chamber">ChamberOS</option><option value="classic">Winamp</option></select></footer>
+    </section>
+  </main>
+</body>
+</html>

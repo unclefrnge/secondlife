@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html itemscope itemtype="https://schema.org/CreativeWork">
+<head>
+	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<!--  
+		A Dark Room (v1.4)
+		==================
+		
+		A minimalist text adventure by Michael Townsend and all his friends.
+		Inspired by Candy Box (https://candybox2.github.io/candybox)
+		Contribute on GitHub! (https://github.com/doublespeakgames/adarkroom/)
+	-->
+	<title>A Dark Room</title>
+	<meta itemprop="description" name="description" property="og:description" content="A minimalist text adventure">
+	<meta itemprop="image" property="og:image" content="img/adr.png" />
+	<meta itemprop="name" property="og:title" content="A Dark Room" />
+	<link rel="shortcut icon" href="favicon.ico" />
+	<link rel="image_src" href="img/adr.png" />
+	<script src="../session.js"></script>
+	<script src="bundles/libraries.js"></script>
+	
+	
+	<script>
+		var lang = new URLSearchParams(location.search).get('lang');
+		// if a language different than english requested, load all translations
+		if(Object.hasOwn(langs, lang) && lang != 'en'){
+			document.write('<script src="lang/'+lang+'/strings.js"><\/script>');
+			document.write('<link rel="stylesheet" type="text/css" href="lang/'+lang+'/main.css" \/>');
+		}
+	</script>
+	
+	<script src="bundles/game.js"></script>
+	
+	<script type='text/javascript'>
+		var oldIE = false;
+	</script>
+	<!--[if lt IE 9]> 
+		<script type="text/javascript">oldIE = true;</script> 
+	<![endif]-->
+	
+	<link rel="stylesheet" type="text/css" href="css/main.css" />
+	<link rel="stylesheet" type="text/css" href="css/room.css" />
+	<link rel="stylesheet" type="text/css" href="css/outside.css" />
+	<link rel="stylesheet" type="text/css" href="css/path.css" />
+	<link rel="stylesheet" type="text/css" href="css/world.css" />
+	<link rel="stylesheet" type="text/css" href="css/ship.css" />
+  <link rel="stylesheet" type="text/css" href="css/space.css" />
+  <link rel="stylesheet" type="text/css" href="css/fabricator.css" />
+	
+	<link rel="stylesheet" href="css/chamber.css" />
+<link rel="stylesheet" href="../session.css">
+</head>
+<body>
+	<div id="wrapper">
+		<div id="content">
+			<div class="boardSurface">
+			<div id="outerSlider">
+				<div id="main">
+					<div id="header"></div>
+					<select id="locationSelect" aria-label="Current location"></select>
+				</div>
+			</div>
+			</div>
+		</div>
+  </div>
+  <footer class="gameTools">
+    <span id="saveNotify"><script>document.write(_("saved."));</script></span>
+    <button class="menuBtn hyper" type="button" aria-pressed="false" title="Double speed">2× speed</button>
+    <button class="menuBtn optionsKey" type="button" popovertarget="gameOptions">Options</button>
+    <div id="gameOptions" class="menu" popover></div>
+  </footer>
+</body>
+</html>

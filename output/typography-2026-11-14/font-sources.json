@@ -1,0 +1,23 @@
+[
+  {
+    "key": "plex",
+    "repo": "IBM/plex",
+    "commit": "bc6a7e4b37634eb79785d59781893db63ee3edcb",
+    "file": "packages/plex-sans/fonts/complete/woff2/IBMPlexSans-Regular.woff2",
+    "license": "LICENSE.txt"
+  },
+  {
+    "key": "departure",
+    "repo": "rektdeckard/departure-mono",
+    "commit": "75152a3f1e6dacdd248a6c397c97dbf27e33eea0",
+    "file": "public/assets/DepartureMono-Regular.woff2",
+    "license": "public/assets/LICENSE"
+  },
+  {
+    "key": "geist-pixel",
+    "repo": "vercel/geist-font",
+    "commit": "ef2597cfc42f4797676df105517ccc0a1cfa6569",
+    "file": "fonts/GeistPixel/webfonts/GeistPixel-Square.woff2",
+    "license": "OFL.txt"
+  }
+]

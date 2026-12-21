@@ -1,101 +1,65 @@
-# PROJECT_CONTEXT
+# FRNGE / ChamberOS development handoff
 
-## One-liner
-Second Life is a Next.js web app that presents a stylized ChamberOS desktop with an embedded Winamp-style player and a built-in text quest.
+## Start here
 
-## Current state
-### Works
-- Boot -> login -> desktop flow on `/` with local session persistence for the Knight profile.
-- Desktop-style window manager: open, focus, drag (desktop), minimise, close, and restore windows.
-- Core app windows are wired: Chamber Text Quest, Listen, Support, Steal, and utility windows.
-- Listen now renders an embedded Winamp-style media player directly in the `listen` window.
-- Legacy listening routes (`/chapters`, `/appendix`) redirect to `/`.
-- Mobile window behavior now renders app windows as an overlay layer with internal window scrolling.
+This is Francois Maritz’s personal artist website, with Second Life (his debut album) as its central project. The visitor arrives at a useful music/contact link hub inside ChamberOS and can optionally explore a desktop containing his actual work, music and Chamber stories. Keep that immediate purpose clear as the fictional world deepens. Francois will supply fuller album material and meaning.
 
-### Partial
-- Download signup is simulated in-app (`submitPlaceholder`) rather than integrated with a real provider.
-- Several outbound URLs are placeholders in config and need production values.
+This branch captures the working desktop from this Mac as of 21 December 2026, including the 5 December till research. The base is `0333f447866378b85f6fae2a10c27c3b1fa7f84a` on `main`, verified on frn.ge on 28 November with the framework and security patches. The branch is for continued development and review. Production release decisions are separate. The earlier Knight resident experience is preserved in `codex/chamberos-resident-alpha`. Historical `codex/r2-library-winamp` research predates the current player.
 
-### Not started
-- No backend/API layer in this repo for auth, subscriptions, or persistence beyond browser storage.
+## Open it on another Mac
 
-## Product intent
-- Target user: listeners/fans entering a narrative album experience rather than a plain music link page.
-- Core problem: provide a coherent, immersive playback and discovery UI that keeps users inside the project world.
-- Non-goals:
-  - Traditional account system or multi-user backend.
-  - Generic CMS/admin panel.
-  - Full operating-system simulation beyond the product experience.
+Use Node 24 (24.13.0 was used on this Mac), npm, and Git. For a fresh checkout:
 
-## Tech stack and architecture
-- Framework: Next.js 14 App Router with React 18 and TypeScript.
-- Styling/UI: Tailwind CSS with CSS variable theme tokens in `app/globals.css`; Radix primitives for dialog/dropdown/separator/toggle.
-- State model:
-  - Local React state drives runtime UI (desktop windows, focus, drag, login stage).
-  - Browser `localStorage` persists key progress/session data for desktop and text quest.
-- Desktop architecture:
-  - `app/page.tsx` is the orchestration layer for system stages, workspace sizing, shortcuts, and window actions.
-  - `lib/windowStore.ts` defines `AppId`, `ChamberWindow`, window metadata, and pure window state transitions.
-  - `components/windows/WindowManager.tsx` maps visible windows to app content and controls modal dialogs.
-  - `components/windows/OSWindow.tsx` renders platform-specific window shells (desktop draggable vs mobile full-height panel).
-- Configuration/content:
-  - `lib/config.ts` is the single config source for project metadata, tracks, links, and download settings.
+```sh
+git clone --branch codex/frnge-development-2026-12-21 https://github.com/unclefrnge/secondlife.git frnge-development
+cd frnge-development
+npm ci
+npm run dev
+```
 
-## Key decisions (with reasons)
-- Keep all major experience state client-side with local storage fallback/persistence to avoid backend dependency for MVP.
-- Use a faux desktop/window model on `/` to unify album navigation, utility links, and text quest in one interaction language.
-- Centralize window contracts and transitions in `lib/windowStore.ts` to keep window behavior predictable and testable.
-- Keep product links/content in `lib/config.ts` so release updates do not require component rewrites.
-- Split mobile and desktop window shells in `OSWindow` because interaction constraints differ (touch scrolling vs drag/move windows).
+Open `http://localhost:3000`. Open that folder in ChatGPT/Codex on the other Mac. If you already have a clone with local changes, create a separate checkout or worktree to keep those changes safe. Keep both machines on the development branch and commit/push before moving between them, then pull before new edits.
 
-## Interfaces/state/contracts
-- Window identity and routing:
-  - `AppId` in `lib/windowStore.ts` is the canonical list of openable app windows.
-- Window state contract:
-  - `ChamberWindow` in `lib/windowStore.ts` (`id`, `appId`, `title`, `zIndex`, `isMinimised`, `x`, `y`, `width`, `height`).
-- Window transitions:
-  - `createWindow`, `focusWindow`, `minimiseWindow`, `restoreWindow`, `closeWindow`, `bringAllToFront` in `lib/windowStore.ts`.
-- Mobile breakpoint contract:
-  - `useIsMobile` in `lib/hooks/use-is-mobile.ts` uses `(max-width: 767px)`.
+The application uses Next.js 16.4.6 App Router, React 18.3.1, TypeScript, Tailwind, Radix, Media Chrome and local data. Read `AGENTS.md` and the relevant installed Next.js documentation before implementation. The lockfile pins dependencies. No secrets are needed for the ordinary desktop and games.
 
-## Running the project
-- Requirements: Node.js (README recommends 18.18+).
-- Install: `npm install`
-- Dev server: `npm run dev`
-- Typecheck: `npm run typecheck`
-- Lint: `npm run lint`
-- Production build: `npm run build` then `npm run start`
-- Environment variables:
-  - None required by current code paths.
+## Where development stands
 
-## Current priorities
-### Now
-- Stabilize mobile UX for ChamberOS windows and verify behavior across iOS Safari viewport/footer constraints.
-- Replace placeholder download/steal URLs with production destinations.
+| Area | Current implementation |
+| --- | --- |
+| Welcome | `/` boots briefly into a public link hub. ALSO leads into Spotify, Bandcamp, Apple Music and SoundCloud, plus Contact, community and desktop folders. Phone links get priority and use available height. `lib/home-links.ts`, `components/welcome/WelcomeContent.tsx`, `app/home.module.css`. |
+| Desktop | The `(desk)` route group shares `app/work/PublicDesktop.tsx`. Files has independent folder tabs and histories for Welcome, Selected work, Releases & radio, Press, and Games. Direct links, focus, minimisation and window positions work within the public shell. `/desktop` redirects home. `app/work/folder-tabs.ts`, `FolderExplorer.tsx`, `PortfolioFrame.tsx`, `components/welcome/PublicDesktopChrome.tsx`. |
+| Identity and type | Official ChamberOS rings/stacked/horizontal/wordmark artwork in `public/brand/chamberos`. About uses the wordmark. New Pixel typography uses Geist Pixel Square/IBM Plex Sans with GothicByte for occasional story headings. Local font subsets keep full fallbacks. `docs/TYPOGRAPHY.md`, `docs/CREATIVE-DIRECTION.md`, `public/fonts/README.md`. |
+| Portfolio | Sourced film, fashion, radio, release and press records with album/recording credits. `lib/work-folders.ts`, `app/work/directory.ts`, `docs/FRNGE-WORK.md`. |
+| Music | `/music` opens the CH4MB3R Player library, with releases, credits, track versions, queue, shuffle/repeat, provider playback and minimised dock. Files and calendar share the same player. `app/work/Library.tsx`, provider components, `lib/music-catalogue.ts`, `lib/listening-queue.ts`, `content/music/` and `components/player/`. |
+| Settings and clock | Persistent wallpaper, motion, sound and system preferences; fictional device signals; a release/radio calendar sourcing catalogue and published JSON entries from `content/releases`. `components/welcome/SystemSettings.tsx`, `components/calendar`, `lib/calendar-catalogue.ts`, `lib/hooks/use-desk-preferences.ts`. `scripts/release-editor.html` and `.pages.yml` author entries. |
+| Games | Games contains Gogo’s Grocer (till.ch), Paku Paku and A Dark Room. The latter two use licensed bundled sources and isolated frames with scoped saves, muted/hidden handling and cleanup. Dwarfs and Backcountry were rejected. `components/games`, `lib/desktop-games.ts`, `lib/arcade-storage.ts`, `public/arcade/SOURCES.md`. |
+| Till and lore | Current playable relief shift and original story, portraits, physical keys and printable earned slip. `lib/grocer-quest.ts`, `lib/grocer-shift.ts`, `components/games/Till.tsx`, `TillMachine.tsx`. The December first-shift proposal is still exploratory. |
+| Other routes | `/chamber-text-quest` is the separate parser game. `/chapters` and `/appendix` redirect home. `/download` has a placeholder signup and download URLs. `/contact` and `/privacy` remain available. |
 
-### Next
-- Integrate real newsletter/signup flow for `/download` and handle success/error states from provider APIs.
-- Tighten route-level QA for window navigation and persistence across `/`, `/download`, and `/chamber-text-quest`.
+## Read these for continuity
 
-### Later
-- Add automated tests around window state transitions and critical route state persistence.
-- Consider extracting large page orchestrators into smaller feature modules for maintainability.
+- [Creative direction](docs/CREATIVE-DIRECTION.md) records Francois’s approved visual and product decisions, plus dated proposals. Follow the most recent confirmed direction where older experiments conflict.
+- [Lore and continuity](docs/LORE.md) and [Chamber Times source index](docs/CHAMBER-SOURCES.md) explain the actual world, sourced records and fictional additions. Read before adding Chamber content or desktop story consequences. Recheck primary entries for new lore.
+- [Till art direction](docs/TILL-ART-DIRECTION.md) gives the approved PJ and Sister Crumb drawings, palette, grid and required in-game checks. Keep the portraits specific to Chamber.
+- [Music library and sharing research](docs/MEDIA-SHARING-RESEARCH.md) covers the currently shipped-in-branch catalogue and playback design, plus historical player and hosting experiments.
+- [Portfolio and credits](docs/FRNGE-WORK.md) holds published source links. Preserve track-version and collaboration distinctions.
+- [Typography](docs/TYPOGRAPHY.md) and [design preferences](docs/DESIGN-PREFERENCES.md) capture the owner’s design choices. Historical comparison specimens and audit screenshots are in `output/` and `docs/images/`; date them when referring to them.
 
-## Known issues and constraints
-- `app/download/page.tsx` uses `submitPlaceholder` and does not call a real provider.
-- `lib/config.ts` includes `example.com` placeholder URLs for download and some steal/support endpoints.
-- `app/layout.tsx` metadata base URL is set to `https://second-life.example.com` and should match real deployment domain.
-- Experience persistence is browser-local; state does not sync across devices/browsers.
+## Prior decisions to preserve
 
-## Change log (significant only)
-- 2026-02-21: Replaced guided/direct listening flow with a single embedded Winamp-style player in the ChamberOS Listen window.
-  - Behavior change: `listen` window now hosts the player directly instead of linking to mode routes.
-  - Behavior change: `/chapters` and `/appendix` now redirect to `/`.
-  - Cleanup: removed guided/direct components and local listening-progress hook/state modules.
-- 2026-02-21: Adjusted Listen window chrome so the player is the primary visible surface.
-  - Behavior change: removed window-body padding for `listen` so the Winamp UI sits flush (no extra “contained box” spacing).
-  - Behavior change: updated default Listen window size to better match the player dimensions.
-- 2026-02-21: Fixed mobile window rendering behavior in ChamberOS so opened windows no longer get pushed below the icon grid.
-  - Behavior change: mobile window layer is now an absolute overlay container with touch scrolling.
-  - Behavior change: mobile window body now fills available height and scrolls internally.
-  - Stable references: `components/windows/WindowManager.tsx` (`WindowManager`), `components/windows/OSWindow.tsx` (`OSWindow`).
+Prioritise the first-time visitor’s latest release, listening and contact links, with breathing room and purposeful type. Keep the desktop optional and its controls truthful. Use the existing system window language, restrained decoration, and official logo variants. Keep the player active during minimise and folder navigation; close stops playback. Preserve approved game choices, original save formats and earned files. Browser-local saves and preferences are per origin/browser, so they will not follow a Git checkout to another Mac. Preserve unknown save versions and existing IDs including `gogos-till-01`, `till-slip.txt`, and `chamber.adr.save`.
+
+The 5 December till research is a proposed 5–10 minute first shift at Gogo’s after a successful interview, with understandable customer needs and grounded introductions to the Chamber world. Francois asked to gently introduce obscurity, deepen relationships and move beyond repeated bread references. The latest continuous-afternoon timeline draws on music, technology, errands and relationships; it is a candidate for discussion, with no approved script or implemented replacement. Preserve the current relief shift and original toils until implementation is requested. Fake advertisements and a LimeWire-like story encounter remain earlier future ideas. See the most recent dated sections of the lore and creative-direction documents.
+
+## Local configuration and public repository boundaries
+
+The GitHub repository is public. Keep credentials, embargoed releases, private media, personal browser state and private audit details outside Git. The optional local preview files `public/preview-audio/brown-tint.mp3` and `entourage-of-digital-messages.mp3` are excluded from Git. If you have permission to use those recordings, copy them separately and configure the public audio URL overrides in your local `.env.local` (`NEXT_PUBLIC_BROWN_TINT_AUDIO_URL`, `NEXT_PUBLIC_ENTOURAGE_AUDIO_URL`); these are optional and are exposed to the browser. Without them the catalogue uses its provider playback. The Baauer remix uses `app/api/music/baauer/route.ts` to resolve its expiring published Bandcamp stream at playback time. Do not store expiring signed CDN URLs in Git.
+
+Contact production uses FormSubmit with hosted CAPTCHA. Alternative Resend/Turnstile needs server-side environment configuration (see README); local contact rehearsal uses a private inbox outside this checkout. Optional Iframely import expects `IFRAMELY_URL` or a local server. No real newsletter backend, multi-user state sync or artist upload service exists yet.
+
+## Validation and next work
+
+On the original Mac, this snapshot passed typecheck, all 18 Node tests, lint with 0 errors and 36 warnings, and a local production build. For a newly installed checkout run `npx next typegen`, `npm run typecheck`, `node --test tests/*.test.mjs`, `npm run lint`, and `npm run build`. Use the existing tests as regression checks. Run a rendered desktop and narrow phone review for UI changes, and use the till art guide's game checks for register changes.
+
+Earlier browser tests covered mobile Welcome, WebKit/Chromium playback, arcade isolation and compatibility, print and saves; physical-device testing is still needed. When changing playback, start another track first, select the new recording with one tap, confirm it advances, highlights and switches to Pause, then actually pause it. Recheck both phone and desktop Safari where available. Provider network access affects streaming. For future releases review the contact rate limit if enabling Resend, existing report-only CSP observations, browser compatibility, and physical older iPhone/entry-level Android use. The detailed historical security assessment stays on the original Mac.
+
+Current development priorities should follow Francois’s next brief. Keep the direct link hub and music experience reliable, continue the sourced Chamber character/game design, replace placeholder download destinations when supplied, and verify the whole experience before considering a live release.
