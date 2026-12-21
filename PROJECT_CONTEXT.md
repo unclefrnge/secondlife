@@ -4,7 +4,7 @@
 
 This is Francois Maritz’s personal artist website, with Second Life (his debut album) as its central project. The visitor arrives at a useful music/contact link hub inside ChamberOS and can optionally explore a desktop containing his actual work, music and Chamber stories. Keep that immediate purpose clear as the fictional world deepens. Francois will supply fuller album material and meaning.
 
-This branch captures the working desktop from this Mac as of 21 December 2026, including the 5 December till research. The base is `0333f447866378b85f6fae2a10c27c3b1fa7f84a` on `main`, verified on frn.ge on 28 November with the framework and security patches. The branch is for continued development and review. Production release decisions are separate. The earlier Knight resident experience is preserved in `codex/chamberos-resident-alpha`. Historical `codex/r2-library-winamp` research predates the current player.
+The shared development branch was established on 21 December 2026 from the working desktop, including the 5 December till research. This document is maintained as the current handoff for both Macs. The base is `0333f447866378b85f6fae2a10c27c3b1fa7f84a` on `main`, verified on frn.ge on 28 November with the framework and security patches. The branch is for continued development and review. Production release decisions are separate. The earlier Knight resident experience is preserved in `codex/chamberos-resident-alpha`. Historical `codex/r2-library-winamp` research predates the current player.
 
 ## Open it on another Mac
 
@@ -17,9 +17,19 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. Open that folder in ChatGPT/Codex on the other Mac. If you already have a clone with local changes, create a separate checkout or worktree to keep those changes safe. Keep both machines on the development branch and commit/push before moving between them, then pull before new edits.
+Open `http://localhost:3000`. Open that folder in ChatGPT/Codex on the other Mac. If you already have a clone with local changes, create a separate checkout or worktree to keep those changes safe. Both Macs use `codex/frnge-development-2026-12-21`. Follow the session sync routine in [AGENTS.md](AGENTS.md).
 
 The application uses Next.js 16.4.6 App Router, React 18.3.1, TypeScript, Tailwind, Radix, Media Chrome and local data. Read `AGENTS.md` and the relevant installed Next.js documentation before implementation. The lockfile pins dependencies. No secrets are needed for the ordinary desktop and games.
+
+## Switching between Macs
+
+GitHub is the shared workspace for the source and this living context. At the start of development, ChatGPT/Codex fetches and integrates the latest branch commits and reads the updated context. At the end, it records decisions, implementation, verification and unfinished work, commits the changes and pushes the development branch. This applies to research/decision sessions as well as code changes. Before switching Macs, let the current session finish its push. If either checkout contains overlapping local edits, preserve and reconcile them before pushing. Local-only files and browser saves require their own transfer when needed.
+
+### Latest session · 21 December 2026
+
+- Established the ongoing two-Mac synchronization routine in `AGENTS.md`. Both machines should start from the latest remote development branch and close out with a verified push of their project changes and handoff.
+- The initial development snapshot has passed a fresh-clone install, typecheck, 18 tests and production build. This session changes the collaboration documentation only.
+- Next development work follows Francois’s direction. Production remains a separate release decision.
 
 ## Where development stands
 

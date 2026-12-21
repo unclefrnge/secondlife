@@ -11,7 +11,7 @@ The [resident alpha](https://github.com/unclefrnge/secondlife/tree/codex/chamber
 - [Current creative/UX audit](output/creative-audit-2026-11-14/REVIEW.md)
 - [Lightweight Chamber source index](docs/CHAMBER-SOURCES.md)
 
-**Continuing development on another Mac?** Read [the development handoff](PROJECT_CONTEXT.md) first.
+**Continuing development on either Mac?** Use the shared development branch `codex/frnge-development-2026-12-21`. Read [the development handoff](PROJECT_CONTEXT.md) and follow the start/end-of-session sync routine in [AGENTS.md](AGENTS.md).
 
 ## Stack
 
