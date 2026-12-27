@@ -265,8 +265,10 @@ a:hover{text-decoration-thickness:2px}
 .reader-compact .recordTitle{font-size:1.47em}
 .reader-compact .recordCover{float:none;width:100%;max-width:24rem;margin:0 0 1.2em}
 .reader-compact .recordFooter{font-size:.77em}
-@media(max-width:767px){.tools,#popup,#exit{display:none}}
-.reader-phone .tools,.reader-phone #popup,.reader-phone #exit{display:none}
+.hosted .tools{display:none}
+.hosted #popup{right:max(6px,calc(100vw - var(--host-width,100vw) + 6px));min-width:190px;font:15px Plex,Arial,sans-serif}
+.hosted #popup button{min-height:44px}
+
 .reader-compact .sep{margin:0 3px}
 .reader-compact #font{width:105px}
 .reader-compact #zoom{width:73px}
@@ -287,7 +289,7 @@ function resizeReader(){
  root.classList.toggle('reader-narrow',width<=880);
  root.classList.toggle('reader-compact',width<=640);
  root.classList.toggle('reader-phone',width<=767);
- if(width<=767&&$('chrome').hidden)focusView(false);
+
  apply('host-width',width+'px');
  apply('bar',(($('chrome').offsetHeight||50)+12)+'px');
  dismiss()
@@ -296,20 +298,49 @@ window.addEventListener('message',event=>{
  if(event.source!==window.parent||event.origin!==window.location.origin)return;
  const data=event.data;
  if(data?.type==='frnge-records-width'&&Number.isFinite(data.width)&&data.width>0){
+  root.classList.toggle('hosted',true);
   hostWidth=data.width;resizeReader()
+ }else if(data?.type==='frnge-reading-tool'){
+  if(data.action==='focus'){dismiss();focusView(!$('chrome').hidden)}
+  else if(data.action==='list')$('list').onclick();
+  else if(data.action==='settings')settings();
+  else if(data.action==='more')pop('more',[
+   ['Document outline',()=>$('list').onclick()],['Reading settings',settings],
+   [$('chrome').hidden?'Show filters':'Distraction-free reading',() => focusView(!$('chrome').hidden)]
+  ]);
  }else if(data?.type==='frnge-records-filters'&&typeof data.genre==='string'&&typeof data.experience==='string'){
 
   genre.value=data.genre;experience.value=data.experience;filterRecords();resizeReader()
  }
 })
 function dismiss(){if(owner)owner.setAttribute('aria-expanded','false');menu.hidden=true;owner=null}
+function settings(){
+ function choose(id){
+  const field=$(id);
+  pop(id,[...field.options].map(option=>[option.text+(option.selected?' ✓':''),()=>{
+   field.value=option.value;field.onchange()
+  }]))
+ }
+ pop('settings',[
+  ['Text size   '+$('zoom').value,()=>choose('zoom')],
+  ['Font   '+$('font').value,()=>choose('font')],
+  ['Line spacing',()=>$('lines').onclick()],
+  ['Print',()=>window.print()],['Reset preferences',reset]
+ ])
+}
 function pop(id,choices){
- const b=$(id),same=owner===b;dismiss();if(same)return;
+ const b=$(id)||$('chrome'),same=owner===b&&menu.dataset.tool===id;
+ menu.dataset.tool=id;dismiss();if(same)return;
  owner=b;b.setAttribute('aria-expanded','true');menu.replaceChildren();
  for(const [name,fn] of choices){
  const item=document.createElement('button');item.textContent=name;
  item.onclick=()=>{dismiss();b.focus({preventScroll:true});fn()};menu.append(item)}
- menu.hidden=false;let rect=b.getBoundingClientRect();
+ menu.hidden=false;
+ if(hostWidth!==Infinity){
+  menu.style.top='6px';menu.style.left='auto';
+  menu.firstChild.focus({preventScroll:true});return
+ }
+ let rect=b.getBoundingClientRect();
  menu.style.left=Math.max(6,Math.min(readerWidth()-menu.offsetWidth-8,rect.left))+'px';
  menu.style.top=rect.bottom+6+'px';menu.firstChild.focus({preventScroll:true})
 }
@@ -322,7 +353,7 @@ function focusView(on){$('chrome').hidden=on;$('exit').hidden=!on;apply('bar',on
 $('focus').onclick=()=>focusView(true);$('exit').onclick=()=>focusView(false);
 function reset(){$('zoom').value='100%';$('font').selectedIndex=0;$('zoom').onchange();$('font').onchange();apply('spacing',spacing='1.56')}
 $('reset').onclick=reset;reset();
-document.addEventListener('pointerdown',e=>{if(owner&&!owner.contains(e.target)&&!menu.contains(e.target))dismiss()});
+document.addEventListener('pointerdown',e=>{if(owner&&(hostWidth!==Infinity||!owner.contains(e.target))&&!menu.contains(e.target))dismiss()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(owner){owner.focus();dismiss()}else if($('chrome').hidden)focusView(false)}});
 const genre=$('genre-filter'),experience=$('experience-filter');
 function filterRecords(){

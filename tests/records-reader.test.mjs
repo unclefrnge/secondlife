@@ -70,7 +70,7 @@ test('editorial layout uses a plain heading, readable date, distinct titles and 
  assert(html.indexOf('<figure class="recordCover">')<html.indexOf('<h2><span class="recordArtist">'));
  assert(html.includes('.links a{text-decoration:underline'));
  assert(html.includes('.recordTags{display:flex;flex-wrap:wrap'));
- assert(html.includes('.reader-phone .tools,.reader-phone #popup,.reader-phone #exit{display:none}'));
+ assert(html.includes('.hosted .tools{display:none}'));
  assert(!html.includes('undefined'));
 });
 test('generated readers and index are deterministic and match the actual export',()=>{
@@ -111,6 +111,9 @@ test('reader controls execute: filter genres and experiences, clear, zoom, font,
  nodes.get('genre-filter').value='Ambient';nodes.get('genre-filter').onchange();assert.deepEqual(papers.map(p=>p.hidden),[false,true]);
  nodes.get('experience-filter').value='Dance';nodes.get('experience-filter').onchange();assert.equal(nodes.get('no-matches').hidden,false);
  nodes.get('filter-clear').onclick();assert(papers.every(p=>!p.hidden));
+ const toggle=()=>events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-reading-tool',action:'focus'}});
+ toggle();assert.equal(nodes.get('chrome').hidden,true);
+ toggle();assert.equal(nodes.get('chrome').hidden,false);
  nodes.get('zoom').value='125%';nodes.get('zoom').onchange();assert.equal(nodes.get('paper').style.fontSize,'22.5px');
  nodes.get('font').selectedIndex=1;nodes.get('font').onchange();assert.equal(css.get('--reading'),'"Times New Roman"');
  nodes.get('reset').onclick();assert.equal(css.get('--reading'),'Georgia');
