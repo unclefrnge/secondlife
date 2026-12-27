@@ -1,3 +1,4 @@
+import publicFeatures from '@/content/public-features.json';
 import { desktopWorkFolders } from '@/lib/work-folders';
 import { arcadeGameAt } from '@/lib/desktop-games';
 import { folderTrail, radioIndex } from './directory';
@@ -5,7 +6,7 @@ import { folderTrail, radioIndex } from './directory';
 export const destinations = [
   { slug: 'welcome', name: 'Welcome', href: '/' },
   ...desktopWorkFolders.map(folder => ({ ...folder, href: '/work/' + folder.slug })),
-  { slug: 'games', name: 'Games', href: '/games' }
+  ...(publicFeatures.games ? [{ slug: 'games', name: 'Games', href: '/games' } as const] : [])
 ] as const;
 export type TabId = typeof destinations[number]['slug'];
 export type FolderTab = { id: TabId; href: string; back: string[]; forward: string[] };
@@ -16,7 +17,7 @@ export const closedFiles: FolderSession = { tabs: [], hidden: true };
 export function tabAt(href: string): TabId | undefined {
   if (href === '/') return 'welcome';
   const [, root, ...path] = href.split('/');
-  if (root === 'games' && (!path.length || (path.length === 1 && arcadeGameAt(path[0])))) return 'games';
+  if (publicFeatures.games && root === 'games' && (!path.length || (path.length === 1 && arcadeGameAt(path[0])))) return 'games';
   if (root === 'work' && folderTrail(path)) return desktopWorkFolders.find(folder => folder.slug === path[0])?.slug;
 }
 

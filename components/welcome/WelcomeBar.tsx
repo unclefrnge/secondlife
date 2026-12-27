@@ -1,5 +1,6 @@
 'use client';
 
+import publicFeatures from '@/content/public-features.json';
 import { useEffect, useRef, type Ref } from 'react';
 import Link from 'next/link';
 import { ChamberOSLogo } from '@/components/ChamberOSLogo';
@@ -77,7 +78,7 @@ export function WelcomeBar({ desktopLabel, onDesktop, onSettings, onAbout, folde
             {desktopWorkFolders.map(({ slug, name }) =>
               <Link key={slug} href={folderHref(slug)} scroll={false} onNavigate={() => onOpenFolder(folderHref(slug))}>{name}</Link>)}
             <Link href="/music" scroll={false} onNavigate={() => onOpenFolder('/music')}>Music</Link>
-            <Link href={folderHref('games')} scroll={false} onNavigate={() => onOpenFolder(folderHref('games'))}>Games</Link>
+            {publicFeatures.games && <Link href={folderHref('games')} scroll={false} onNavigate={() => onOpenFolder(folderHref('games'))}>Games</Link>}
             <hr />
             <button type="button" onClick={() => document.querySelector<HTMLElement & { replay(): void }>('chamber-boot')?.replay()}>
               Restart ChamberOS

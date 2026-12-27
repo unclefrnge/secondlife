@@ -1,3 +1,5 @@
+import publicFeatures from './content/public-features.json' with { type: 'json' };
+
 const reportPolicy = [
   "default-src 'self'", "base-uri 'self'", "object-src 'none'",
   "script-src 'self' 'unsafe-inline' https://www.youtube.com https://widget.mixcloud.com https://w.soundcloud.com https://s.ytimg.com https://challenges.cloudflare.com",
@@ -52,7 +54,9 @@ const nextConfig = {
     ];
   },
   async redirects() {
-    return [{
+    return [
+      ...(!publicFeatures.games ? ['/games/:path*', '/arcade/:path*', '/chamber-text-quest'].map(source => ({ source, destination: '/', permanent: false })) : []),
+      {
       source: '/work/releases-radio/own-releases/:folder(remixes|features|compilations)',
       destination: '/work/releases-radio/:folder',
       permanent: true

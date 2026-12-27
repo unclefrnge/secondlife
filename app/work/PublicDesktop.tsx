@@ -1,5 +1,6 @@
 'use client';
 
+import publicFeatures from '@/content/public-features.json';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -49,7 +50,7 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
   const preferences = useDeskPreferences();
   const pathname = usePathname();
   const router = useRouter();
-  const linkedGame = pathname.startsWith('/games/') ? arcadeGameAt(pathname.split('/')[2]) : undefined;
+  const linkedGame = publicFeatures.games && pathname.startsWith('/games/') ? arcadeGameAt(pathname.split('/')[2]) : undefined;
   const linkedRecords = recordsSlugAt(pathname);
   const folderPath = linkedGame ? '/games' : linkedRecords ? '/' : pathname;
   const [lastPath, setLastPath] = useState(pathname);
@@ -93,6 +94,7 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
     setStack(current => current.at(-1) === id ? current : [...current.filter(item => item !== id), id]);
   }
   function showGame(id: GameId) {
+    if (!publicFeatures.games) return;
     setMinimisedGames(current => current.includes(id) ? current.filter(item => item !== id) : current);
     raise(id);
   }
@@ -238,7 +240,7 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
     name: edition?.title ?? 'Records', state: recordsMini ? 'minimised' as const : front === 'records' ? 'active' as const : 'open' as const,
     select: restoreRecords
   });
-  const runningGames = arcadeGames.filter(game => stack.includes(game.id));
+  const runningGames = publicFeatures.games ? arcadeGames.filter(game => stack.includes(game.id)) : [];
   for (const game of runningGames) windows.push({
     name: game.name, state: minimisedGames.includes(game.id) ? 'minimised' as const : front === game.id ? 'active' as const : 'open' as const,
     select: () => selectGame(game.id)
@@ -281,7 +283,7 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
                   className={styles.tabPanel} hidden={!visible}>
                   {item.id === 'welcome' && <div className={styles.welcomeBody}>{welcome}</div>}
                   {directory && <FolderExplorer folder={directory} href={item.href} navigate={navigate} />}
-                  {item.id === 'games' && <Arcade openGame={game => selectGame(game.id)} openTill={openTill} />}
+                  {publicFeatures.games && item.id === 'games' && <Arcade openGame={game => selectGame(game.id)} openTill={openTill} />}
                 </div>;
               })}
             </div>
@@ -317,7 +319,7 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
               <h1>Records archive</h1>
               {recordsEditions.length ? <ul>{[...recordsEditions].sort((a,b) => b.year - a.year).map(item => <li key={item.slug}>
                 <Link href={recordsHref(item.slug)} scroll={false} onNavigate={() => navigate(recordsHref(item.slug))}><span>{item.title}</span><small>{item.year} · {item.records} {item.records === 1 ? 'record' : 'records'}</small><i aria-hidden="true">→</i></Link>
-              </li>)}</ul> : <p>No editions have been published yet.</p>}
+              </li>)}</ul> : <p>First edition coming soon.</p>}
             </div></div>}
         </PortfolioFrame>}
         {musicOpen && <PortfolioFrame id="player" kind="music" title={playerName} layer={2 + stack.indexOf('player')}

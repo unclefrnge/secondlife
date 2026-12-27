@@ -1,5 +1,6 @@
 'use client';
 
+import publicFeatures from '@/content/public-features.json';
 import { useCallback, useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -50,7 +51,7 @@ export function PublicDesktopChrome({ children, windows, windowsRef, folderHref,
   const utility = useRef<HTMLDialogElement>(null);
   const [app, setApp] = useState<DeskApp | null>(null);
   const world = useChamberWorld();
-  const hasSlip = world.deliveredFileIds.includes(TILL_SLIP);
+  const hasSlip = publicFeatures.games && world.deliveredFileIds.includes(TILL_SLIP);
   const appLauncher = useRef<DeskApp | null>(null);
   const libraryOpener = useRef<HTMLButtonElement | null>(null);
   const dismissUtility = useCallback(() => {
@@ -98,6 +99,7 @@ export function PublicDesktopChrome({ children, windows, windowsRef, folderHref,
     requestAnimationFrame(() => utility.current?.focus({ preventScroll: true }));
   }
   function launch(id: DeskApp, opener?: HTMLButtonElement) {
+    if (!isDeskApp(id)) return;
     libraryOpener.current = opener ?? null;
     const existing = currentDeskApp();
     if (existing !== id) {
@@ -158,7 +160,7 @@ export function PublicDesktopChrome({ children, windows, windowsRef, folderHref,
         <Link key={slug} href={folderHref(slug)} scroll={false} onNavigate={() => onOpenFolder(folderHref(slug))}><FolderIcon kind={slug} /><span>{name}</span></Link>
       ))}
       <Link href="/music" scroll={false} onNavigate={() => onOpenFolder('/music')}><img src="/icons/oxygen/media-optical.png" width="40" height="40" alt="" /><span>Music</span></Link>
-      <Link data-games-shortcut href={folderHref('games')} scroll={false} onNavigate={() => onOpenFolder(folderHref('games'))}><FolderIcon kind="games" /><span>Games</span></Link>
+      {publicFeatures.games && <Link data-games-shortcut href={folderHref('games')} scroll={false} onNavigate={() => onOpenFolder(folderHref('games'))}><FolderIcon kind="games" /><span>Games</span></Link>}
       {hasSlip && <button data-launch-app={TILL_SLIP} type="button" onClick={() => launch(TILL_SLIP)}>
         <img src="/icons/till-slip.png" width="48" height="40" alt="" /><span>{tillSlip.name}</span>
       </button>}

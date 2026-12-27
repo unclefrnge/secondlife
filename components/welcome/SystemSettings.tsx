@@ -1,5 +1,6 @@
 'use client';
 
+import publicFeatures from '@/content/public-features.json';
 import { useRef, useState } from 'react';
 import { setDeskPreference as change, useDeskPreferences, settingsSections, type SettingsSection } from '@/lib/hooks/use-desk-preferences';
 import { useChamberClock } from '@/lib/hooks/use-chamber-clock';
@@ -76,7 +77,7 @@ export function SystemSettings() {
       {section === 'Desktop' && <>
         <div className={styles.monitor} data-plate={settings.iconPlate}>
           <WallpaperCanvas scene={settings.wallpaper} brightness={settings.brightness} speed={settings.wallpaperSpeed} running={settings.animate} className={styles.landscape} />
-          <span><FolderIcon kind="games" /><small>Games</small></span>
+          <span><FolderIcon kind={publicFeatures.games ? "games" : "welcome"} /><small>{publicFeatures.games ? "Games" : "Welcome"}</small></span>
         </div>
         <label className={styles.row}>wallpaper
           <select value={settings.wallpaper} onChange={e => change('wallpaper', e.target.value as Wallpaper)}>
