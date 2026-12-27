@@ -73,20 +73,29 @@ export function validatePublication(value) {
 function selectOptions(values) {
   return [...new Set(values)].sort((a,b)=>a.localeCompare(b)).map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
 }
+function formatDate(value) {
+  return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z'));
+}
 function listening(r) {
   const links=[...(r.links||[])];
   if(r.releaseURL&&!links.some(l=>l.url===r.releaseURL))links.unshift({label:'Listen',url:r.releaseURL});
-  return links.length?'<div class="links"><strong>Listen / buy</strong>'+links.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.label)+(l.kind==='search'&&!/^search\b/i.test(l.label)?' (search)':'')+'</a>').join(' · ')+'</div>':'';
+  return links.length?'<div class="links"><strong>Listen / buy</strong><div>'+links.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.label)+(l.kind==='search'&&!/^search\b/i.test(l.label)?' (search)':'')+'</a>').join('<span aria-hidden="true" class="linkDivider">·</span>')+'</div></div>':'';
+}
+function facetLine(label,values) {
+  return values.length?'<div class="recordFacet"><strong>'+label+'</strong><span>'+values.map(esc).join(' · ')+'</span></div>':'';
 }
 export function renderEdition(e) {
   validatePublication({schema:'frnge.records.publication.v1',collections:[e]});
   const genres=selectOptions(e.entries.flatMap(r=>r.genres)),experiences=selectOptions(e.entries.flatMap(r=>r.tags));
-  const header='<header><small>'+esc(e.issueDate||e.year)+' · '+e.entries.length+' records</small><h1>'+esc(e.title)+'</h1>'+(e.subtitle?'<p class="subtitle">'+esc(e.subtitle)+'</p>':'')+(e.introduction?'<p class="intro">'+esc(e.introduction)+'</p>':'')+'</header>';
+  const count=e.entries.length+' '+(e.entries.length===1?'record':'records');
+  const header='<header class="editionHeader"><div class="editionMeta"><span class="editionAuthor">FRNGE</span><span class="editionDate">'+esc(e.issueDate?formatDate(e.issueDate):e.year)+' <span class="metaDot">·</span> '+count+'</span></div><h1>'+esc(e.title)+'</h1>'+(e.subtitle?'<p class="subtitle">'+esc(e.subtitle)+'</p>':'')+(e.introduction?'<p class="intro">'+esc(e.introduction)+'</p>':'')+'</header>';
   const controls='<div class="filterline"><label>Genre<select id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option>'+genres+'</select></label><label>Listening experience<select id="experience-filter" aria-label="Filter by listening experience"><option value="">All experiences</option>'+experiences+'</select></label><button id="filter-clear" type="button">Clear</button><span id="filter-count" role="status"></span></div><p id="no-matches" hidden>No records match these filters.</p>';
   const records=e.entries.map((r,i)=>{
-    const cover=r.artworkURL?'<figure><figcaption>'+esc(r.title)+'</figcaption><img referrerpolicy="no-referrer" loading="lazy" src="'+esc(r.artworkURL)+'" alt="'+esc(r.title)+' cover" onerror="this.hidden=true" onload="this.previousElementSibling.hidden=true"></figure>':'';
-    const facets=[...r.genres,...r.tags].map(v=>'<span>'+esc(v)+'</span>').join('');
-    return '<article id="record-'+(i+1)+'" data-genres="'+esc(JSON.stringify(r.genres))+'" data-tags="'+esc(JSON.stringify(r.tags))+'"><h2>'+esc(r.artist)+', <i>'+esc(r.title)+'</i></h2><section'+(!cover?' class="no-cover"':'')+'>'+cover+'<div><small class="recordMeta">'+esc([r.format,r.releaseDate].filter(Boolean).join(' · '))+'</small><p class="note">'+esc(r.note)+'</p>'+(facets?'<div class="recordTags">'+facets+'</div>':'')+listening(r)+'</div></section></article>';
+    const cover=r.artworkURL?'<figure class="recordCover"><figcaption>Artwork unavailable</figcaption><img referrerpolicy="no-referrer" loading="lazy" src="'+esc(r.artworkURL)+'" alt="'+esc(r.title)+' cover" width="480" height="480" onerror="this.hidden=true" onload="this.previousElementSibling.hidden=true"></figure>':'';
+    const facets=facetLine('Genre',r.genres)+facetLine('Listening',r.tags);
+    const links=listening(r);
+    const metadata=[r.format,formatDate(r.releaseDate)].filter(Boolean).map(esc).join(' · ');
+    return '<article id="record-'+(i+1)+'" data-genres="'+esc(JSON.stringify(r.genres))+'" data-tags="'+esc(JSON.stringify(r.tags))+'"><div class="recordStory">'+cover+'<h2><span class="recordArtist">'+esc(r.artist)+'</span><span class="titleSeparator">, </span><i class="recordTitle">'+esc(r.title)+'</i></h2><small class="recordMeta">'+metadata+'</small><p class="note">'+esc(r.note)+'</p></div>'+((facets||links)?'<div class="recordFooter">'+(facets?'<div class="recordTags">'+facets+'</div>':'')+links+'</div>':'')+'</article>';
   }).join('\n');
   return template.replace('<!-- RECORDS_TITLE -->',()=>esc(e.title)+' · FRNGE').replace('<!-- RECORDS_BODY -->',()=>header+controls+records);
 }

@@ -49,68 +49,69 @@
       "year": 2026,
       "collectionId": "records-2026",
       "slug": "records-2026",
-      "title": "Records of 2026 · reader test",
+      "title": "Records of 2026",
       "createdAt": "2026-12-27T00:49:38.883Z",
       "entries": [
         {
           "id": "ccbaf495-4470-468c-bd70-c300ed2ab600",
-          "artist": "Synthetic Artist A",
-          "title": "Test Record One",
+          "artist": "Boards of Canada",
+          "title": "Inferno",
           "format": "Album",
-          "releaseDate": "2026-03-14",
-          "releaseURL": "",
+          "releaseDate": "2026-05-29",
+          "releaseURL": "https://music.apple.com/za/album/inferno/1890015523",
           "genres": [
-            "Ambient",
-            "IDM"
+            "Electronic",
+            "Alternative"
           ],
           "tags": [
             "Headphones",
             "Late night"
           ],
-          "note": "This is a synthetic approved excerpt used to test the text-editor reader. It is not a real review or a recommendation by FRNGE.\n\nSecond paragraph for spacing and controls.",
+          "note": "This entry is here to demonstrate the look of an album with its artwork, metadata and a longer passage of text. No opinion or personal listening account has been supplied.\n\nThe published edition will use the exact words approved by FRNGE in Records Desk. This test also shows how a longer piece can continue below the cover without being trapped in a narrow column.",
           "links": [
             {
-              "label": "Test listening link",
-              "url": "https://example.org/"
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/inferno/1890015523"
             },
             {
               "label": "Search Bandcamp",
-              "url": "https://bandcamp.com/search?q=example",
+              "url": "https://bandcamp.com/search?q=Boards%20of%20Canada%20Inferno",
               "kind": "search"
             }
-          ]
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/f7/ee/18f7ee40-b891-3d7f-e0b3-e4e2470cbdac/5056818808906.png/640x640bb.jpg"
         },
         {
           "id": "ec12b9d9-6757-4a9d-9206-db27f4e6cf9a",
-          "artist": "Synthetic Artist B",
-          "title": "Test Record Two",
+          "artist": "Carmen Villain",
+          "title": "Memoria",
           "format": "Album",
-          "releaseDate": "2026-09-03",
-          "releaseURL": "",
+          "releaseDate": "2026-09-04",
+          "releaseURL": "https://music.apple.com/za/album/memoria/6783470771",
           "genres": [
-            "House",
-            "Breakbeat"
+            "Electronic"
           ],
           "tags": [
             "Dance",
             "Walking"
           ],
-          "note": "This is a synthetic approved excerpt used to test the text-editor reader. It is not a real review or a recommendation by FRNGE.\n\nSecond paragraph for spacing and controls.",
+          "note": "This is a second layout example using catalogue artwork. Its shorter note shows how the page handles a brief entry without forcing additional copy or a fixed-height review. No editorial judgement is implied.",
           "links": [
             {
-              "label": "Test listening link",
-              "url": "https://example.org/"
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/memoria/6783470771"
             },
             {
               "label": "Search Bandcamp",
-              "url": "https://bandcamp.com/search?q=example",
+              "url": "https://bandcamp.com/search?q=Carmen%20Villain%20Memoria",
               "kind": "search"
             }
-          ]
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/93/a7/3f93a72b-0715-48cf-0f28-44428640beb9/66927.jpg/640x640bb.jpg"
         }
       ],
-      "subtitle": "Synthetic content / development only",
-      "introduction": "This test edition came through the private Records Desk approval and freeze workflow. All names and notes below are synthetic. No actual collection has been published.",
+      "subtitle": "Layout test only · not a FRNGE selection",
+      "introduction": "A demonstration of the collection layout using two records from the public music catalogue. The listening tags and example text below are for interface testing, not reviews or recommendations. The real archive has not been published.",
       "issueDate": "2026-12-27"
     }
   ]

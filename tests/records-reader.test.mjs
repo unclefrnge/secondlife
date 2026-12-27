@@ -42,6 +42,20 @@ test('document preserves exact prose, escapes markup, labels searches and is unr
  assert(html.includes('alt="'+r.title+' cover"'));assert(html.includes('onerror="this.hidden=true"'));
  assert(html.includes('noindex,nofollow'));
 });
+test('editorial layout uses a byline, readable date, distinct titles and separate facets',()=>{
+ const e=clone().collections.find(c=>c.year===2026);
+ e.entries[0].artworkURL='https://i.scdn.co/image/test';
+ const html=renderEdition(e);
+ assert(html.includes('class="editionAuthor">FRNGE'));
+ assert(html.includes('27 Dec 2026'));
+ assert(html.includes('class="recordArtist">Synthetic Artist A'));
+ assert(html.includes('class="recordTitle">Test Record One'));
+ assert(html.includes('class="recordCover"'));
+ assert(html.includes('class="recordFacet"><strong>Genre</strong><span>Ambient · IDM'));
+ assert(html.includes('class="recordFacet"><strong>Listening</strong><span>Headphones · Late night'));
+ assert.equal((html.match(/<figure class="recordCover">/g)||[]).length,1);
+ assert(!html.includes('undefined'));
+});
 test('generated readers and index are deterministic and match the actual export',()=>{
  const live=JSON.parse(readFileSync(new URL('../content/records/publication.json',import.meta.url),'utf8'));
  const outputs=publicationFiles(live);

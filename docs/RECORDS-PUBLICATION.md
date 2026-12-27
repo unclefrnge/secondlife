@@ -29,6 +29,6 @@ npm run records:import -- tests/fixtures/records-publication.synthetic.json
 npm run dev
 ```
 
-Open /records, /records/records-2026 or /records/2027-eps-reader-test. The legacy /records/2026 alias works for the standard 2026 collection, unless an edition actually has the slug 2026. Filters operate on the editorial tags included in the manifest. The paper-style document preserves approved prose, listening links and formatting controls. No rank is assigned. Do not commit the locally generated synthetic manifest and pages.
+Open /records, /records/records-2026 or /records/2027-eps-reader-test. The legacy /records/2026 alias works for the standard 2026 collection, unless an edition actually has the slug 2026. Filters operate on the editorial tags included in the manifest. The paper-style document preserves approved prose, listening links and formatting controls. Its editorial layout pairs a FRNGE document byline and olive rule with clearly separated artist/album headings, optional square cover artwork, genre and listening-experience text, and plain listening links. Nothing in the layout implies a rank or score. No rank is assigned. Do not commit the locally generated synthetic manifest and pages.
 
 The document runs in an isolated frame and never calls the private Desk. The website rebuilds from an approved export; it is not a live sync. Submitting a new publication export is an explicit step.
