@@ -1,4 +1,117 @@
 {
   "schema": "frnge.records.publication.v1",
-  "collections": []
+  "collections": [
+    {
+      "schema": "frnge.records.edition.v1",
+      "id": "80bcb1e3-6aef-4fe1-a4af-7998d1e24a10",
+      "year": 2027,
+      "collectionId": "3b843dcb-b3ba-4200-a0cb-82c7e8a6acc9",
+      "slug": "2027-eps-reader-test",
+      "title": "2027 EPs · reader test",
+      "createdAt": "2026-12-27T00:49:38.883Z",
+      "entries": [
+        {
+          "id": "ef5024b3-a0cd-4c43-a944-89737b5c929e",
+          "artist": "Synthetic Artist C",
+          "title": "Test EP One",
+          "format": "EP",
+          "releaseDate": "2027-01-16",
+          "releaseURL": "",
+          "genres": [
+            "Amapiano",
+            "Gqom"
+          ],
+          "tags": [
+            "Dance",
+            "Headphones"
+          ],
+          "note": "This is a synthetic approved excerpt used to test the text-editor reader. It is not a real review or a recommendation by FRNGE.\n\nSecond paragraph for spacing and controls.",
+          "links": [
+            {
+              "label": "Test listening link",
+              "url": "https://example.org/"
+            },
+            {
+              "label": "Search Bandcamp",
+              "url": "https://bandcamp.com/search?q=example",
+              "kind": "search"
+            }
+          ]
+        }
+      ],
+      "subtitle": "Synthetic content / development only",
+      "introduction": "This test edition came through the private Records Desk approval and freeze workflow. All names and notes below are synthetic. No actual collection has been published.",
+      "issueDate": "2027-01-16"
+    },
+    {
+      "schema": "frnge.records.edition.v1",
+      "id": "ff3ae426-2549-4e5d-be53-f395fb1dbe2e",
+      "year": 2026,
+      "collectionId": "records-2026",
+      "slug": "records-2026",
+      "title": "Records of 2026 · reader test",
+      "createdAt": "2026-12-27T00:49:38.883Z",
+      "entries": [
+        {
+          "id": "ccbaf495-4470-468c-bd70-c300ed2ab600",
+          "artist": "Synthetic Artist A",
+          "title": "Test Record One",
+          "format": "Album",
+          "releaseDate": "2026-03-14",
+          "releaseURL": "",
+          "genres": [
+            "Ambient",
+            "IDM"
+          ],
+          "tags": [
+            "Headphones",
+            "Late night"
+          ],
+          "note": "This is a synthetic approved excerpt used to test the text-editor reader. It is not a real review or a recommendation by FRNGE.\n\nSecond paragraph for spacing and controls.",
+          "links": [
+            {
+              "label": "Test listening link",
+              "url": "https://example.org/"
+            },
+            {
+              "label": "Search Bandcamp",
+              "url": "https://bandcamp.com/search?q=example",
+              "kind": "search"
+            }
+          ]
+        },
+        {
+          "id": "ec12b9d9-6757-4a9d-9206-db27f4e6cf9a",
+          "artist": "Synthetic Artist B",
+          "title": "Test Record Two",
+          "format": "Album",
+          "releaseDate": "2026-09-03",
+          "releaseURL": "",
+          "genres": [
+            "House",
+            "Breakbeat"
+          ],
+          "tags": [
+            "Dance",
+            "Walking"
+          ],
+          "note": "This is a synthetic approved excerpt used to test the text-editor reader. It is not a real review or a recommendation by FRNGE.\n\nSecond paragraph for spacing and controls.",
+          "links": [
+            {
+              "label": "Test listening link",
+              "url": "https://example.org/"
+            },
+            {
+              "label": "Search Bandcamp",
+              "url": "https://bandcamp.com/search?q=example",
+              "kind": "search"
+            }
+          ]
+        }
+      ],
+      "subtitle": "Synthetic content / development only",
+      "introduction": "This test edition came through the private Records Desk approval and freeze workflow. All names and notes below are synthetic. No actual collection has been published.",
+      "issueDate": "2026-12-27"
+    }
+  ]
 }
