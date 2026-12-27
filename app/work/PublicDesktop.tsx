@@ -25,8 +25,8 @@ import styles from './work.module.css';
 type GameId = ArcadeGame['id'];
 type WindowId = 'files' | 'player' | 'records' | GameId;
 
-function RecordsDocument({ edition, active }: { edition: RecordsEdition; active: boolean }) {
-  const frame = useRef<HTMLIFrameElement>(null);
+function RecordsDocument({ edition, active, frame }: { frame: React.RefObject<HTMLIFrameElement | null>; edition: RecordsEdition; active: boolean }) {
+
   function sendWidth() {
     const element = frame.current;
     if (!element || element.clientWidth <= 0) return;
@@ -57,6 +57,10 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
   const [recording, setRecording] = useState<Recording | null>(null);
   const [recordsOpen, setRecordsOpen] = useState(!!linkedRecords);
   const [recordsMini, setRecordsMini] = useState(false);
+  const reader = useRef<HTMLIFrameElement>(null);
+  function readingTool(action: 'list' | 'settings' | 'focus' | 'more') {
+    reader.current?.contentWindow?.postMessage({ type: 'frnge-reading-tool', action }, '*');
+  }
   const [recordsSlug, setRecordsSlug] = useState(linkedRecords ?? 'archive');
   const [musicOpen, setMusicOpen] = useState(pathname === '/music');
   const [incoming, setIncoming] = useState<Recording | null>(null);
@@ -277,13 +281,24 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
         {recordsOpen && <PortfolioFrame id="records" kind="document" title={edition?.title ?? 'Records archive'} layer={2 + stack.indexOf('records')}
           icon={<span aria-hidden="true">▤</span>}
           toolbar={edition ? <div className={styles.readerTitle}>
-            <button type="button" aria-label="Back to archive" onPointerDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()} onClick={() => openRecords('archive')}>← Archive</button>
+            <button className={styles.readerBack} type="button" title="Back to archive" aria-label="Back to archive"
+              onPointerDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()} onClick={() => openRecords('archive')} />
             <span title={edition.title}>{edition.title}</span>
+            <div className={styles.readerActions} onPointerDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()}>
+              <button type="button" title="Document outline" aria-label="Document outline" onClick={() => readingTool('list')}>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h2m3 0h11M2 10h2m3 0h11M2 15h2m3 0h11"/></svg>
+              </button>
+              <button type="button" title="Reading settings" aria-label="Reading settings" onClick={() => readingTool('settings')}>Aa</button>
+              <button type="button" title="Distraction-free reading" aria-label="Distraction-free reading" onClick={() => readingTool('focus')}>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+              </button>
+              <button type="button" title="Reading tools" aria-label="Reading tools" onClick={() => readingTool('more')}>•••</button>
+            </div>
           </div> : undefined}
           hidden={recordsMini} expanded={expanded && large.includes('records')} focused={front === 'records'}
           onSize={enlarge => resize('records', enlarge)} onFocus={() => raise('records')}
           onClose={() => putRecordsAway(true)} onMinimise={() => putRecordsAway(false)}>
-          {edition ? <RecordsDocument key={edition.slug} edition={edition} active={front === 'records' && !utilityInFront} />
+          {edition ? <RecordsDocument frame={reader} key={edition.slug} edition={edition} active={front === 'records' && !utilityInFront} />
             : <div className={styles.documentArchive}><div>
               <h1>Records archive</h1>
               {recordsEditions.length ? <ul>{[...recordsEditions].sort((a,b) => b.year - a.year).map(item => <li key={item.slug}>
