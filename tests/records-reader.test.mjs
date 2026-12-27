@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Script,createContext } from 'node:vm';
+import { validatePublication,renderEdition,publicationFiles } from '../scripts/records-reader.mjs';
+const manifest=JSON.parse(readFileSync(new URL('./fixtures/records-publication.synthetic.json',import.meta.url),'utf8'));
+const clone=()=>structuredClone(manifest);
+
+test('actual Desk frozen test export is valid and only selected public fields are present',()=>{
+ assert.equal(validatePublication(manifest),manifest);
+ assert.equal(manifest.collections.length,2);
+ assert.equal(manifest.collections.flatMap(e=>e.entries).length,3);
+ assert(!JSON.stringify(manifest).includes('PRIVATE_'));
+ assert(manifest.collections.every(e=>e.title.includes('reader test')));
+ assert(manifest.collections.every(e=>e.entries.every(r=>r.note.includes('synthetic approved excerpt'))));
+});
+test('strict allowlists reject private material, duplicate editions, unsafe paths and unsafe media',()=>{
+ for(const bad of [
+  m=>m.privateBackup={},
+  m=>m.collections[0].drafts=[],
+  m=>m.collections[0].entries[0].notes=['PRIVATE'],
+  m=>m.collections[0].entries[0].links[0].public=false,
+  m=>m.collections.push(structuredClone(m.collections[0])),
+  m=>m.collections[0].slug='../secret',
+  m=>m.collections[0].slug='archive',
+  m=>m.collections[0].entries[0].releaseURL='javascript:alert(1)',
+  m=>m.collections[0].entries[0].artworkURL='https://example.org/cover.png',
+  m=>m.collections[0].entries[0].links[0].url='https://name:password@example.org'
+ ]){const m=clone();bad(m);assert.throws(()=>validatePublication(m))}
+});
+test('document preserves exact prose, escapes markup, labels searches and is unranked',()=>{
+ const e=clone().collections[0],r=e.entries[0];
+ r.note='My exact words.\n\n<script>alert(1)</script> $& {test}';
+ r.links=[{label:'Bandcamp',url:'https://bandcamp.com/search?q=example',kind:'search'}];
+ r.artworkURL='https://i.scdn.co/image/test';
+ const html=renderEdition(e);
+ assert(html.includes('My exact words.\n\n&lt;script&gt;alert(1)&lt;/script&gt; $&amp; {test}'));
+ assert(!html.includes('<script>alert(1)</script>'));
+ assert(html.includes('Bandcamp (search)'));assert(html.includes('https://i.scdn.co/image/test'));
+ assert(html.includes('id="genre-filter"'));assert(html.includes('id="experience-filter"'));
+ assert(!html.includes('counter-increment:album'));assert(!html.includes('My favourite records of 2026'));
+ assert(html.includes('alt="'+r.title+' cover"'));assert(html.includes('onerror="this.hidden=true"'));
+ assert(html.includes('noindex,nofollow'));
+});
+test('generated readers and index are deterministic and match the actual export',()=>{
+ const live=JSON.parse(readFileSync(new URL('../content/records/publication.json',import.meta.url),'utf8'));
+ const outputs=publicationFiles(live);
+ assert.equal(outputs.size,2+live.collections.length);
+ for(const [path,contents] of outputs)assert.equal(readFileSync(new URL('../'+path,import.meta.url),'utf8'),contents);
+ const idx=JSON.parse(outputs.get('content/records/index.json'));
+ assert.deepEqual(idx.map(e=>e.slug),live.collections.map(e=>e.slug));
+ assert(idx.every(e=>!('note' in e)&&!('entries' in e)));
+});
+test('reader controls execute: filter genres and experiences, clear, zoom, font, reset',()=>{
+ const e=manifest.collections.find(c=>c.year===2026),html=renderEdition(e);
+ const js=html.match(/<script>([\s\S]+)<\/script>/)[1];
+ const nodes = new Map(),css=new Map(),papers=[];
+ const createNode=(id='')=>({id,hidden:false,value:'',selectedIndex:0,style:{},setAttribute(){},focus(){},scrollIntoView(){},addEventListener(){},querySelector(){return createNode()},replaceChildren(){},append(){},contains(){return false}});
+ for(const id of ['popup','zoom','font','paper','list','print','left','center','right','lines','colour','reset','focus','exit','chrome','genre-filter','experience-filter','filter-count','no-matches','filter-clear'])nodes.set(id,createNode(id));
+ for(const r of e.entries)papers.push({...createNode(),dataset:{genres:JSON.stringify(r.genres),tags:JSON.stringify(r.tags)}});
+ const document={getElementById:id=>nodes.get(id),documentElement:{style:{setProperty:(k,v)=>css.set(k,v)}},querySelectorAll:q=>q==='main article'?papers:[],querySelector:()=>createNode(),addEventListener(){},createElement:()=>createNode()};
+ const context=createContext({document,window:{print(){},addEventListener(){}},innerWidth:1000,JSON,parseInt,console});
+ new Script(js).runInContext(context);
+ assert.equal(nodes.get('filter-count').textContent,'2 of 2 records');
+ nodes.get('genre-filter').value='Ambient';nodes.get('genre-filter').onchange();assert.deepEqual(papers.map(p=>p.hidden),[false,true]);
+ nodes.get('experience-filter').value='Dance';nodes.get('experience-filter').onchange();assert.equal(nodes.get('no-matches').hidden,false);
+ nodes.get('filter-clear').onclick();assert(papers.every(p=>!p.hidden));
+ nodes.get('zoom').value='125%';nodes.get('zoom').onchange();assert.equal(nodes.get('paper').style.fontSize,'22.5px');
+ nodes.get('font').selectedIndex=1;nodes.get('font').onchange();assert.equal(css.get('--reading'),'"Times New Roman"');
+ nodes.get('reset').onclick();assert.equal(css.get('--reading'),'Georgia');assert.equal(css.get('--align'),'left');
+});

@@ -41,6 +41,11 @@ const nextConfig = {
         { key: 'Content-Security-Policy-Report-Only', value: arcadeReportPolicy },
         { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads; base-uri 'none'; object-src 'none'" }
       ] },
+      { source: '/documents/records/:path*', headers: [
+        { key: 'Content-Security-Policy', value: "default-src 'none'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src https://*.mzstatic.com https://coverartarchive.org https://i.scdn.co https://archive.org https://*.archive.org; sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" },
+        { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        { key: 'Referrer-Policy', value: 'no-referrer' }
+      ] },
       ...['/fonts/:path*', '/arcade/:game/audio/:path*'].map(source => ({ source, headers: [
         { key: 'Access-Control-Allow-Origin', value: '*' }
       ] }))

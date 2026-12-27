@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/records-reader.mjs --check && next build",
     "start": "next start",
     "lint": "eslint app components lib",
     "typecheck": "tsc --noEmit",
-    "music:import": "node scripts/import-music.mjs"
+    "music:import": "node scripts/import-music.mjs",
+    "records:import": "node scripts/records-reader.mjs --import",
+    "records:check": "node scripts/records-reader.mjs --check"
   },
   "dependencies": {
     "@marsidev/react-turnstile": "^1.6.3",

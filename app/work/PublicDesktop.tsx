@@ -18,11 +18,12 @@ import { closedFiles, closeFolder, destinations, openFolder, tabAt, type Navigat
 import { PortfolioFrame } from './PortfolioFrame';
 import { PlayerContext, type Recording } from './Recordings';
 import { Library } from './Library';
+import { recordsEditions, recordsHref, recordsRoot, recordsSlugAt } from '@/lib/records-publication';
 import chrome from '@/components/welcome/welcome-window.module.css';
 import styles from './work.module.css';
 
 type GameId = ArcadeGame['id'];
-type WindowId = 'files' | 'player' | GameId;
+type WindowId = 'files' | 'player' | 'records' | GameId;
 
 export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
   const desktop = useRef<HTMLElement>(null);
@@ -30,14 +31,18 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const linkedGame = pathname.startsWith('/games/') ? arcadeGameAt(pathname.split('/')[2]) : undefined;
-  const folderPath = linkedGame ? '/games' : pathname;
+  const linkedRecords = recordsSlugAt(pathname);
+  const folderPath = linkedGame ? '/games' : linkedRecords ? '/' : pathname;
   const [lastPath, setLastPath] = useState(pathname);
   const [files, setFiles] = useState(() => openFolder(closedFiles, folderPath));
   const [recording, setRecording] = useState<Recording | null>(null);
+  const [recordsOpen, setRecordsOpen] = useState(!!linkedRecords);
+  const [recordsMini, setRecordsMini] = useState(false);
+  const [recordsSlug, setRecordsSlug] = useState(linkedRecords ?? 'archive');
   const [musicOpen, setMusicOpen] = useState(pathname === '/music');
   const [incoming, setIncoming] = useState<Recording | null>(null);
   const [mini, setMini] = useState(false);
-  const [stack, setStack] = useState<WindowId[]>(() => linkedGame ? ['player', 'files', linkedGame.id] : ['player', 'files']);
+  const [stack, setStack] = useState<WindowId[]>(() => linkedRecords ? ['player', 'files', 'records'] : linkedGame ? ['player', 'files', linkedGame.id] : ['player', 'files']);
   const [minimisedGames, setMinimisedGames] = useState<GameId[]>([]);
   const [large, setLarge] = useState<WindowId[]>([]);
   const { expanded, toggleSize, restore } = useWindowSize(desktop);
@@ -55,12 +60,15 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
   const visibleWindows = stack.filter(id => {
     if (id === 'files') return !files.hidden;
     if (id === 'player') return musicOpen && !mini;
+    if (id === 'records') return recordsOpen && !recordsMini;
     return !minimisedGames.includes(id);
   });
   const front = visibleWindows.at(-1);
   if (pathname !== lastPath) {
     setLastPath(pathname);
-    if (pathname === '/music') {
+    if (linkedRecords) {
+      setRecordsSlug(linkedRecords); setRecordsOpen(true); setRecordsMini(false); raise('records');
+    } else if (pathname === '/music') {
       setMusicOpen(true); setMini(false); raise('player');
     } else if (tabAt(pathname)) {
       const direction = requested.current?.href === pathname ? requested.current.direction : 'browser';
@@ -84,16 +92,18 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
   useEffect(() => {
     const request = requested.current;
     requested.current = null;
-    if (pathname === '/music') focus('player');
+    if (linkedRecords) focus('records');
+    else if (pathname === '/music') focus('player');
     else if (linkedGame) focus(linkedGame.id);
     else if (request?.href === pathname && request.focusTab !== 'preserve') focus('files', request.focusTab);
-  }, [pathname, linkedGame]);
+  }, [pathname, linkedGame, linkedRecords]);
   function navigate(href: string, direction: Navigation = 'visit', focusTab: boolean | 'preserve' = false) {
     if (href !== pathname) {
       requested.current = { href, direction, focusTab };
       if (direction === 'back' || direction === 'forward') router.push(href, { scroll: false });
       return;
     }
+    if (recordsSlugAt(href)) { setRecordsSlug(recordsSlugAt(href)!); setRecordsOpen(true); restoreRecords(); return; }
     if (href === '/music') { setMusicOpen(true); restorePlayer(); return; }
     setFiles(current => openFolder(current, href, direction));
     raise('files');
@@ -140,6 +150,24 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
     else focus(visibleWindows.filter(id => id !== 'player').at(-1));
   }
 
+  function restoreRecords() {
+    setRecordsMini(false); raise('records'); focus('records');
+  }
+  function openRecords(slug: string) {
+    const href = recordsHref(slug);
+    if (!recordsSlugAt(href)) return;
+    setRecordsSlug(recordsSlugAt(href)!); setRecordsOpen(true); restoreRecords();
+    if (href !== pathname) router.push(href, { scroll: false });
+  }
+  function putRecordsAway(close: boolean) {
+    if (close) {
+      setRecordsOpen(false); setRecordsMini(false);
+      setStack(current => current.filter(id => id !== 'records'));
+      if (linkedRecords) router.replace(tab?.href ?? '/', { scroll: false });
+    } else setRecordsMini(true);
+    focus(visibleWindows.filter(id => id !== 'records').at(-1));
+  }
+
   function selectGame(id: GameId) {
     showGame(id);
     focus(id);
@@ -166,13 +194,18 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
     name: playerName, state: mini ? 'minimised' as const : front === 'player' ? 'active' as const : 'open' as const,
     select: restorePlayer
   });
+  const edition = recordsEditions.find(item => item.slug === recordsSlug);
+  if (recordsOpen) windows.push({
+    name: edition?.title ?? 'Records', state: recordsMini ? 'minimised' as const : front === 'records' ? 'active' as const : 'open' as const,
+    select: restoreRecords
+  });
   const runningGames = arcadeGames.filter(game => stack.includes(game.id));
   for (const game of runningGames) windows.push({
     name: game.name, state: minimisedGames.includes(game.id) ? 'minimised' as const : front === game.id ? 'active' as const : 'open' as const,
     select: () => selectGame(game.id)
   });
   const desktopShown = visibleWindows.length === 0;
-  if (pathname !== '/music' && !tabAt(pathname)) return null;
+  if (!linkedRecords && pathname !== '/music' && !tabAt(pathname)) return null;
   return <main ref={desktop} className={styles.desktop} data-workspace="public" data-welcome-open={welcomeActive && !files.hidden} data-plate={preferences.iconPlate}>
     <PlayerContext.Provider value={{ href: recording?.href, open: openRecording }}>
       {!files.hidden && front === 'files' && tab?.id === 'welcome' && <a className={chrome.skip} href="#listen">skip to music</a>}
@@ -181,10 +214,15 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
         onDesktop={() => {
           if (desktopShown) { navigate('/'); if (pathname !== '/') router.push('/'); return; }
           restore(); setLarge([]); setFiles(current => ({ ...current, hidden: true })); if (musicOpen) setMini(true);
-          setMinimisedGames(runningGames.map(game => game.id));
+          setMinimisedGames(runningGames.map(game => game.id)); if (recordsOpen) setRecordsMini(true);
           focus();
         }} wallpaperClass={styles.wallpaper}
-        welcomeShortcut={<Link data-welcome-shortcut href="/" scroll={false} onNavigate={() => navigate('/')}><FolderIcon /><span>Welcome</span></Link>}>
+        welcomeShortcut={<>
+          <Link data-welcome-shortcut href="/" scroll={false} onNavigate={() => navigate('/')}><FolderIcon /><span>Welcome</span></Link>
+          <Link href={recordsRoot} scroll={false} onNavigate={() => navigate(recordsRoot)}>
+            <span className={styles.documentIcon} aria-hidden="true">▤</span><span>Records</span>
+          </Link>
+        </>}>
       {(utilityInFront, openTill) => <div className={styles.workspace} data-window-area="" data-files-origin={files.openedFrom}>
         {tab && <PortfolioFrame id="files" kind="files" title={filesTitle} layer={2 + stack.indexOf('files')}
           icon={<FolderIcon />} toolbar={welcomeActive ? <div className={styles.folderToolbar}><h1>Welcome</h1></div> : <FolderToolbar title={title} back={tab.back.at(-1)} forward={tab.forward.at(-1)}
@@ -217,6 +255,26 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
           onClose={() => putGameAway(game.id, true)} onMinimise={() => putGameAway(game.id, false)}>
           <ArcadeSession game={game} active={front === game.id && !utilityInFront} />
         </PortfolioFrame>)}
+        {recordsOpen && <PortfolioFrame id="records" kind="document" title={edition?.title ?? 'Records archive'} layer={2 + stack.indexOf('records')}
+          icon={<span aria-hidden="true">▤</span>}
+          hidden={recordsMini} expanded={expanded && large.includes('records')} focused={front === 'records'}
+          onSize={enlarge => resize('records', enlarge)} onFocus={() => raise('records')}
+          onClose={() => putRecordsAway(true)} onMinimise={() => putRecordsAway(false)}>
+          {edition && <div className={styles.documentRouteBar}>
+            <button type="button" onClick={() => openRecords('archive')}>‹ Archive</button>
+            <label>Collection <select aria-label="Choose records collection" value={recordsSlug} onChange={event => openRecords(event.target.value)}>
+              {recordsEditions.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
+            </select></label>
+          </div>}
+          {edition ? <iframe key={edition.slug} className={styles.documentReader} src={'/documents/records/' + edition.slug + '.html'} title={edition.title}
+            referrerPolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" tabIndex={front === 'records' && !utilityInFront ? 0 : -1} />
+            : <div className={styles.documentArchive}><div>
+              <h1>Records archive</h1>
+              {recordsEditions.length ? <ul>{recordsEditions.map(item => <li key={item.slug}>
+                <Link href={recordsHref(item.slug)} scroll={false} onNavigate={() => navigate(recordsHref(item.slug))}><span>{item.title}</span><small>{item.year} · {item.records} records</small></Link>
+              </li>)}</ul> : <p>No editions have been published yet.</p>}
+            </div></div>}
+        </PortfolioFrame>}
         {musicOpen && <PortfolioFrame id="player" kind="music" title={playerName} layer={2 + stack.indexOf('player')}
           icon={<img src={discIcon} alt="" width="20" height="20" />} opener={trigger}
           mini={mini ? { title: recording?.playerTitle ?? recording?.name ?? playerName,

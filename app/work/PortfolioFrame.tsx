@@ -8,7 +8,7 @@ import { useIsMobile } from '@/lib/hooks/use-is-mobile';
 import styles from './work.module.css';
 
 interface Props {
-  kind: 'welcome' | 'files' | 'player' | 'music' | 'games';
+  kind: 'welcome' | 'files' | 'player' | 'music' | 'games' | 'document';
   id: string;
   layer: number;
   opener?: RefObject<HTMLElement>;

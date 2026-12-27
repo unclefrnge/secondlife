@@ -1,0 +1,34 @@
+# FRNGE Records publication
+
+Records Desk v0.6 is the private capture, editorial and collection workspace. ChamberOS is the reader. There is no shared private database, login or AI API connection in the public website.
+
+## Publish an edition
+
+1. Add records, listening links, genres and experiences in Records Desk. Dictate and edit reactions there; keep the original notes private.
+2. Review the assisted text yourself, approve only the words you intend to publish, set the collection title, subtitle, introduction and issue date, and freeze an edition. Include the desired frozen editions in the Desk's publication export. Earlier editions remain available if selected in the export.
+3. On a clean checkout of the shared development branch:
+
+   ```sh
+   npm run records:import -- "/path/to/FRNGE-records-publication.json"
+   npm run records:check
+   git diff --stat
+   git status --short
+   ```
+
+   This import replaces the public archive with the selected frozen editions. Review the generated manifest and HTML. Do not commit any private backup or raw notes. The import rejects unknown fields, unsafe URLs, duplicate slugs and malformed content rather than leaking them. Direct links and labelled platform search links are distinct. Artwork is optional and currently limited to Apple Music, Spotify and Cover Art Archive HTTPS hosts.
+
+4. Run `npx next typegen`, `npm run typecheck`, `node --test tests/*.test.mjs`, `npm run lint`, and `npm run build`. Open the local website and verify the desktop Records shortcut, /records, edition navigation, window close/minimise/restore/resize, genre and experience filters, listening links, text controls, print and narrow-screen layout.
+5. Sync the reviewed changes to the shared development branch as specified in AGENTS.md. Production deployment remains a separate decision. The public GitHub repository itself is visible to everyone, so never sync a draft or an embargoed edition there. The noindex directive is not authentication.
+
+## Synthetic preview
+
+The default archive has no editions. To see the reader with two clearly fictional test collections and three entries, run this locally in a disposable checkout:
+
+```sh
+npm run records:import -- tests/fixtures/records-publication.synthetic.json
+npm run dev
+```
+
+Open /records, /records/records-2026 or /records/2027-eps-reader-test. The legacy /records/2026 alias works for the standard 2026 collection, unless an edition actually has the slug 2026. Filters operate on the editorial tags included in the manifest. The paper-style document preserves approved prose, listening links and formatting controls. No rank is assigned. Do not commit the locally generated synthetic manifest and pages.
+
+The document runs in an isolated frame and never calls the private Desk. The website rebuilds from an approved export; it is not a live sync. Submitting a new publication export is an explicit step.

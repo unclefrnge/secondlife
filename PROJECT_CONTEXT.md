@@ -25,11 +25,11 @@ The application uses Next.js 16.4.6 App Router, React 18.3.1, TypeScript, Tailwi
 
 GitHub is the shared workspace for the source and this living context. At the start of development, ChatGPT/Codex fetches and integrates the latest branch commits and reads the updated context. At the end, it records decisions, implementation, verification and unfinished work, commits the changes and pushes the development branch. This applies to research/decision sessions as well as code changes. Before switching Macs, let the current session finish its push. If either checkout contains overlapping local edits, preserve and reconcile them before pushing. Local-only files and browser saves require their own transfer when needed.
 
-### Latest session · 21 December 2026
+### Latest session · 27 December 2026
 
-- Established the ongoing two-Mac synchronization routine in `AGENTS.md`. Both machines should start from the latest remote development branch and close out with a verified push of their project changes and handoff.
-- The initial development snapshot has passed a fresh-clone install, typecheck, 18 tests and production build. This session changes the collaboration documentation only.
-- Next development work follows Francois’s direction. Production remains a separate release decision.
+- Prepared the Records archive and paper-style reader integration against the development branch at `7e18da1fdeff49598abb05f5e65698a21a14517e`. The Records Desk remains a private local tool; only explicitly frozen and selected public editions are imported into the website. The initial archive is empty, with two synthetic editions available as local test fixtures.
+- Added the Records desktop shortcut, window, archive and collection routes, genre/experience filters and the existing reader's text controls. Reader HTML is generated from a strictly validated public manifest, with no raw reactions, drafts, databases or credentials. See [Records publication](docs/RECORDS-PUBLICATION.md).
+- All five new adapter and reader-control tests pass with empty and synthetic publications. The import consistency check passes. Full installed Next.js typecheck, lint, build, and rendered desktop/mobile validation remain pending: the full checkout and dependencies were unavailable in the restricted development session. GitHub repository read/write access was restored on 27 December; integration is being synced to the shared development branch. A separate disposable integration branch can carry clearly synthetic preview editions for rendered testing. No production change.
 
 ## Where development stands
 
@@ -39,6 +39,7 @@ GitHub is the shared workspace for the source and this living context. At the st
 | Desktop | The `(desk)` route group shares `app/work/PublicDesktop.tsx`. Files has independent folder tabs and histories for Welcome, Selected work, Releases & radio, Press, and Games. Direct links, focus, minimisation and window positions work within the public shell. `/desktop` redirects home. `app/work/folder-tabs.ts`, `FolderExplorer.tsx`, `PortfolioFrame.tsx`, `components/welcome/PublicDesktopChrome.tsx`. |
 | Identity and type | Official ChamberOS rings/stacked/horizontal/wordmark artwork in `public/brand/chamberos`. About uses the wordmark. New Pixel typography uses Geist Pixel Square/IBM Plex Sans with GothicByte for occasional story headings. Local font subsets keep full fallbacks. `docs/TYPOGRAPHY.md`, `docs/CREATIVE-DIRECTION.md`, `public/fonts/README.md`. |
 | Portfolio | Sourced film, fashion, radio, release and press records with album/recording credits. `lib/work-folders.ts`, `app/work/directory.ts`, `docs/FRNGE-WORK.md`. |
+| Records | Archive at `/records`, edition paths `/records/<slug>`, paper reader embedded in the existing desktop, public-only data compiled via `npm run records:import -- <publication.json>`. See [publication workflow](docs/RECORDS-PUBLICATION.md). |
 | Music | `/music` opens the CH4MB3R Player library, with releases, credits, track versions, queue, shuffle/repeat, provider playback and minimised dock. Files and calendar share the same player. `app/work/Library.tsx`, provider components, `lib/music-catalogue.ts`, `lib/listening-queue.ts`, `content/music/` and `components/player/`. |
 | Settings and clock | Persistent wallpaper, motion, sound and system preferences; fictional device signals; a release/radio calendar sourcing catalogue and published JSON entries from `content/releases`. `components/welcome/SystemSettings.tsx`, `components/calendar`, `lib/calendar-catalogue.ts`, `lib/hooks/use-desk-preferences.ts`. `scripts/release-editor.html` and `.pages.yml` author entries. |
 | Games | Games contains Gogo’s Grocer (till.ch), Paku Paku and A Dark Room. The latter two use licensed bundled sources and isolated frames with scoped saves, muted/hidden handling and cleanup. Dwarfs and Backcountry were rejected. `components/games`, `lib/desktop-games.ts`, `lib/arcade-storage.ts`, `public/arcade/SOURCES.md`. |
@@ -47,6 +48,7 @@ GitHub is the shared workspace for the source and this living context. At the st
 
 ## Read these for continuity
 
+- [Records publication](docs/RECORDS-PUBLICATION.md) describes the private authoring / public website boundary and preview workflow.
 - [Creative direction](docs/CREATIVE-DIRECTION.md) records Francois’s approved visual and product decisions, plus dated proposals. Follow the most recent confirmed direction where older experiments conflict.
 - [Lore and continuity](docs/LORE.md) and [Chamber Times source index](docs/CHAMBER-SOURCES.md) explain the actual world, sourced records and fictional additions. Read before adding Chamber content or desktop story consequences. Recheck primary entries for new lore.
 - [Till art direction](docs/TILL-ART-DIRECTION.md) gives the approved PJ and Sister Crumb drawings, palette, grid and required in-game checks. Keep the portraits specific to Chamber.
