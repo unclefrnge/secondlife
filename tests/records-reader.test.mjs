@@ -93,11 +93,11 @@ test('reader controls execute: filter genres and experiences, clear and print',(
  const e=manifest.collections.find(c=>c.year===2026),html=renderEdition(e);
  const js=html.match(/<script>([\s\S]+)<\/script>/)[1];
  const nodes = new Map(),css=new Map(),classes=new Map(),events=new Map(),papers=[];
- const createNode=(id='')=>({id,hidden:false,value:'',selectedIndex:0,style:{},setAttribute(){},focus(){},scrollIntoView(){},addEventListener(){},querySelector(){return createNode()},replaceChildren(){},append(){},contains(){return false}});
+ const createNode=(id='')=>({id,hidden:false,value:'',selectedIndex:0,style:{},attrs:{},setAttribute(k,v){this.attrs[k]=v},focus(){this.focused=true},scrollIntoView(){this.scrolled=true},addEventListener(){},querySelector(){return createNode()},replaceChildren(){},append(){},contains(){return false}});
  for(const id of ['popup','zoom','font','paper','list','print','lines','reset','focus','exit','chrome','genre-filter','experience-filter','filter-count','no-matches','filter-clear'])nodes.set(id,createNode(id));
  for(const r of e.entries)papers.push({...createNode(),dataset:{genres:JSON.stringify(r.genres),tags:JSON.stringify(r.tags)}});
  const document={getElementById:id=>nodes.get(id),documentElement:{style:{setProperty:(k,v)=>css.set(k,v)},classList:{toggle:(k,v)=>classes.set(k,v)}},querySelectorAll:q=>q==='main article'?papers:[],querySelector:()=>createNode(),addEventListener(){},createElement:()=>createNode()};
- let prints=0;const parent={},window={parent,location:{origin:'https://frn.ge'},print(){prints++},addEventListener:(k,v)=>events.set(k,v)};
+ let prints=0;const parent={postMessage(){}},window={parent,location:{origin:'https://frn.ge'},print(){prints++},addEventListener:(k,v)=>events.set(k,v)};
  const context=createContext({document,window,innerWidth:1000,JSON,parseInt,console});
  new Script(js).runInContext(context);
  assert.equal(nodes.get('filter-count').textContent,'2 of 2 records');
@@ -110,8 +110,8 @@ test('reader controls execute: filter genres and experiences, clear and print',(
  events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-records-width',width:1000}});
  assert.equal(classes.get('reader-compact'),false);
  nodes.get('genre-filter').value='Ambient';nodes.get('genre-filter').onchange();assert.deepEqual(papers.map(p=>p.hidden),[false,true]);
- nodes.get('experience-filter').value='Dance';nodes.get('experience-filter').onchange();assert.equal(nodes.get('no-matches').hidden,false);
- nodes.get('filter-clear').onclick();assert(papers.every(p=>!p.hidden));
+ nodes.get('experience-filter').value='Dance';nodes.get('experience-filter').onchange();assert.equal(nodes.get('no-matches').hidden,false);assert.equal(nodes.get('filter-count').textContent,'0 of 2 records');assert.equal(nodes.get('filter-count').attrs['data-active'],'true');assert.equal(nodes.get('filter-count').scrolled,true);
+ nodes.get('filter-clear').onclick();assert(papers.every(p=>!p.hidden));assert.equal(nodes.get('filter-count').attrs['data-active'],'false');assert.equal(nodes.get('genre-filter').focused,true);
  for(const origin of ['https://example.org','https://frn.ge'])events.get('message')({source:parent,origin,data:{type:'frnge-reading-tool',action:'print'}});
  assert.equal(prints,1);
  events.get('message')({source:parent,origin:'https://example.org',data:{type:'frnge-records-filters',genre:'Ambient',experience:''}});
