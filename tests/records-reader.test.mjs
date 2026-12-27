@@ -104,8 +104,9 @@ test('reader controls execute: filter genres and experiences, clear and print',(
  assert.equal(classes.get('reader-compact'),false);
  events.get('message')({source:parent,origin:'https://example.org',data:{type:'frnge-records-width',width:390}});
  assert.equal(classes.get('reader-compact'),false);
- events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-records-width',width:390}});
+ events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-records-width',width:390,height:400}});
  assert.equal(classes.get('reader-compact'),true);
+ assert.equal(css.get('--host-height'),'400px');assert.equal(classes.get('reader-short'),true);
  assert.equal(css.get('--host-width'),'390px');
  events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-records-width',width:1000}});
  assert.equal(classes.get('reader-compact'),false);

@@ -206,7 +206,7 @@ button[aria-expanded=true]{color:#6ab6ff}
 label{position:relative}
 select{appearance:none;border:1px solid #686868;padding:0 26px 0 9px;height:30px;font-size:14px;background:#262626}
 label svg{position:absolute;right:7px;pointer-events:none;width:14px;height:14px;color:#a8a8a8}
-#popup{position:fixed;z-index:4;background:#181818;color:#f4f4f4;border:1px solid #686868;box-shadow:0 6px 20px #0004;border-radius:3px;padding:5px;max-width:min(94vw,calc(var(--host-width,100vw) - 12px));max-height:65vh;overflow:auto;color-scheme:dark}
+#popup{position:fixed;z-index:4;background:#181818;color:#f4f4f4;border:1px solid #686868;box-shadow:0 6px 20px #0004;border-radius:3px;padding:5px;max-width:min(94vw,calc(var(--host-width,100vw) - 12px));max-height:min(65vh,calc(var(--host-height,100vh) - 12px));overflow:auto;color-scheme:dark}
 #popup button{width:100%;justify-content:flex-start;gap:10px;height:auto;min-height:36px;text-align:left}
 .viewOnly,#filter-count{font:12px Plex,Arial,sans-serif;color:#bdbdbd;white-space:nowrap}
 #filter-count{font:14px/1.5 Plex,Arial,sans-serif;color:#515151;white-space:normal;font-variant-numeric:tabular-nums;margin:0 0 1em}
@@ -225,6 +225,11 @@ label svg{position:absolute;right:7px;pointer-events:none;width:14px;height:14px
 .reader-phone .filterline:has(#filter-clear:disabled){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 .reader-phone #filter-clear:disabled{display:none}
 html{scroll-padding-top:var(--bar)}
+/* The host measures the visible frame. Some mobile engines report a larger
+   layout viewport inside an iframe, so scroll the bounded paper container. */
+html.hosted{overflow:hidden}
+.hosted body{height:var(--host-height,100dvh);overflow-y:auto;overflow-x:hidden;scroll-padding-top:var(--bar);overscroll-behavior:contain}
+
 #no-matches{padding:1em 0}
 /* Paper remains independent of the dark archive chrome. */
 main{max-width:48em;margin:24px auto 60px;padding:2.85em 3.6em 4.5em;background:white;border:1px solid #b7b7b7;box-shadow:0 2px 6px #0002;font:18px/var(--spacing) var(--reading),Georgia,serif;overflow-wrap:anywhere}
@@ -268,13 +273,14 @@ a:hover{text-decoration-thickness:2px}
 .reader-compact .links a{display:inline-flex;align-items:center;min-height:36px}
 .reader-compact article{padding-block:1.45em 1.9em}
 .reader-compact .recordTags{gap:.75em 1.5em}
-@media(max-height:420px){.reader-narrow main{padding-top:1em}}
-@media(max-height:240px){#chrome{position:relative}html{scroll-padding-top:6px}}
+.reader-short.reader-narrow main{padding-top:1em}
+.reader-very-short #chrome{position:relative}html.reader-very-short,.reader-very-short body{scroll-padding-top:6px}
 .hosted .tools{display:none}
 .hosted #popup{right:max(6px,calc(100vw - var(--host-width,100vw) + 6px));min-width:190px;font:15px Plex,Arial,sans-serif}
 .hosted #popup button{min-height:44px}
 
 @media print{
+ html.hosted{overflow:visible}.hosted body{height:auto!important;overflow:visible;max-width:none}
  #chrome,#popup,#filter-count{display:none!important}body{background:white;max-width:none}
  main{padding:0!important;margin:0!important;border:none;box-shadow:none;max-width:none;font-size:12pt!important}
  article{break-inside:avoid}
@@ -285,13 +291,17 @@ The published edition will use the exact words approved by FRNGE in Records Desk
 <article id="record-2" data-genres="[&quot;Electronic&quot;]" data-tags="[&quot;Dance&quot;,&quot;Walking&quot;]"><div class="recordStory hasCover"><figure class="recordCover"><span class="artworkFallback" role="status" hidden>Artwork unavailable</span><img referrerpolicy="no-referrer" loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/93/a7/3f93a72b-0715-48cf-0f28-44428640beb9/66927.jpg/640x640bb.jpg" alt="Memoria cover" width="480" height="480" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></figure><div class="recordCopy"><h2><span class="recordArtist">Carmen Villain</span><span class="titleSeparator">, </span><i class="recordTitle">Memoria</i></h2><small class="recordMeta">LP · 4 Sept 2026 · Smalltown Supersound</small><p class="note">This is a second layout example using catalogue artwork. Its shorter note shows how the page handles a brief entry without forcing additional copy or a fixed-height review. No editorial judgement is implied.</p></div><div class="recordFooter"><div class="recordTags"><div class="recordFacet"><strong>Main genres</strong><span class="genreText">Electronic</span></div><div class="recordFacet"><strong>Fit for</strong><em class="experienceText">Dance / Walking</em></div></div><div class="links"><strong>Listen / buy</strong><div><a href="https://music.apple.com/za/album/memoria/6783470771" target="_blank" rel="noopener noreferrer">Apple Music</a><a href="https://bandcamp.com/search?q=Carmen%20Villain%20Memoria" target="_blank" rel="noopener noreferrer">Search Bandcamp</a></div></div></div></div></article></main><script>const $=id=>document.getElementById(id), root=document.documentElement, menu=$('popup');
 let owner=null;
 function apply(k,v){root.style.setProperty('--'+k,v)}
-let hostWidth=Infinity;
+let hostWidth=Infinity,hostHeight=Infinity;
 function readerWidth(){return Math.min(innerWidth,hostWidth)}
 function resizeReader(){
  const width=readerWidth();
  root.classList.toggle('reader-narrow',width<=880);
  root.classList.toggle('reader-compact',width<=640);
  root.classList.toggle('reader-phone',width<=767);
+ const height=Math.min(typeof innerHeight==='number'?innerHeight:Infinity,hostHeight);
+ root.classList.toggle('reader-short',height<=420);
+ root.classList.toggle('reader-very-short',height<=240);
+ if(Number.isFinite(height))apply('host-height',height+'px');
 
  apply('host-width',width+'px');
  apply('bar',(($('chrome').offsetHeight||50)+12)+'px');
@@ -302,7 +312,7 @@ window.addEventListener('message',event=>{
  const data=event.data;
  if(data?.type==='frnge-records-width'&&Number.isFinite(data.width)&&data.width>0){
   root.classList.toggle('hosted',true);
-  hostWidth=data.width;resizeReader()
+  hostWidth=data.width;if(Number.isFinite(data.height)&&data.height>0)hostHeight=data.height;resizeReader()
  }else if(data?.type==='frnge-reading-tool'){
   if(data.action==='list')$('list').onclick();
   else if(data.action==='print'){dismiss();window.print()}
