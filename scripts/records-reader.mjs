@@ -82,18 +82,20 @@ function listening(r) {
   return links.length?'<div class="links"><strong>Listen / buy</strong><div>'+links.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.label)+(l.kind==='search'&&!/^search\b/i.test(l.label)?' (search)':'')+'</a>').join('')+'</div></div>':'';
 }
 function facetLine(label,values) {
-  if(label==='Listening experience'&&values.length)return '<div class="recordFacet"><strong>Listening experience</strong><em class="experienceText">'+values.map(esc).join(' / ')+'</em></div>';
-  return values.length?'<div class="recordFacet"><strong>'+label+'</strong><span class="facetValues">'+values.map(value=>'<span class="facetTag">'+esc(value)+'</span>').join('')+'</span></div>':'';
+  if(!values.length)return '';
+  const text=values.map(esc).join(' / ');
+  const body=label==='Fit for'?'<em class="experienceText">'+text+'</em>':'<span class="genreText">'+text+'</span>';
+  return '<div class="recordFacet"><strong>'+label+'</strong>'+body+'</div>';
 }
 export function renderEdition(e) {
   validatePublication({schema:'frnge.records.publication.v1',collections:[e]});
   const genres=selectOptions(e.entries.flatMap(r=>r.genres)),experiences=selectOptions(e.entries.flatMap(r=>r.tags));
   const count=e.entries.length+' '+(e.entries.length===1?'record':'records');
   const header='<header class="editionHeader"><h1>'+esc(e.title)+'</h1><div class="editionDate">'+esc(e.issueDate?formatDate(e.issueDate):e.year)+' · '+count+'</div>'+(e.subtitle?'<p class="subtitle">'+esc(e.subtitle)+'</p>':'')+(e.introduction?'<p class="intro">'+esc(e.introduction)+'</p>':'')+'</header>';
-  const controls='<div class="filterline"><label>Genre<select id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option>'+genres+'</select></label><label>Listening experience<select id="experience-filter" aria-label="Filter by listening experience"><option value="">All experiences</option>'+experiences+'</select></label><button id="filter-clear" type="button">Clear</button></div>';
+  const controls='<div class="filterline"><label>Genre<select id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option>'+genres+'</select></label><label>Fit for<select id="experience-filter" aria-label="Fit for"><option value="">Fit for…</option>'+experiences+'</select></label><button id="filter-clear" type="button" aria-label="Clear filters"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 2v5h5M2 7l4-4h6v2h2v7h-2v2H5v-2"/></svg>Clear</button></div>';
   const records=e.entries.map((r,i)=>{
     const cover=r.artworkURL?'<figure class="recordCover"><span class="artworkFallback" role="status" hidden>Artwork unavailable</span><img referrerpolicy="no-referrer" loading="lazy" src="'+esc(r.artworkURL)+'" alt="'+esc(r.title)+' cover" width="480" height="480" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></figure>':'';
-    const facets=facetLine('Genre',r.genres)+facetLine('Listening experience',r.tags);
+    const facets=facetLine('Main genres',r.genres)+facetLine('Fit for',r.tags);
     const links=listening(r);
     const metadata=[r.format,formatDate(r.releaseDate)].filter(Boolean).map(esc).join(' · ');
     return '<article id="record-'+(i+1)+'" data-genres="'+esc(JSON.stringify(r.genres))+'" data-tags="'+esc(JSON.stringify(r.tags))+'"><div class="recordStory'+(cover?' hasCover':'')+'">'+cover+'<div class="recordCopy"><h2><span class="recordArtist">'+esc(r.artist)+'</span><span class="titleSeparator">, </span><i class="recordTitle">'+esc(r.title)+'</i></h2><small class="recordMeta">'+metadata+'</small><p class="note">'+esc(r.note)+'</p></div>'+((facets||links)?'<div class="recordFooter">'+(facets?'<div class="recordTags">'+facets+'</div>':'')+links+'</div>':'')+'</div></article>';

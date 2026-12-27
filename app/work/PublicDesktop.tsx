@@ -58,7 +58,7 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
   const [recordsOpen, setRecordsOpen] = useState(!!linkedRecords);
   const [recordsMini, setRecordsMini] = useState(false);
   const reader = useRef<HTMLIFrameElement>(null);
-  function readingTool(action: 'list' | 'settings' | 'focus' | 'more') {
+  function readingTool(action: 'list' | 'print') {
     reader.current?.contentWindow?.postMessage({ type: 'frnge-reading-tool', action }, '*');
   }
   const [recordsSlug, setRecordsSlug] = useState(linkedRecords ?? 'archive');
@@ -285,14 +285,12 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
               onPointerDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()} onClick={() => openRecords('archive')} />
             <span title={edition.title}>{edition.title}</span>
             <div className={styles.readerActions} onPointerDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()}>
-              <button type="button" title="Document outline" aria-label="Document outline" onClick={() => readingTool('list')}>
+              <button type="button" title="Chapters" aria-label="Chapters" onClick={() => readingTool('list')}>
                 <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h2m3 0h11M2 10h2m3 0h11M2 15h2m3 0h11"/></svg>
               </button>
-              <button type="button" title="Reading settings" aria-label="Reading settings" onClick={() => readingTool('settings')}>Aa</button>
-              <button type="button" title="Distraction-free reading" aria-label="Distraction-free reading" onClick={() => readingTool('focus')}>
-                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+              <button type="button" title="Print" aria-label="Print" onClick={() => readingTool('print')}>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5zM14 9h2"/></svg>
               </button>
-              <button type="button" title="Reading tools" aria-label="Reading tools" onClick={() => readingTool('more')}>•••</button>
             </div>
           </div> : undefined}
           hidden={recordsMini} expanded={expanded && large.includes('records')} focused={front === 'records'}

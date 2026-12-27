@@ -51,8 +51,8 @@ test('editorial layout uses a plain heading, readable date, distinct titles and 
  assert(html.includes('class="recordArtist">Synthetic Artist A'));
  assert(html.includes('class="recordTitle">Test Record One'));
  assert(html.includes('class="recordCover"'));
- assert(html.includes('class="recordFacet"><strong>Genre</strong><span class="facetValues"><span class="facetTag">Ambient</span><span class="facetTag">IDM</span>'));
- assert(html.includes('class="recordFacet"><strong>Listening experience</strong><em class="experienceText">Headphones / Late night</em>'));
+ assert(html.includes('class="recordFacet"><strong>Main genres</strong><span class="genreText">Ambient / IDM</span>'));
+ assert(html.includes('class="recordFacet"><strong>Fit for</strong><em class="experienceText">Headphones / Late night</em>'));
  assert(html.includes('.experienceText{font:italic 400 1em/1.5 Georgia,serif;color:#737373'));
  assert.equal((html.match(/<figure class="recordCover">/g)||[]).length,1);
  assert(html.includes('.recordCover{float:left;width:40%'));
@@ -61,7 +61,8 @@ test('editorial layout uses a plain heading, readable date, distinct titles and 
  assert(!html.includes('id="center"'));
  assert(!html.includes('id="colour"'));
  assert(html.includes('--ui-blue:#208ef4'));
- assert(html.indexOf('id="focus"')<html.indexOf('id="genre-filter"'));
+ assert(!html.includes('facetTag'));
+ assert(!/id="(font|zoom|lines|reset|focus)"/.test(html));
  assert(html.indexOf('id="genre-filter"')<html.indexOf('id="paper"'));
  assert(html.includes('class="recordStory hasCover"'));
  assert(html.includes('class="recordCopy"><h2>'));
@@ -88,7 +89,7 @@ test('generated readers and index are deterministic and match the actual export'
   assert.deepEqual(new Set(edition.tags),new Set(source.entries.flatMap(r=>r.tags)));
  }
 });
-test('reader controls execute: filter genres and experiences, clear, zoom, font, reset',()=>{
+test('reader controls execute: filter genres and experiences, clear and print',()=>{
  const e=manifest.collections.find(c=>c.year===2026),html=renderEdition(e);
  const js=html.match(/<script>([\s\S]+)<\/script>/)[1];
  const nodes = new Map(),css=new Map(),classes=new Map(),events=new Map(),papers=[];
@@ -96,7 +97,7 @@ test('reader controls execute: filter genres and experiences, clear, zoom, font,
  for(const id of ['popup','zoom','font','paper','list','print','lines','reset','focus','exit','chrome','genre-filter','experience-filter','filter-count','no-matches','filter-clear'])nodes.set(id,createNode(id));
  for(const r of e.entries)papers.push({...createNode(),dataset:{genres:JSON.stringify(r.genres),tags:JSON.stringify(r.tags)}});
  const document={getElementById:id=>nodes.get(id),documentElement:{style:{setProperty:(k,v)=>css.set(k,v)},classList:{toggle:(k,v)=>classes.set(k,v)}},querySelectorAll:q=>q==='main article'?papers:[],querySelector:()=>createNode(),addEventListener(){},createElement:()=>createNode()};
- const parent={},window={parent,location:{origin:'https://frn.ge'},print(){},addEventListener:(k,v)=>events.set(k,v)};
+ let prints=0;const parent={},window={parent,location:{origin:'https://frn.ge'},print(){prints++},addEventListener:(k,v)=>events.set(k,v)};
  const context=createContext({document,window,innerWidth:1000,JSON,parseInt,console});
  new Script(js).runInContext(context);
  assert.equal(nodes.get('filter-count').textContent,'2 of 2 records');
@@ -111,12 +112,8 @@ test('reader controls execute: filter genres and experiences, clear, zoom, font,
  nodes.get('genre-filter').value='Ambient';nodes.get('genre-filter').onchange();assert.deepEqual(papers.map(p=>p.hidden),[false,true]);
  nodes.get('experience-filter').value='Dance';nodes.get('experience-filter').onchange();assert.equal(nodes.get('no-matches').hidden,false);
  nodes.get('filter-clear').onclick();assert(papers.every(p=>!p.hidden));
- const toggle=()=>events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-reading-tool',action:'focus'}});
- toggle();assert.equal(nodes.get('chrome').hidden,true);
- toggle();assert.equal(nodes.get('chrome').hidden,false);
- nodes.get('zoom').value='125%';nodes.get('zoom').onchange();assert.equal(nodes.get('paper').style.fontSize,'22.5px');
- nodes.get('font').selectedIndex=1;nodes.get('font').onchange();assert.equal(css.get('--reading'),'"Times New Roman"');
- nodes.get('reset').onclick();assert.equal(css.get('--reading'),'Georgia');
+ for(const origin of ['https://example.org','https://frn.ge'])events.get('message')({source:parent,origin,data:{type:'frnge-reading-tool',action:'print'}});
+ assert.equal(prints,1);
  events.get('message')({source:parent,origin:'https://example.org',data:{type:'frnge-records-filters',genre:'Ambient',experience:''}});
  assert(papers.every(p=>!p.hidden));
  events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-records-filters',genre:'Ambient',experience:''}});
