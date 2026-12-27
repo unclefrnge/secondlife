@@ -41,4 +41,4 @@ The six adapter tests and generation consistency check pass. Both preview builds
 
 The title leads directly into the date and count. Long notes wrap beneath the cover. Genre pills sit alongside plain italic listening experiences where space allows. The toolbar uses accessible names and compact dropdowns. The archive orders collections by descending year, giving the first entry a larger italic title. The mobile reader hides the editing strip at 767 px and below while retaining archive navigation and filters.
 
-The window bar contains archive navigation, the edition title and reading tools. Narrow windows group the tools in one menu. Only the filters remain below. The sandbox receives width and named reading commands from the parent and handles preferences locally.
+The window bar contains archive navigation, the plain edition title, Chapters and Print. Very narrow windows retain Chapters and use browser printing. Typography is fixed. Main genres and Fit for use the existing genres and tags arrays. Only the filters remain below. The sandbox receives width and named reading commands from the parent and handles preferences locally.

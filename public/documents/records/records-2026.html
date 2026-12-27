@@ -203,21 +203,20 @@ button[aria-expanded=true]{color:#6ab6ff}
 #chrome{position:sticky;top:0;z-index:3;background:var(--ui-black);color:#f5f5f5;border-bottom:1px solid #686868;box-shadow:0 2px 4px #0003;color-scheme:dark}
 .tools{gap:4px;padding:4px 12px;background:var(--ui-surface);overflow-x:auto;justify-content:safe center;scrollbar-width:thin}
 .tools>*{flex-shrink:0}
-.sep{width:1px;height:21px;background:#545454;margin:0 5px}
 label{position:relative}
 select{appearance:none;border:1px solid #686868;padding:0 26px 0 9px;height:30px;font-size:14px;background:#262626}
-#font{width:137px}
-#zoom{width:78px}
 label svg{position:absolute;right:7px;pointer-events:none;width:14px;height:14px;color:#a8a8a8}
-#popup,#exit{position:fixed;z-index:4;background:#181818;color:#f4f4f4;border:1px solid #686868;box-shadow:0 6px 20px #0004;border-radius:3px;padding:5px;max-width:min(94vw,calc(var(--host-width,100vw) - 12px));max-height:65vh;overflow:auto;color-scheme:dark}
+#popup{position:fixed;z-index:4;background:#181818;color:#f4f4f4;border:1px solid #686868;box-shadow:0 6px 20px #0004;border-radius:3px;padding:5px;max-width:min(94vw,calc(var(--host-width,100vw) - 12px));max-height:65vh;overflow:auto;color-scheme:dark}
 #popup button{width:100%;justify-content:flex-start;gap:10px;height:auto;min-height:36px;text-align:left}
-#exit{top:10px;right:max(10px,calc(100vw - var(--host-width,100vw) + 10px));padding:5px 11px}
 .viewOnly,#filter-count{font:12px Plex,Arial,sans-serif;color:#bdbdbd;white-space:nowrap}
 #filter-count{font-variant-numeric:tabular-nums;margin-left:8px}
-.filterline{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,14rem) auto;justify-content:center;align-items:center;gap:10px;padding:7px 12px;background:#363636;border-top:1px solid #505050;color:#fff;font:14px Plex,Arial,sans-serif}
+.filterline{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,14rem) auto;justify-content:center;align-items:center;gap:10px;padding:7px 12px;background:#1d1f1b;border-top:1px solid #30342e;color:#fff;font:14px Plex,Arial,sans-serif}
 .filterline label{min-width:0;font-size:0}
 .filterline select{appearance:auto;width:100%;min-width:0;padding:0 8px;height:32px;background:#242424;border-color:#636363;text-overflow:ellipsis}
-.filterline #filter-clear{color:#a6d5ff;text-decoration:underline;text-underline-offset:3px}
+.filterline #filter-clear{gap:5px;color:#ddd;font-size:13px}
+#filter-clear svg{width:13px;height:13px;stroke-width:1.5}
+#filter-clear:hover{color:white;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:no-preference){#filter-clear svg{transition:transform .15s ease-out}#filter-clear:hover svg{transform:rotate(-30deg)}}
 .filterline #filter-clear:disabled{visibility:hidden}
 .reader-phone .filterline{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;padding:5px 7px;gap:5px}
 .reader-phone .filterline select{height:40px;padding:0 3px;font-size:13px}
@@ -250,9 +249,9 @@ h2{line-height:1.16;margin:0 0 .55em;letter-spacing:-.018em;font-weight:400;font
 .recordTags{display:flex;flex-wrap:wrap;gap:.85em 2.5em;align-items:start}
 .recordFacet,.links{display:grid;gap:.3em}
 .recordFacet strong,.links strong{font-size:.84em;font-weight:600;color:#686868}
-.facetValues,.links div{min-width:0;display:flex;gap:.3em .4em;flex-wrap:wrap;align-items:baseline}
+.links div{min-width:0;display:flex;gap:.3em .4em;flex-wrap:wrap;align-items:baseline}
 .experienceText{font:italic 400 1em/1.5 Georgia,serif;color:#737373;padding-block:2px}
-.facetTag{display:inline-block;background:#f4f4f4;color:#333;border:1px solid #dedede;border-radius:3px;padding:2px 7px}
+.genreText{font:400 1em/1.5 Georgia,serif;color:#494949;padding-block:2px}
 .links div{gap:.4em 1.2em}
 .links a{text-decoration:underline;text-underline-offset:3px}
 a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
@@ -269,19 +268,16 @@ a:hover{text-decoration-thickness:2px}
 .hosted #popup{right:max(6px,calc(100vw - var(--host-width,100vw) + 6px));min-width:190px;font:15px Plex,Arial,sans-serif}
 .hosted #popup button{min-height:44px}
 
-.reader-compact .sep{margin:0 3px}
-.reader-compact #font{width:105px}
-.reader-compact #zoom{width:73px}
 @media print{
- #chrome,#exit,#popup{display:none!important}body{background:white;max-width:none}
+ #chrome,#popup{display:none!important}body{background:white;max-width:none}
  main{padding:0!important;margin:0!important;border:none;box-shadow:none;max-width:none;font-size:12pt!important}
  article{break-inside:avoid}
 }
-</style><body><div id="chrome"><div class="tools" role="group" aria-label="Reading tools"><button id="list" title="Document outline" aria-label="Document outline"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M1 4H4M1 9H4M1 14H4M6 4H17M6 9H17M6 14H17"/></svg></button><button id="print" title="Print document" aria-label="Print document"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M5 7V2H13V7M5 13H2V7H16V13H13M5 11H13V16H5Z"/></svg></button><span class="sep"></span><label title="Document zoom"><select id="zoom" aria-label="Document zoom"><option>80%</option><option>90%</option><option>100%</option><option>110%</option><option>125%</option><option>150%</option></select><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 7H6V9H8V11H10V9H12V7H14"/></svg></label><label title="Reading font"><select id="font" aria-label="Reading font"><option>Georgia</option><option>Times New Roman</option><option>IBM Plex Sans</option><option>Chamber Pixel</option></select><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 7H6V9H8V11H10V9H12V7H14"/></svg></label><span class="sep"></span><button id="lines" title="Line spacing" aria-label="Line spacing"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 2V16M1 5H5M1 13H5M8 3H17M8 9H17M8 15H17"/></svg></button><span class="sep"></span><button id="reset" title="Reset reading preferences" aria-label="Reset reading preferences"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M2 3V8H7M3 7L7 3H13V5H15V7H16V12H14V14H12V15H6V13H4"/></svg></button><button id="focus" title="Distraction-free reading" aria-label="Distraction-free reading"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M1 7V2H6M12 2H17V7M17 11V16H12M6 16H1V11"/></svg></button><span id="filter-count" role="status"></span></div><div class="filterline"><label>Genre<select id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option><option value="Alternative">Alternative</option><option value="Electronic">Electronic</option></select></label><label>Listening experience<select id="experience-filter" aria-label="Filter by listening experience"><option value="">All experiences</option><option value="Dance">Dance</option><option value="Headphones">Headphones</option><option value="Late night">Late night</option><option value="Walking">Walking</option></select></label><button id="filter-clear" type="button">Clear</button></div></div><div id="popup" hidden></div><button id="exit" hidden>Show toolbar</button><main id="paper"><header class="editionHeader"><h1>Records of 2026</h1><div class="editionDate">27 Dec 2026 · 2 records</div><p class="subtitle">Layout test only · not a FRNGE selection</p><p class="intro">A demonstration of the collection layout using two records from the public music catalogue. The listening tags and example text below are for interface testing, not reviews or recommendations. The real archive has not been published.</p></header><p id="no-matches" hidden>No records match these filters.</p><article id="record-1" data-genres="[&quot;Electronic&quot;,&quot;Alternative&quot;]" data-tags="[&quot;Headphones&quot;,&quot;Late night&quot;]"><div class="recordStory hasCover"><figure class="recordCover"><span class="artworkFallback" role="status" hidden>Artwork unavailable</span><img referrerpolicy="no-referrer" loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/f7/ee/18f7ee40-b891-3d7f-e0b3-e4e2470cbdac/5056818808906.png/640x640bb.jpg" alt="Inferno cover" width="480" height="480" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></figure><div class="recordCopy"><h2><span class="recordArtist">Boards of Canada</span><span class="titleSeparator">, </span><i class="recordTitle">Inferno</i></h2><small class="recordMeta">Album · 29 May 2026</small><p class="note">This entry is here to demonstrate the look of an album with its artwork, metadata and a longer passage of text. No opinion or personal listening account has been supplied.
+</style><body><div id="chrome"><div class="tools" role="group" aria-label="Reading tools"><button id="list" title="Chapters" aria-label="Chapters"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M1 4H4M1 9H4M1 14H4M6 4H17M6 9H17M6 14H17"/></svg></button><button id="print" title="Print document" aria-label="Print document"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M5 7V2H13V7M5 13H2V7H16V13H13M5 11H13V16H5Z"/></svg></button><span id="filter-count" role="status"></span></div><div class="filterline"><label>Genre<select id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option><option value="Alternative">Alternative</option><option value="Electronic">Electronic</option></select></label><label>Fit for<select id="experience-filter" aria-label="Fit for"><option value="">Fit for…</option><option value="Dance">Dance</option><option value="Headphones">Headphones</option><option value="Late night">Late night</option><option value="Walking">Walking</option></select></label><button id="filter-clear" type="button" aria-label="Clear filters"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 2v5h5M2 7l4-4h6v2h2v7h-2v2H5v-2"/></svg>Clear</button></div></div><div id="popup" hidden></div><main id="paper"><header class="editionHeader"><h1>Records of 2026</h1><div class="editionDate">27 Dec 2026 · 2 records</div><p class="subtitle">Layout test only · not a FRNGE selection</p><p class="intro">A demonstration of the collection layout using two records from the public music catalogue. The listening tags and example text below are for interface testing, not reviews or recommendations. The real archive has not been published.</p></header><p id="no-matches" hidden>No records match these filters.</p><article id="record-1" data-genres="[&quot;Electronic&quot;,&quot;Alternative&quot;]" data-tags="[&quot;Headphones&quot;,&quot;Late night&quot;]"><div class="recordStory hasCover"><figure class="recordCover"><span class="artworkFallback" role="status" hidden>Artwork unavailable</span><img referrerpolicy="no-referrer" loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/f7/ee/18f7ee40-b891-3d7f-e0b3-e4e2470cbdac/5056818808906.png/640x640bb.jpg" alt="Inferno cover" width="480" height="480" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></figure><div class="recordCopy"><h2><span class="recordArtist">Boards of Canada</span><span class="titleSeparator">, </span><i class="recordTitle">Inferno</i></h2><small class="recordMeta">Album · 29 May 2026</small><p class="note">This entry is here to demonstrate the look of an album with its artwork, metadata and a longer passage of text. No opinion or personal listening account has been supplied.
 
-The published edition will use the exact words approved by FRNGE in Records Desk. This longer passage shows how the writing continues across the full width of the page once it passes the bottom of the cover.</p></div><div class="recordFooter"><div class="recordTags"><div class="recordFacet"><strong>Genre</strong><span class="facetValues"><span class="facetTag">Electronic</span><span class="facetTag">Alternative</span></span></div><div class="recordFacet"><strong>Listening experience</strong><em class="experienceText">Headphones / Late night</em></div></div><div class="links"><strong>Listen / buy</strong><div><a href="https://music.apple.com/za/album/inferno/1890015523" target="_blank" rel="noopener noreferrer">Apple Music</a><a href="https://bandcamp.com/search?q=Boards%20of%20Canada%20Inferno" target="_blank" rel="noopener noreferrer">Search Bandcamp</a></div></div></div></div></article>
-<article id="record-2" data-genres="[&quot;Electronic&quot;]" data-tags="[&quot;Dance&quot;,&quot;Walking&quot;]"><div class="recordStory hasCover"><figure class="recordCover"><span class="artworkFallback" role="status" hidden>Artwork unavailable</span><img referrerpolicy="no-referrer" loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/93/a7/3f93a72b-0715-48cf-0f28-44428640beb9/66927.jpg/640x640bb.jpg" alt="Memoria cover" width="480" height="480" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></figure><div class="recordCopy"><h2><span class="recordArtist">Carmen Villain</span><span class="titleSeparator">, </span><i class="recordTitle">Memoria</i></h2><small class="recordMeta">Album · 4 Sept 2026</small><p class="note">This is a second layout example using catalogue artwork. Its shorter note shows how the page handles a brief entry without forcing additional copy or a fixed-height review. No editorial judgement is implied.</p></div><div class="recordFooter"><div class="recordTags"><div class="recordFacet"><strong>Genre</strong><span class="facetValues"><span class="facetTag">Electronic</span></span></div><div class="recordFacet"><strong>Listening experience</strong><em class="experienceText">Dance / Walking</em></div></div><div class="links"><strong>Listen / buy</strong><div><a href="https://music.apple.com/za/album/memoria/6783470771" target="_blank" rel="noopener noreferrer">Apple Music</a><a href="https://bandcamp.com/search?q=Carmen%20Villain%20Memoria" target="_blank" rel="noopener noreferrer">Search Bandcamp</a></div></div></div></div></article></main><script>const $=id=>document.getElementById(id), root=document.documentElement, menu=$('popup');
-let owner=null,spacing='1.56';
+The published edition will use the exact words approved by FRNGE in Records Desk. This longer passage shows how the writing continues across the full width of the page once it passes the bottom of the cover.</p></div><div class="recordFooter"><div class="recordTags"><div class="recordFacet"><strong>Main genres</strong><span class="genreText">Electronic / Alternative</span></div><div class="recordFacet"><strong>Fit for</strong><em class="experienceText">Headphones / Late night</em></div></div><div class="links"><strong>Listen / buy</strong><div><a href="https://music.apple.com/za/album/inferno/1890015523" target="_blank" rel="noopener noreferrer">Apple Music</a><a href="https://bandcamp.com/search?q=Boards%20of%20Canada%20Inferno" target="_blank" rel="noopener noreferrer">Search Bandcamp</a></div></div></div></div></article>
+<article id="record-2" data-genres="[&quot;Electronic&quot;]" data-tags="[&quot;Dance&quot;,&quot;Walking&quot;]"><div class="recordStory hasCover"><figure class="recordCover"><span class="artworkFallback" role="status" hidden>Artwork unavailable</span><img referrerpolicy="no-referrer" loading="lazy" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/93/a7/3f93a72b-0715-48cf-0f28-44428640beb9/66927.jpg/640x640bb.jpg" alt="Memoria cover" width="480" height="480" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></figure><div class="recordCopy"><h2><span class="recordArtist">Carmen Villain</span><span class="titleSeparator">, </span><i class="recordTitle">Memoria</i></h2><small class="recordMeta">Album · 4 Sept 2026</small><p class="note">This is a second layout example using catalogue artwork. Its shorter note shows how the page handles a brief entry without forcing additional copy or a fixed-height review. No editorial judgement is implied.</p></div><div class="recordFooter"><div class="recordTags"><div class="recordFacet"><strong>Main genres</strong><span class="genreText">Electronic</span></div><div class="recordFacet"><strong>Fit for</strong><em class="experienceText">Dance / Walking</em></div></div><div class="links"><strong>Listen / buy</strong><div><a href="https://music.apple.com/za/album/memoria/6783470771" target="_blank" rel="noopener noreferrer">Apple Music</a><a href="https://bandcamp.com/search?q=Carmen%20Villain%20Memoria" target="_blank" rel="noopener noreferrer">Search Bandcamp</a></div></div></div></div></article></main><script>const $=id=>document.getElementById(id), root=document.documentElement, menu=$('popup');
+let owner=null;
 function apply(k,v){root.style.setProperty('--'+k,v)}
 let hostWidth=Infinity;
 function readerWidth(){return Math.min(innerWidth,hostWidth)}
@@ -302,33 +298,14 @@ window.addEventListener('message',event=>{
   root.classList.toggle('hosted',true);
   hostWidth=data.width;resizeReader()
  }else if(data?.type==='frnge-reading-tool'){
-  if(data.action==='focus'){dismiss();focusView(!$('chrome').hidden)}
-  else if(data.action==='list')$('list').onclick();
-  else if(data.action==='settings')settings();
-  else if(data.action==='more')pop('more',[
-   ['Document outline',()=>$('list').onclick()],['Reading settings',settings],
-   [$('chrome').hidden?'Show filters':'Distraction-free reading',() => focusView(!$('chrome').hidden)]
-  ]);
+  if(data.action==='list')$('list').onclick();
+  else if(data.action==='print'){dismiss();window.print()}
  }else if(data?.type==='frnge-records-filters'&&typeof data.genre==='string'&&typeof data.experience==='string'){
 
   genre.value=data.genre;experience.value=data.experience;filterRecords();resizeReader()
  }
 })
 function dismiss(){if(owner)owner.setAttribute('aria-expanded','false');menu.hidden=true;owner=null}
-function settings(){
- function choose(id){
-  const field=$(id);
-  pop(id,[...field.options].map(option=>[option.text+(option.selected?' ✓':''),()=>{
-   field.value=option.value;field.onchange()
-  }]))
- }
- pop('settings',[
-  ['Text size   '+$('zoom').value,()=>choose('zoom')],
-  ['Font   '+$('font').value,()=>choose('font')],
-  ['Line spacing',()=>$('lines').onclick()],
-  ['Print',()=>window.print()],['Reset preferences',reset]
- ])
-}
 function pop(id,choices){
  const b=$(id)||$('chrome'),same=owner===b&&menu.dataset.tool===id;
  menu.dataset.tool=id;dismiss();if(same)return;
@@ -345,17 +322,10 @@ function pop(id,choices){
  menu.style.left=Math.max(6,Math.min(readerWidth()-menu.offsetWidth-8,rect.left))+'px';
  menu.style.top=rect.bottom+6+'px';menu.firstChild.focus({preventScroll:true})
 }
-$('font').onchange=()=>apply('reading',['Georgia','"Times New Roman"','Plex','Pixel'][$('font').selectedIndex]);
-$('zoom').onchange=()=>{$('paper').style.fontSize=18*parseInt($('zoom').value)/100+'px'};
-$('lines').onclick=()=>pop('lines',[['Compact','1.3'],['Normal','1.56'],['Relaxed','1.9']].map(([n,v])=>[n+(spacing===v?' ✓':''),()=>apply('spacing',spacing=v)]));
 $('list').onclick=()=>pop('list',[...document.querySelectorAll('main header,article:not([hidden])')].map((a,i)=>[i?a.querySelector('h2').textContent:'Introduction',()=>{a.tabIndex=-1;a.focus({preventScroll:true});a.scrollIntoView()}]));
 $('print').onclick=()=>window.print();
-function focusView(on){$('chrome').hidden=on;$('exit').hidden=!on;apply('bar',on?'48px':(($('chrome').offsetHeight||50)+12)+'px');$(on?'exit':'focus').focus({preventScroll:true})}
-$('focus').onclick=()=>focusView(true);$('exit').onclick=()=>focusView(false);
-function reset(){$('zoom').value='100%';$('font').selectedIndex=0;$('zoom').onchange();$('font').onchange();apply('spacing',spacing='1.56')}
-$('reset').onclick=reset;reset();
 document.addEventListener('pointerdown',e=>{if(owner&&(hostWidth!==Infinity||!owner.contains(e.target))&&!menu.contains(e.target))dismiss()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(owner){owner.focus();dismiss()}else if($('chrome').hidden)focusView(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(owner){owner.focus();dismiss()}}});
 const genre=$('genre-filter'),experience=$('experience-filter');
 function filterRecords(){
  let count=0;
