@@ -25,7 +25,7 @@ import styles from './work.module.css';
 type GameId = ArcadeGame['id'];
 type WindowId = 'files' | 'player' | 'records' | GameId;
 
-function RecordsDocument({ edition, active, frame }: { frame: React.RefObject<HTMLIFrameElement | null>; edition: RecordsEdition; active: boolean }) {
+function RecordsDocument({ edition, active, frame }: { frame: React.RefObject<HTMLIFrameElement>; edition: RecordsEdition; active: boolean }) {
 
   function sendWidth() {
     const element = frame.current;
