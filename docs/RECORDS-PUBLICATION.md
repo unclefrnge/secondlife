@@ -39,4 +39,4 @@ The six adapter tests and generation consistency check pass. Both preview builds
 
 ## Reader revision
 
-The title leads directly into the date and count. Long notes wrap beneath the cover. Genre and listening experience sit alongside each other where space allows. The mobile reader hides the editing strip at 767 px and below while retaining archive navigation and filters.
+The title leads directly into the date and count. Long notes wrap beneath the cover. Genre pills sit alongside plain italic listening experiences where space allows. The toolbar uses accessible names and compact dropdowns. The archive orders collections by descending year, giving the first entry a larger italic title. The mobile reader hides the editing strip at 767 px and below while retaining archive navigation and filters.
