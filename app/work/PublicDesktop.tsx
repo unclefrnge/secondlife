@@ -58,10 +58,26 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
   const [recordsOpen, setRecordsOpen] = useState(!!linkedRecords);
   const [recordsMini, setRecordsMini] = useState(false);
   const reader = useRef<HTMLIFrameElement>(null);
+  const chapterButton = useRef<HTMLButtonElement>(null);
+  const [chaptersOpen, setChaptersOpen] = useState(false);
+  useEffect(() => {
+    function onReaderMessage(event: MessageEvent) {
+      // Only the current opaque-origin Records frame can update its own UI state.
+      if (!reader.current || event.source !== reader.current.contentWindow || event.origin !== 'null') return;
+      if (event.data?.type === 'frnge-chapter-state' && typeof event.data.open === 'boolean') {
+        setChaptersOpen(event.data.open);
+        if (!event.data.open && event.data.restoreFocus === true) chapterButton.current?.focus();
+      }
+    }
+    window.addEventListener('message', onReaderMessage);
+    return () => window.removeEventListener('message', onReaderMessage);
+  }, []);
+
   function readingTool(action: 'list' | 'print') {
     reader.current?.contentWindow?.postMessage({ type: 'frnge-reading-tool', action }, '*');
   }
   const [recordsSlug, setRecordsSlug] = useState(linkedRecords ?? 'archive');
+  useEffect(() => { setChaptersOpen(false); }, [recordsSlug, recordsOpen, recordsMini]);
   const [musicOpen, setMusicOpen] = useState(pathname === '/music');
   const [incoming, setIncoming] = useState<Recording | null>(null);
   const [mini, setMini] = useState(false);
@@ -285,7 +301,7 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
               onPointerDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()} onClick={() => openRecords('archive')} />
             <span title={edition.title}>{edition.title}</span>
             <div className={styles.readerActions} onPointerDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()}>
-              <button type="button" title="Chapters" aria-label="Chapters" onClick={() => readingTool('list')}>
+              <button ref={chapterButton} type="button" title="Chapters" aria-label="Chapters" aria-expanded={chaptersOpen} onClick={() => readingTool('list')}>
                 <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h2m3 0h11M2 10h2m3 0h11M2 15h2m3 0h11"/></svg>
               </button>
               <button type="button" title="Print" aria-label="Print" onClick={() => readingTool('print')}>

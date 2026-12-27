@@ -101,7 +101,7 @@ export function renderEdition(e) {
     const metadata=[/^album$/i.test(r.format)?'LP':r.format,formatDate(r.releaseDate),r.recordLabel].filter(Boolean).map(esc).join(' · ');
     return '<article id="record-'+(i+1)+'" data-genres="'+esc(JSON.stringify(r.genres))+'" data-tags="'+esc(JSON.stringify(r.tags))+'"><div class="recordStory'+(cover?' hasCover':'')+'">'+cover+'<div class="recordCopy"><h2><span class="recordArtist">'+esc(r.artist)+'</span><span class="titleSeparator">, </span><i class="recordTitle">'+esc(r.title)+'</i></h2><small class="recordMeta">'+metadata+'</small><p class="note">'+esc(r.note)+'</p></div>'+((facets||links)?'<div class="recordFooter">'+(facets?'<div class="recordTags">'+facets+'</div>':'')+links+'</div>':'')+'</div></article>';
   }).join('\n');
-  return template.replace('<!-- RECORDS_TITLE -->',()=>esc(e.title)+' · FRNGE').replace('<!-- RECORDS_FILTERS -->',()=>controls).replace('<!-- RECORDS_BODY -->',()=>header+'<p id="no-matches" hidden>No records match these filters.</p>'+records);
+  return template.replace('<!-- RECORDS_TITLE -->',()=>esc(e.title)+' · FRNGE').replace('<!-- RECORDS_FILTERS -->',()=>controls).replace('<!-- RECORDS_BODY -->',()=>header+'<p id="filter-count" role="status" aria-live="polite" aria-atomic="true"></p><p id="no-matches" hidden>No records match these filters.</p>'+records);
 }
 export function publicationFiles(value) {
   const manifest=validatePublication(value);
