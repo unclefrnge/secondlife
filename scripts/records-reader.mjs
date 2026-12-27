@@ -82,7 +82,7 @@ function listening(r) {
   return links.length?'<div class="links"><strong>Listen / buy</strong><div>'+links.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.label)+(l.kind==='search'&&!/^search\b/i.test(l.label)?' (search)':'')+'</a>').join('')+'</div></div>':'';
 }
 function facetLine(label,values) {
-  if(label==='Listening experience'&&values.length)return '<div class="recordFacet"><strong>Listening experience</strong><em class="experienceText">'+values.map(esc).join(' · ')+'</em></div>';
+  if(label==='Listening experience'&&values.length)return '<div class="recordFacet"><strong>Listening experience</strong><em class="experienceText">'+values.map(esc).join(' / ')+'</em></div>';
   return values.length?'<div class="recordFacet"><strong>'+label+'</strong><span class="facetValues">'+values.map(value=>'<span class="facetTag">'+esc(value)+'</span>').join('')+'</span></div>':'';
 }
 export function renderEdition(e) {
