@@ -242,8 +242,8 @@ h2{line-height:1.16;text-wrap:balance;margin:0 0 .55em;letter-spacing:-.018em;fo
 .recordTitle{display:block;font:italic 400 1.75em/1.16 var(--reading),Georgia,serif;letter-spacing:-.035em;margin-top:.14em}
 .titleSeparator{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .recordMeta{display:block;margin:.6em 0 1.05em;font:.73em/1.5 Plex,Arial,sans-serif;color:#596157;text-align:var(--align)}
-.recordCover{float:right;width:min(37%,11.9em);aspect-ratio:1;margin:0 0 .85em 1.45em;position:relative;display:grid;place-items:center;background:#e3e8e0;color:#485749;outline:1px solid #d9dfd6;outline-offset:-1px;text-align:center}
-.recordCover figcaption{padding:.6em;font:.68em/1.4 Pixel,monospace}
+.recordCover{float:left;width:40%;aspect-ratio:1;margin:0 1.45em .85em 0;position:relative;display:grid;place-items:center;background:#e3e8e0;color:#485749;outline:1px solid #d9dfd6;outline-offset:-1px;text-align:center}
+.artworkFallback{padding:.6em;font:.68em/1.4 Pixel,monospace}
 .recordCover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .recordFooter{display:grid;gap:.52em;margin-top:1.25em;padding-top:.8em;border-top:1px solid #e0e4de;font:.77em/1.6 Plex,Arial,sans-serif;color:#485749}
 .recordTags{display:grid;gap:.28em}
@@ -261,10 +261,10 @@ a:hover{text-decoration-thickness:2px}
  h1{font-size:2.16em}
  .recordArtist{font-size:1.18em}
  .recordTitle{font-size:1.47em}
- .recordCover{float:none;width:min(100%,11em);margin:0 0 1em}
+ .recordCover{float:none;width:100%;max-width:24rem;margin:0 0 1.2em}
  .recordFooter{font-size:.77em}
  .filterline #filter-count{margin-left:0}
- .tools{padding:5px 7px;gap:1px}.sep{margin:0 3px}#font{width:105px}#zoom{width:73px}
+ .tools{padding:5px 7px;gap:1px;justify-content:flex-start}.sep{margin:0 3px}#font{width:105px}#zoom{width:73px}
 }
 @media print{
  #chrome,#exit,#popup,.filterline{display:none!important}body{background:white}

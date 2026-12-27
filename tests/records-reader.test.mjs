@@ -39,7 +39,7 @@ test('document preserves exact prose, escapes markup, labels searches and is unr
  assert(html.includes('Bandcamp (search)'));assert(html.includes('https://i.scdn.co/image/test'));
  assert(html.includes('id="genre-filter"'));assert(html.includes('id="experience-filter"'));
  assert(!html.includes('counter-increment:album'));assert(!html.includes('My favourite records of 2026'));
- assert(html.includes('alt="'+r.title+' cover"'));assert(html.includes('onerror="this.hidden=true"'));
+ assert(html.includes('alt="'+r.title+' cover"'));assert(html.includes('onerror="this.hidden=true;this.previousElementSibling.hidden=false"'));
  assert(html.includes('noindex,nofollow'));
 });
 test('editorial layout uses a byline, readable date, distinct titles and separate facets',()=>{
@@ -54,6 +54,10 @@ test('editorial layout uses a byline, readable date, distinct titles and separat
  assert(html.includes('class="recordFacet"><strong>Genre</strong><span>Ambient · IDM'));
  assert(html.includes('class="recordFacet"><strong>Listening</strong><span>Headphones · Late night'));
  assert.equal((html.match(/<figure class="recordCover">/g)||[]).length,1);
+ assert(html.includes('.recordCover{float:left;width:40%'));
+ assert(html.includes('.recordCover{float:none;width:100%;max-width:24rem'));
+ assert(html.includes('<span class="artworkFallback" role="status" hidden>'));
+ assert(html.indexOf('<figure class="recordCover">')<html.indexOf('<h2><span class="recordArtist">'));
  assert(!html.includes('undefined'));
 });
 test('generated readers and index are deterministic and match the actual export',()=>{
