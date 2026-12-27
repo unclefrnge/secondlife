@@ -33,7 +33,7 @@ function tags(values, where) {
   values.forEach(value => string(value, 80, where, true));
 }
 const editionFields = ['schema','id','year','collectionId','slug','title','createdAt','entries','subtitle','introduction','issueDate'];
-const entryFields = ['id','artist','title','format','releaseDate','releaseURL','genres','tags','note','links','artworkURL'];
+const entryFields = ['id','artist','title','format','releaseDate','releaseURL','genres','tags','note','links','artworkURL','recordLabel'];
 export function validatePublication(value) {
   object(value,['schema','collections'],['schema','collections'],'Publication');
   if (value.schema !== 'frnge.records.publication.v1' || !Array.isArray(value.collections) || value.collections.length > 100) fail('Expected a Records Desk publication manifest');
@@ -61,6 +61,7 @@ export function validatePublication(value) {
       if(seen.has(r.id))fail(at+': duplicate record id');seen.add(r.id);
       string(r.artist,300,at+' artist',true);string(r.title,300,at+' title',true);string(r.format,80,at+' format');
       date(r.releaseDate,at+' date');url(r.releaseURL,at+' primary link',false,true);tags(r.genres,at+' genres');tags(r.tags,at+' experiences');string(r.note,30000,at+' excerpt',true);
+      if ('recordLabel' in r) string(r.recordLabel,300,at+' record label');
       if ('artworkURL' in r) url(r.artworkURL,at+' artwork',true);
       if ('links' in r){
         if(!Array.isArray(r.links)||r.links.length>20)fail(at+': invalid links');
@@ -97,7 +98,7 @@ export function renderEdition(e) {
     const cover=r.artworkURL?'<figure class="recordCover"><span class="artworkFallback" role="status" hidden>Artwork unavailable</span><img referrerpolicy="no-referrer" loading="lazy" src="'+esc(r.artworkURL)+'" alt="'+esc(r.title)+' cover" width="480" height="480" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></figure>':'';
     const facets=facetLine('Main genres',r.genres)+facetLine('Fit for',r.tags);
     const links=listening(r);
-    const metadata=[r.format,formatDate(r.releaseDate)].filter(Boolean).map(esc).join(' · ');
+    const metadata=[/^album$/i.test(r.format)?'LP':r.format,formatDate(r.releaseDate),r.recordLabel].filter(Boolean).map(esc).join(' · ');
     return '<article id="record-'+(i+1)+'" data-genres="'+esc(JSON.stringify(r.genres))+'" data-tags="'+esc(JSON.stringify(r.tags))+'"><div class="recordStory'+(cover?' hasCover':'')+'">'+cover+'<div class="recordCopy"><h2><span class="recordArtist">'+esc(r.artist)+'</span><span class="titleSeparator">, </span><i class="recordTitle">'+esc(r.title)+'</i></h2><small class="recordMeta">'+metadata+'</small><p class="note">'+esc(r.note)+'</p></div>'+((facets||links)?'<div class="recordFooter">'+(facets?'<div class="recordTags">'+facets+'</div>':'')+links+'</div>':'')+'</div></article>';
   }).join('\n');
   return template.replace('<!-- RECORDS_TITLE -->',()=>esc(e.title)+' · FRNGE').replace('<!-- RECORDS_FILTERS -->',()=>controls).replace('<!-- RECORDS_BODY -->',()=>header+'<p id="no-matches" hidden>No records match these filters.</p>'+records);

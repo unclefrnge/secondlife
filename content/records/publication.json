@@ -79,7 +79,8 @@
               "kind": "search"
             }
           ],
-          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/f7/ee/18f7ee40-b891-3d7f-e0b3-e4e2470cbdac/5056818808906.png/640x640bb.jpg"
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/f7/ee/18f7ee40-b891-3d7f-e0b3-e4e2470cbdac/5056818808906.png/640x640bb.jpg",
+          "recordLabel": "Warp Records"
         },
         {
           "id": "ec12b9d9-6757-4a9d-9206-db27f4e6cf9a",
@@ -107,7 +108,8 @@
               "kind": "search"
             }
           ],
-          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/93/a7/3f93a72b-0715-48cf-0f28-44428640beb9/66927.jpg/640x640bb.jpg"
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/93/a7/3f93a72b-0715-48cf-0f28-44428640beb9/66927.jpg/640x640bb.jpg",
+          "recordLabel": "Smalltown Supersound"
         }
       ],
       "subtitle": "Layout test only · not a FRNGE selection",

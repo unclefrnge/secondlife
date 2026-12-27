@@ -124,3 +124,11 @@ test('reader controls execute: filter genres and experiences, clear and print',(
  events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-records-filters',genre:'',experience:''}});
  assert(papers.every(p=>!p.hidden));
 });
+
+test('release metadata displays LP, date and optional escaped record label',()=>{
+ const m=clone(),e=m.collections[0],r=e.entries[0];
+ r.format='Album';r.recordLabel='Example & Records';
+ validatePublication(m);assert.match(renderEdition(e),/LP · [^<]+ · Example &amp; Records/);
+ delete r.recordLabel;validatePublication(m);assert(!renderEdition(e).includes('Example &amp; Records'));
+ r.recordLabel={private:'no'};assert.throws(()=>validatePublication(m));
+});
