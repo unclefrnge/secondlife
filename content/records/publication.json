@@ -67,7 +67,7 @@
             "Headphones",
             "Late night"
           ],
-          "note": "This entry is here to demonstrate the look of an album with its artwork, metadata and a longer passage of text. No opinion or personal listening account has been supplied.\n\nThe published edition will use the exact words approved by FRNGE in Records Desk. This test also shows how a longer piece remains in its own left-aligned text column beside the cover, even when the writing runs longer than the artwork.",
+          "note": "This entry is here to demonstrate the look of an album with its artwork, metadata and a longer passage of text. No opinion or personal listening account has been supplied.\n\nThe published edition will use the exact words approved by FRNGE in Records Desk. This longer passage shows how the writing continues across the full width of the page once it passes the bottom of the cover.",
           "links": [
             {
               "label": "Apple Music",

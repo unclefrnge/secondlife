@@ -225,33 +225,29 @@ main{max-width:48em;margin:24px auto 60px;padding:2.85em 3.6em 4.5em;background:
 header,article{scroll-margin-top:var(--bar)}
 h1,h2,p{margin:0;text-align:left}
 .editionHeader{padding-bottom:1.85em}
-.editionMeta{border-top:4px solid var(--ui-blue);padding-top:.65em;display:flex;align-items:baseline;justify-content:space-between;gap:.7em;flex-wrap:wrap;margin-bottom:1.05em;color:#333}
-.editionAuthor{font:.78em/1.2 Pixel,monospace;letter-spacing:.1em}
-.editionDate{font:.75em/1.35 Plex,Arial,sans-serif;color:#515151;font-variant-numeric:tabular-nums}
-.metaDot{color:#686868}
+.editionDate{margin-bottom:1.3em;font:.75em/1.35 Plex,Arial,sans-serif;color:#515151;font-variant-numeric:tabular-nums}
 h1{font:400 2.72em/1.06 var(--reading),Georgia,serif;letter-spacing:-.045em;margin-bottom:.45em;text-wrap:balance}
 .subtitle{font:600 1.03em/1.45 Plex,Arial,sans-serif;white-space:pre-wrap;margin:.5em 0 .65em;color:#333}
 .note,.intro{white-space:pre-wrap}
 article{border-top:1px solid #c7c7c7;padding:2.1em 0 2.3em}
-.recordStory{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:1.45em}
-.recordStory.hasCover{grid-template-columns:40% minmax(0,1fr)}
+.recordStory{display:flow-root}
 .recordCopy{min-width:0;text-align:left}
 h2{line-height:1.16;margin:0 0 .55em;letter-spacing:-.018em;font-weight:400;font-size:1em}
 .recordArtist{display:block;font:600 1.35em/1.15 Plex,Arial,sans-serif;letter-spacing:-.025em;color:#222}
 .recordTitle{display:block;font:italic 400 1.75em/1.16 var(--reading),Georgia,serif;letter-spacing:-.035em;margin-top:.14em}
 .titleSeparator{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .recordMeta{display:block;margin:.6em 0 1.05em;font:.73em/1.5 Plex,Arial,sans-serif;color:#515151;text-align:left}
-.recordCover{width:100%;aspect-ratio:1;margin:0;position:relative;display:grid;place-items:center;background:#e8e8e8;color:#484848;outline:1px solid #d5d5d5;outline-offset:-1px;text-align:center}
+.recordCover{float:left;width:40%;aspect-ratio:1;margin:0 1.45em .85em 0;position:relative;display:grid;place-items:center;background:#e8e8e8;color:#484848;outline:1px solid #d5d5d5;outline-offset:-1px;text-align:center}
 .artworkFallback{padding:.6em;font:.68em/1.4 Pixel,monospace}
 .recordCover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.recordFooter{display:grid;gap:.85em;margin-top:1.3em;padding-top:.9em;border-top:1px solid #d7d7d7;font:.77em/1.5 Plex,Arial,sans-serif;color:#333}
-.recordTags{display:grid;gap:.8em}
+.recordFooter{clear:both;display:grid;gap:.85em;margin-top:1.3em;padding-top:.9em;border-top:1px solid #d7d7d7;font:.77em/1.5 Plex,Arial,sans-serif;color:#333}
+.recordTags{display:flex;flex-wrap:wrap;gap:.85em 2.5em;align-items:start}
 .recordFacet,.links{display:grid;gap:.3em}
 .recordFacet strong,.links strong{font-size:.84em;font-weight:600;color:#686868}
 .facetValues,.links div{min-width:0;display:flex;gap:.3em .4em;flex-wrap:wrap;align-items:baseline}
 .facetTag{display:inline-block;background:#f4f4f4;color:#333;border:1px solid #dedede;border-radius:3px;padding:2px 7px}
-.links a{display:inline-block;border:1px solid #bcd6ee;border-radius:3px;padding:2px 7px;background:#f6faff;text-decoration:none}
-.links a:hover{background:#e7f2fd;text-decoration:underline}
+.links div{gap:.4em 1.2em}
+.links a{text-decoration:underline;text-underline-offset:3px}
 a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
 a:hover{text-decoration-thickness:2px}
 .reader-narrow main{padding:5.7vw;margin:0 auto;border:none}
@@ -260,10 +256,10 @@ a:hover{text-decoration-thickness:2px}
 .reader-compact h1{font-size:2.16em}
 .reader-compact .recordArtist{font-size:1.18em}
 .reader-compact .recordTitle{font-size:1.47em}
-.reader-compact .recordStory.hasCover{grid-template-columns:minmax(0,1fr);gap:1.2em}
-.reader-compact .recordCover{max-width:24rem}
+.reader-compact .recordCover{float:none;width:100%;max-width:24rem;margin:0 0 1.2em}
 .reader-compact .recordFooter{font-size:.77em}
-.reader-compact .tools{padding:5px 7px;gap:1px;justify-content:flex-start}
+@media(max-width:767px){.tools,#popup,#exit{display:none}}
+.reader-phone .tools,.reader-phone #popup,.reader-phone #exit{display:none}
 .reader-compact .sep{margin:0 3px}
 .reader-compact #font{width:105px}
 .reader-compact #zoom{width:73px}
@@ -281,6 +277,7 @@ function resizeReader(){
  const width=readerWidth();
  root.classList.toggle('reader-narrow',width<=880);
  root.classList.toggle('reader-compact',width<=640);
+ root.classList.toggle('reader-phone',width<=767);
  apply('host-width',width+'px');
  apply('bar',(($('chrome').offsetHeight||50)+12)+'px');
  dismiss()
