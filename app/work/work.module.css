@@ -448,7 +448,7 @@
 .documentRouteBar .documentClear { border-color: transparent; background: transparent; color: #82c5ff; }
 .documentArchive { flex: 1; min-height: 0; overflow: auto; background: #292929; color: #181818; padding: clamp(0px, 3vw, 1.5rem); }
 .documentArchive > div { max-width: 48em; margin: 0 auto; padding: clamp(1.3rem, 5vw, 3.2rem) clamp(1.3rem, 6vw, 4rem); background: white; border: 1px solid #b7b7b7; box-shadow: 0 2px 6px #0002; font: 18px/1.56 Georgia, serif; }
-.documentArchive h1 { font-size: 2em; font-weight: 400; line-height: 1.2; padding-top: .7rem; border-top: 4px solid var(--records-blue); margin: 0 0 1.2rem; }
+.documentArchive h1 { font-size: 2em; font-weight: 400; line-height: 1.2; margin: 0 0 1.2rem; }
 .documentArchive ul { list-style: none; padding: 0; margin: 0; }
 .documentArchive li { border-top: 1px solid #d8d8d8; }
 .documentArchive a { display: grid; gap: .22rem; padding: 1rem 0; color: #145eaa; text-underline-offset: 3px; }
