@@ -25,14 +25,12 @@ import styles from './work.module.css';
 type GameId = ArcadeGame['id'];
 type WindowId = 'files' | 'player' | 'records' | GameId;
 
-function RecordsDocument({ edition, active, onNavigate }: { edition: RecordsEdition; active: boolean; onNavigate: (slug: string) => void }) {
+function RecordsDocument({ edition, active }: { edition: RecordsEdition; active: boolean }) {
   const frame = useRef<HTMLIFrameElement>(null);
-  const [genre, setGenre] = useState('');
-  const [experience, setExperience] = useState('');
   function sendWidth() {
     const element = frame.current;
     if (!element || element.clientWidth <= 0) return;
-    // The sandboxed document has an opaque origin. Only layout and public filter values are sent.
+    // The sandboxed document has an opaque origin. Only the visible width is sent.
     element.contentWindow?.postMessage({ type: 'frnge-records-width', width: element.clientWidth }, '*');
   }
   useEffect(() => {
@@ -42,32 +40,8 @@ function RecordsDocument({ edition, active, onNavigate }: { edition: RecordsEdit
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  useEffect(() => {
-    frame.current?.contentWindow?.postMessage({ type: 'frnge-records-filters', genre, experience }, '*');
-  }, [genre, experience]);
-  function onDocumentLoad() {
-    sendWidth();
-    frame.current?.contentWindow?.postMessage({ type: 'frnge-records-filters', genre, experience }, '*');
-  }
-  return <>
-    <div className={styles.documentRouteBar}>
-      <button type="button" className={styles.documentBack} onClick={() => onNavigate('archive')}>← Archive</button>
-      <label><span>Collection</span><select aria-label="Choose records collection" value={edition.slug} onChange={event => onNavigate(event.target.value)}>
-        {recordsEditions.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
-      </select></label>
-      <div className={styles.documentFilters} role="group" aria-label="Filter records">
-        <label><span>Genre</span><select aria-label="Filter by genre" value={genre} onChange={event => setGenre(event.target.value)}>
-          <option value="">All genres</option>{edition.genres.map(value => <option key={value} value={value}>{value}</option>)}
-        </select></label>
-        <label><span>Listening experience</span><select aria-label="Filter by listening experience" value={experience} onChange={event => setExperience(event.target.value)}>
-          <option value="">All experiences</option>{edition.tags.map(value => <option key={value} value={value}>{value}</option>)}
-        </select></label>
-        <button type="button" className={styles.documentClear} disabled={!genre && !experience} onClick={() => { setGenre(''); setExperience(''); }}>Clear</button>
-      </div>
-    </div>
-    <iframe ref={frame} className={styles.documentReader} src={'/documents/records/' + edition.slug + '.html'} title={edition.title}
-      onLoad={onDocumentLoad} referrerPolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" tabIndex={active ? 0 : -1} />
-  </>;
+  return <iframe ref={frame} className={styles.documentReader} src={'/documents/records/' + edition.slug + '.html'} title={edition.title}
+      onLoad={sendWidth} referrerPolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" tabIndex={active ? 0 : -1} />;
 }
 
 export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
@@ -302,10 +276,14 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
         </PortfolioFrame>)}
         {recordsOpen && <PortfolioFrame id="records" kind="document" title={edition?.title ?? 'Records archive'} layer={2 + stack.indexOf('records')}
           icon={<span aria-hidden="true">▤</span>}
+          toolbar={edition ? <div className={styles.readerTitle}>
+            <button type="button" aria-label="Back to archive" onPointerDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()} onClick={() => openRecords('archive')}>← Archive</button>
+            <span title={edition.title}>{edition.title}</span>
+          </div> : undefined}
           hidden={recordsMini} expanded={expanded && large.includes('records')} focused={front === 'records'}
           onSize={enlarge => resize('records', enlarge)} onFocus={() => raise('records')}
           onClose={() => putRecordsAway(true)} onMinimise={() => putRecordsAway(false)}>
-          {edition ? <RecordsDocument key={edition.slug} edition={edition} active={front === 'records' && !utilityInFront} onNavigate={openRecords} />
+          {edition ? <RecordsDocument key={edition.slug} edition={edition} active={front === 'records' && !utilityInFront} />
             : <div className={styles.documentArchive}><div>
               <h1>Records archive</h1>
               {recordsEditions.length ? <ul>{[...recordsEditions].sort((a,b) => b.year - a.year).map(item => <li key={item.slug}>

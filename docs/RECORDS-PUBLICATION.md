@@ -40,3 +40,5 @@ The six adapter tests and generation consistency check pass. Both preview builds
 ## Reader revision
 
 The title leads directly into the date and count. Long notes wrap beneath the cover. Genre pills sit alongside plain italic listening experiences where space allows. The toolbar uses accessible names and compact dropdowns. The archive orders collections by descending year, giving the first entry a larger italic title. The mobile reader hides the editing strip at 767 px and below while retaining archive navigation and filters.
+
+The window title now contains Back to archive and the current edition name. Change collections via the archive. The sticky reader groups desktop reading tools above a separate filter strip. Phones keep only the title and filters. The frame sends width only.
