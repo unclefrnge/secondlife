@@ -55,7 +55,7 @@ test('editorial layout uses a byline, readable date, distinct titles and separat
  assert(html.includes('class="recordFacet"><strong>Listening</strong><span>Headphones · Late night'));
  assert.equal((html.match(/<figure class="recordCover">/g)||[]).length,1);
  assert(html.includes('.recordCover{float:left;width:40%'));
- assert(html.includes('.recordCover{float:none;width:100%;max-width:24rem'));
+ assert(html.includes('.reader-compact .recordCover{float:none;width:100%;max-width:24rem'));
  assert(html.includes('<span class="artworkFallback" role="status" hidden>'));
  assert(html.indexOf('<figure class="recordCover">')<html.indexOf('<h2><span class="recordArtist">'));
  assert(!html.includes('undefined'));
@@ -72,14 +72,23 @@ test('generated readers and index are deterministic and match the actual export'
 test('reader controls execute: filter genres and experiences, clear, zoom, font, reset',()=>{
  const e=manifest.collections.find(c=>c.year===2026),html=renderEdition(e);
  const js=html.match(/<script>([\s\S]+)<\/script>/)[1];
- const nodes = new Map(),css=new Map(),papers=[];
+ const nodes = new Map(),css=new Map(),classes=new Map(),events=new Map(),papers=[];
  const createNode=(id='')=>({id,hidden:false,value:'',selectedIndex:0,style:{},setAttribute(){},focus(){},scrollIntoView(){},addEventListener(){},querySelector(){return createNode()},replaceChildren(){},append(){},contains(){return false}});
  for(const id of ['popup','zoom','font','paper','list','print','left','center','right','lines','colour','reset','focus','exit','chrome','genre-filter','experience-filter','filter-count','no-matches','filter-clear'])nodes.set(id,createNode(id));
  for(const r of e.entries)papers.push({...createNode(),dataset:{genres:JSON.stringify(r.genres),tags:JSON.stringify(r.tags)}});
- const document={getElementById:id=>nodes.get(id),documentElement:{style:{setProperty:(k,v)=>css.set(k,v)}},querySelectorAll:q=>q==='main article'?papers:[],querySelector:()=>createNode(),addEventListener(){},createElement:()=>createNode()};
- const context=createContext({document,window:{print(){},addEventListener(){}},innerWidth:1000,JSON,parseInt,console});
+ const document={getElementById:id=>nodes.get(id),documentElement:{style:{setProperty:(k,v)=>css.set(k,v)},classList:{toggle:(k,v)=>classes.set(k,v)}},querySelectorAll:q=>q==='main article'?papers:[],querySelector:()=>createNode(),addEventListener(){},createElement:()=>createNode()};
+ const parent={},window={parent,location:{origin:'https://frn.ge'},print(){},addEventListener:(k,v)=>events.set(k,v)};
+ const context=createContext({document,window,innerWidth:1000,JSON,parseInt,console});
  new Script(js).runInContext(context);
  assert.equal(nodes.get('filter-count').textContent,'2 of 2 records');
+ assert.equal(classes.get('reader-compact'),false);
+ events.get('message')({source:parent,origin:'https://example.org',data:{type:'frnge-records-width',width:390}});
+ assert.equal(classes.get('reader-compact'),false);
+ events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-records-width',width:390}});
+ assert.equal(classes.get('reader-compact'),true);
+ assert.equal(css.get('--host-width'),'390px');
+ events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-records-width',width:1000}});
+ assert.equal(classes.get('reader-compact'),false);
  nodes.get('genre-filter').value='Ambient';nodes.get('genre-filter').onchange();assert.deepEqual(papers.map(p=>p.hidden),[false,true]);
  nodes.get('experience-filter').value='Dance';nodes.get('experience-filter').onchange();assert.equal(nodes.get('no-matches').hidden,false);
  nodes.get('filter-clear').onclick();assert(papers.every(p=>!p.hidden));

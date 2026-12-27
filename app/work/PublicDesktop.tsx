@@ -25,6 +25,25 @@ import styles from './work.module.css';
 type GameId = ArcadeGame['id'];
 type WindowId = 'files' | 'player' | 'records' | GameId;
 
+function RecordsDocument({ slug, title, active }: { slug: string; title: string; active: boolean }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  function sendWidth() {
+    const element = frame.current;
+    if (!element || element.clientWidth <= 0) return;
+    // The sandboxed document has an opaque origin. The message carries only its own width.
+    element.contentWindow?.postMessage({ type: 'frnge-records-width', width: element.clientWidth }, '*');
+  }
+  useEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    const observer = new ResizeObserver(sendWidth);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return <iframe ref={frame} className={styles.documentReader} src={'/documents/records/' + slug + '.html'} title={title}
+    onLoad={sendWidth} referrerPolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" tabIndex={active ? 0 : -1} />;
+}
+
 export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
   const desktop = useRef<HTMLElement>(null);
   const preferences = useDeskPreferences();
@@ -266,8 +285,7 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
               {recordsEditions.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
             </select></label>
           </div>}
-          {edition ? <iframe key={edition.slug} className={styles.documentReader} src={'/documents/records/' + edition.slug + '.html'} title={edition.title}
-            referrerPolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" tabIndex={front === 'records' && !utilityInFront ? 0 : -1} />
+          {edition ? <RecordsDocument key={edition.slug} slug={edition.slug} title={edition.title} active={front === 'records' && !utilityInFront} />
             : <div className={styles.documentArchive}><div>
               <h1>Records archive</h1>
               {recordsEditions.length ? <ul>{recordsEditions.map(item => <li key={item.slug}>
