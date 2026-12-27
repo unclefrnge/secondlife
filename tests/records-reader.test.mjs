@@ -52,7 +52,8 @@ test('editorial layout uses a plain heading, readable date, distinct titles and 
  assert(html.includes('class="recordTitle">Test Record One'));
  assert(html.includes('class="recordCover"'));
  assert(html.includes('class="recordFacet"><strong>Genre</strong><span class="facetValues"><span class="facetTag">Ambient</span><span class="facetTag">IDM</span>'));
- assert(html.includes('class="recordFacet"><strong>Listening experience</strong><em class="experienceText">Headphones · Late night</em>'));
+ assert(html.includes('class="recordFacet"><strong>Listening experience</strong><em class="experienceText">Headphones / Late night</em>'));
+ assert(html.includes('.experienceText{font:italic 400 1em/1.5 Georgia,serif;color:#737373'));
  assert.equal((html.match(/<figure class="recordCover">/g)||[]).length,1);
  assert(html.includes('.recordCover{float:left;width:40%'));
  assert(html.includes('.recordCopy{min-width:0;text-align:left}'));
