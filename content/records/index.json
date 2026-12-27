@@ -4,13 +4,31 @@
     "title": "2027 EPs · reader test",
     "year": 2027,
     "records": 1,
-    "revision": "80bcb1e3-6aef-4fe1-a4af-7998d1e24a10"
+    "revision": "80bcb1e3-6aef-4fe1-a4af-7998d1e24a10",
+    "genres": [
+      "Amapiano",
+      "Gqom"
+    ],
+    "tags": [
+      "Dance",
+      "Headphones"
+    ]
   },
   {
     "slug": "records-2026",
     "title": "Records of 2026",
     "year": 2026,
     "records": 2,
-    "revision": "ff3ae426-2549-4e5d-be53-f395fb1dbe2e"
+    "revision": "ff3ae426-2549-4e5d-be53-f395fb1dbe2e",
+    "genres": [
+      "Alternative",
+      "Electronic"
+    ],
+    "tags": [
+      "Dance",
+      "Headphones",
+      "Late night",
+      "Walking"
+    ]
   }
 ]

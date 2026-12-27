@@ -422,32 +422,47 @@
 }
 
 
-/* FRNGE document reader uses the shared desktop frame and window controls. */
+/* Records archive: separate black, neutral grey and Dodger Blue chrome. */
 .workspace .frame[data-work-window='document'] {
+  --records-black: #000; --records-panel: #181818; --records-field: #262626;
+  --records-line: #686868; --records-blue: #208ef4;
   --width: min(100%, 70rem); --height: 100%; --x: max(0px, calc((100% - 70rem) / 2)); --y: 0px;
   display: flex; flex-direction: column; overflow: hidden; padding: 0;
-  border: 1px solid #535c4a; background: #edeff1;
+  border: 1px solid var(--records-line); background: #292929;
+  box-shadow: 0 4px 22px #0006;
 }
-.documentReader { flex: 1; min-height: 0; width: 100%; border: 0; background: #fff; }
+.workspace .frame[data-work-window='document'] > header { background: var(--records-black); color: #fff; }
+.workspace .frame[data-work-window='document'] > header button:focus-visible,
+.documentRouteBar :is(button,select):focus-visible { outline: 2px solid var(--records-blue); outline-offset: 1px; }
+.documentReader { flex: 1; min-height: 0; width: 100%; border: 0; background: #292929; }
 .documentIcon { display: grid; place-items: center; width: 42px; height: 42px; font: 32px/1 var(--font-identity); color: #e5e8dc; }
-.documentRouteBar { flex: none; display: flex; align-items: center; gap: .75rem; padding: .35rem .7rem; background: #f8f9f8; color: #263329; border-bottom: 1px solid #d1d5d4; }
-.documentRouteBar button, .documentRouteBar select { border: 1px solid #c5cbc4; border-radius: 3px; padding: .25rem .5rem; background: #fff; min-height: 32px; }
-.documentRouteBar button:disabled { opacity: .55; }
-.documentRouteBar label { display: flex; align-items: center; gap: .4rem; min-width: 0; font-size: .8rem; }
-.documentRouteBar select { min-width: 0; max-width: min(50vw, 30rem); }
-.documentArchive { flex: 1; min-height: 0; overflow: auto; background: #edeff1; color: #242622; padding: clamp(0px, 3vw, 1.5rem); }
-.documentArchive > div { max-width: 48em; margin: 0 auto; padding: clamp(1.3rem, 5vw, 3.2rem) clamp(1.3rem, 6vw, 4rem); background: #fff; border: 1px solid #d9dcdf; box-shadow: 0 2px 6px #2429370a; font: 18px/1.56 Georgia, serif; }
-.documentArchive h1 { font-size: 2em; font-weight: 400; line-height: 1.2; margin: 0 0 1.2rem; }
+.documentRouteBar { flex: none; display: flex; flex-wrap: wrap; align-items: end; gap: .5rem .75rem; padding: .55rem .75rem; background: var(--records-black); color: #fff; border-bottom: 1px solid #454545; color-scheme: dark; }
+.documentRouteBar button, .documentRouteBar select { border: 1px solid var(--records-line); border-radius: 3px; padding: .25rem .6rem; background: var(--records-field); color: #fff; min-height: 34px; font-size: .8rem; }
+.documentRouteBar button:hover:not(:disabled), .documentRouteBar select:hover { border-color: var(--records-blue); }
+.documentRouteBar button:disabled { opacity: .45; cursor: default; }
+.documentRouteBar label { display: grid; gap: .2rem; min-width: 0; color: #bcbcbc; font-size: .69rem; }
+.documentRouteBar select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.documentRouteBar > label { flex: 1 1 180px; max-width: 300px; }
+.documentBack { color: #82c5ff !important; }
+.documentFilters { flex: 1 1 350px; min-width: 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) auto; gap: .55rem; align-items: end; }
+.documentRouteBar .documentClear { border-color: transparent; background: transparent; color: #82c5ff; }
+.documentArchive { flex: 1; min-height: 0; overflow: auto; background: #292929; color: #181818; padding: clamp(0px, 3vw, 1.5rem); }
+.documentArchive > div { max-width: 48em; margin: 0 auto; padding: clamp(1.3rem, 5vw, 3.2rem) clamp(1.3rem, 6vw, 4rem); background: white; border: 1px solid #b7b7b7; box-shadow: 0 2px 6px #0002; font: 18px/1.56 Georgia, serif; }
+.documentArchive h1 { font-size: 2em; font-weight: 400; line-height: 1.2; padding-top: .7rem; border-top: 4px solid var(--records-blue); margin: 0 0 1.2rem; }
 .documentArchive ul { list-style: none; padding: 0; margin: 0; }
-.documentArchive li { border-top: 1px solid #e4e5e5; }
-.documentArchive a { display: grid; gap: .22rem; padding: 1rem 0; color: #245eae; text-underline-offset: 3px; }
-.documentArchive small { color: #596157; font: .75em/1.4 var(--font-interface, Arial), sans-serif; }
+.documentArchive li { border-top: 1px solid #d8d8d8; }
+.documentArchive a { display: grid; gap: .22rem; padding: 1rem 0; color: #145eaa; text-underline-offset: 3px; }
+.documentArchive small { color: #535353; font: .75em/1.4 var(--font-interface, Arial), sans-serif; }
 @media (max-width: 767px) {
   .desktop .workspace .frame[data-work-window='document'] {
     position: fixed; inset: var(--bar-height) 0 0; width: 100%; height: calc(100dvh - var(--bar-height));
     padding-bottom: env(safe-area-inset-bottom);
   }
   .desktop .workspace:has([data-work-window='document'][data-front='true']:not([hidden])) { z-index: 4; }
+  .documentRouteBar { padding: .5rem; display: grid; grid-template-columns: auto minmax(0,1fr); gap: .45rem .5rem; }
+  .documentRouteBar > label { max-width: none; }
+  .documentFilters { grid-column: 1 / -1; gap: .45rem; }
+  .documentRouteBar button, .documentRouteBar select { min-height: 36px; }
   .documentArchive { padding: 0; }
   .documentArchive > div { border: 0; }
 }

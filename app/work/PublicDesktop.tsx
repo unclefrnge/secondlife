@@ -18,19 +18,21 @@ import { closedFiles, closeFolder, destinations, openFolder, tabAt, type Navigat
 import { PortfolioFrame } from './PortfolioFrame';
 import { PlayerContext, type Recording } from './Recordings';
 import { Library } from './Library';
-import { recordsEditions, recordsHref, recordsRoot, recordsSlugAt } from '@/lib/records-publication';
+import { recordsEditions, recordsHref, recordsRoot, recordsSlugAt, type RecordsEdition } from '@/lib/records-publication';
 import chrome from '@/components/welcome/welcome-window.module.css';
 import styles from './work.module.css';
 
 type GameId = ArcadeGame['id'];
 type WindowId = 'files' | 'player' | 'records' | GameId;
 
-function RecordsDocument({ slug, title, active }: { slug: string; title: string; active: boolean }) {
+function RecordsDocument({ edition, active, onNavigate }: { edition: RecordsEdition; active: boolean; onNavigate: (slug: string) => void }) {
   const frame = useRef<HTMLIFrameElement>(null);
+  const [genre, setGenre] = useState('');
+  const [experience, setExperience] = useState('');
   function sendWidth() {
     const element = frame.current;
     if (!element || element.clientWidth <= 0) return;
-    // The sandboxed document has an opaque origin. The message carries only its own width.
+    // The sandboxed document has an opaque origin. Only layout and public filter values are sent.
     element.contentWindow?.postMessage({ type: 'frnge-records-width', width: element.clientWidth }, '*');
   }
   useEffect(() => {
@@ -40,8 +42,32 @@ function RecordsDocument({ slug, title, active }: { slug: string; title: string;
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  return <iframe ref={frame} className={styles.documentReader} src={'/documents/records/' + slug + '.html'} title={title}
-    onLoad={sendWidth} referrerPolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" tabIndex={active ? 0 : -1} />;
+  useEffect(() => {
+    frame.current?.contentWindow?.postMessage({ type: 'frnge-records-filters', genre, experience }, '*');
+  }, [genre, experience]);
+  function onDocumentLoad() {
+    sendWidth();
+    frame.current?.contentWindow?.postMessage({ type: 'frnge-records-filters', genre, experience }, '*');
+  }
+  return <>
+    <div className={styles.documentRouteBar}>
+      <button type="button" className={styles.documentBack} onClick={() => onNavigate('archive')}>‹ Archive</button>
+      <label>Collection<select aria-label="Choose records collection" value={edition.slug} onChange={event => onNavigate(event.target.value)}>
+        {recordsEditions.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
+      </select></label>
+      <div className={styles.documentFilters} role="group" aria-label="Filter records">
+        <label>Genre<select aria-label="Filter by genre" value={genre} onChange={event => setGenre(event.target.value)}>
+          <option value="">All genres</option>{edition.genres.map(value => <option key={value} value={value}>{value}</option>)}
+        </select></label>
+        <label>Listening experience<select aria-label="Filter by listening experience" value={experience} onChange={event => setExperience(event.target.value)}>
+          <option value="">All experiences</option>{edition.tags.map(value => <option key={value} value={value}>{value}</option>)}
+        </select></label>
+        <button type="button" className={styles.documentClear} disabled={!genre && !experience} onClick={() => { setGenre(''); setExperience(''); }}>Clear</button>
+      </div>
+    </div>
+    <iframe ref={frame} className={styles.documentReader} src={'/documents/records/' + edition.slug + '.html'} title={edition.title}
+      onLoad={onDocumentLoad} referrerPolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals" tabIndex={active ? 0 : -1} />
+  </>;
 }
 
 export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
@@ -279,13 +305,7 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
           hidden={recordsMini} expanded={expanded && large.includes('records')} focused={front === 'records'}
           onSize={enlarge => resize('records', enlarge)} onFocus={() => raise('records')}
           onClose={() => putRecordsAway(true)} onMinimise={() => putRecordsAway(false)}>
-          {edition && <div className={styles.documentRouteBar}>
-            <button type="button" onClick={() => openRecords('archive')}>‹ Archive</button>
-            <label>Collection <select aria-label="Choose records collection" value={recordsSlug} onChange={event => openRecords(event.target.value)}>
-              {recordsEditions.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
-            </select></label>
-          </div>}
-          {edition ? <RecordsDocument key={edition.slug} slug={edition.slug} title={edition.title} active={front === 'records' && !utilityInFront} />
+          {edition ? <RecordsDocument key={edition.slug} edition={edition} active={front === 'records' && !utilityInFront} onNavigate={openRecords} />
             : <div className={styles.documentArchive}><div>
               <h1>Records archive</h1>
               {recordsEditions.length ? <ul>{recordsEditions.map(item => <li key={item.slug}>

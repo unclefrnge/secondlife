@@ -1,6 +1,6 @@
 import index from '@/content/records/index.json';
 
-export type RecordsEdition = { slug: string; title: string; year: number; records: number; revision: string };
+export type RecordsEdition = { slug: string; title: string; year: number; records: number; revision: string; genres: string[]; tags: string[] };
 export const recordsEditions: readonly RecordsEdition[] = index;
 export const recordsRoot = '/records';
 
