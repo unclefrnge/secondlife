@@ -61,6 +61,7 @@ test('editorial layout uses a plain heading, readable date, distinct titles and 
  assert(!html.includes('id="center"'));
  assert(!html.includes('id="colour"'));
  assert(html.includes('--ui-blue:#208ef4'));
+ assert(html.indexOf('id="focus"')<html.indexOf('id="genre-filter"'));
  assert(html.indexOf('id="genre-filter"')<html.indexOf('id="paper"'));
  assert(html.includes('class="recordStory hasCover"'));
  assert(html.includes('class="recordCopy"><h2>'));
@@ -117,7 +118,7 @@ test('reader controls execute: filter genres and experiences, clear, zoom, font,
  assert(papers.every(p=>!p.hidden));
  events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-records-filters',genre:'Ambient',experience:''}});
  assert.deepEqual(papers.map(p=>p.hidden),[false,true]);
- assert.equal(classes.get('reader-embedded'),true);
+ assert.equal(nodes.get('filter-clear').disabled,false);
  events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-records-filters',genre:'',experience:'Dance'}});
  assert.deepEqual(papers.map(p=>p.hidden),[true,false]);
  events.get('message')({source:parent,origin:'https://frn.ge',data:{type:'frnge-records-filters',genre:'',experience:''}});
