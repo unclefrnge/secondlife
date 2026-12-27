@@ -1,0 +1,18 @@
+{
+  "GeistPixel-Square.woff2": {
+    "bytes": 28540,
+    "sha256": "80887afede26bc861e92dbfbb17a775d769e46e7c84f336b1c9f17959f60606d"
+  },
+  "IBMPlexSans-Regular.woff2": {
+    "bytes": 65080,
+    "sha256": "78efbe80177406a1b80d5925e706e3366290bf0d5309d7b0bd2d7f0d607f3c4c"
+  },
+  "IBMPlexSans-Medium.woff2": {
+    "bytes": 69148,
+    "sha256": "0497fab52b9c10f9efbec00be509b16d449a1e277098f03af929ef1e7cbddb54"
+  },
+  "IBMPlexSans-Italic.woff2": {
+    "bytes": 69544,
+    "sha256": "5eeffbe5e6de923ce1ae2d1fa4d3986cfeb2433770b3cb44ad31fdbaf6443c62"
+  }
+}

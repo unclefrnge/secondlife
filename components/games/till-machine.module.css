@@ -1,0 +1,126 @@
+/* The till is an appliance inside the existing ChamberOS window. */
+.shell { color: #d2d3cc; background: #242627; container-type: inline-size; }
+.counter {
+  position: relative; height: 208px;
+  background: #161719 url('/games/till/shop.webp') 50% 43% / cover no-repeat;
+  image-rendering: pixelated; border: 4px solid #111213; border-bottom-width: 6px;
+}
+.residentSpot {
+  --spot-left: clamp(6px, calc(35cqw - 106px), 130px);
+  --spot-width: 156px;
+  position: absolute; bottom: 0; left: var(--spot-left);
+  width: var(--spot-width); aspect-ratio: 39 / 48; z-index: 1;
+}
+.residentButton {
+  display: block; position: relative; width: 100%; height: 100%;
+  overflow: visible; border: 0; padding: 0; background: transparent; cursor: pointer;
+}
+.residentButton img { display: block; width: 100%; height: 100%; image-rendering: auto; }
+.cardTab {
+  position: absolute; left: 100%; bottom: 5px; display: flex; align-items: center;
+  min-height: 25px; padding: 0 8px 0 0; gap: 6px; white-space: nowrap;
+  color: #25251f; background: #d1cdba; box-shadow: 1px 2px #141515;
+  border: 1px solid #57574e; font: 400 .8rem/1 var(--font-identity);
+}
+.cardTab > span { align-self: stretch; display: grid; place-items: center; width: 20px; border-right: 1px dotted #77766a; }
+.residentButton[aria-expanded="true"] .cardTab { background: #e0ddce; }
+.residentButton:focus-visible { outline: none; }
+.residentButton:focus-visible .cardTab { outline: 2px solid #f2efe3; outline-offset: 2px; }
+.residentNote {
+  position: absolute; left: 100%; bottom: 31px; box-sizing: border-box;
+  width: min(14rem, calc(100cqw - var(--spot-left) - var(--spot-width) - 16px));
+  padding: 9px 12px; border: 1px solid #57574e; background: #e0ddce; color: #23251f;
+  box-shadow: 1px 2px #141515; font: .86rem/1.35 var(--font-sans);
+}
+.residentNote strong { display: block; padding-bottom: 4px; border-bottom: 1px dotted #8e8f81; font: 400 1.05rem/1.15 var(--font-identity); }
+.residentNote p { margin: .25rem 0 0; }
+.housing {
+  display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.35fr);
+  grid-template-areas: 'printer display' 'printer keys'; grid-template-rows: 1fr auto;
+  gap: 12px 18px; padding: clamp(11px, 3cqw, 21px);
+  border-top: 4px solid #474a4a; box-shadow: inset 0 1px #373a3a, inset 2px 0 #454848, inset -3px 0 #191a1a;
+  background: linear-gradient(110deg,#333637 0%,#2a2d2e 60%,#232526 100%);
+}
+.display {
+  grid-area: display; align-self: start; min-width: 0; padding: 12px 14px 15px;
+  background: #111415; color: #ced0cb;
+  border: solid; border-width: 3px 2px 2px 3px; border-color: #151717 #474a4b #434646 #202223;
+  box-shadow: inset 1px 2px 0 #080a0a;
+}
+.announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.display h2 { overflow-wrap: anywhere; margin: 0 0 .45rem; font: 400 clamp(1.15rem,3.5cqw,1.55rem)/1.12 var(--font-identity); color: #e3e4df; }
+.display h2:focus { outline: none; }
+.display p { margin: 0; font: .96rem/1.42 var(--font-sans); }
+.display details { margin-top: .6rem; font-size: .88rem; }
+.display summary, .printer summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding-block: 4px; }
+.display a:focus-visible, .display summary:focus-visible, .printer summary:focus-visible { outline: 2px solid currentColor; }
+.printer {
+  grid-area: printer; min-width: 0; padding: 9px 6px 12px;
+  border: solid; border-width: 2px; border-color: #151617 #494c4c #414343 #202222;
+  background: #202223; box-shadow: inset 0 4px 0 #191b1b;
+}
+.printer > div { margin: 0; padding: 2px 6px 0; border-top: 5px solid #090a0a; box-shadow: inset 0 2px #414344; }
+.printer article { min-height: 132px; padding: 11px clamp(8px,2cqw,16px) 18px; box-shadow: 1px 2px 0 #080909; }
+.printer article { color: #171918; }
+@media screen {
+  .printer article[data-paper="cream"] { --stock: #b7b8af; }
+  .printer article[data-paper="green"] { --stock: #a9b2a7; }
+  .printer article[data-paper="pink"] { --stock: #b5aaa8; }
+}
+.printer article header { font-size: .82rem; line-height: 1.15; padding-bottom: 6px; border-color: #72746f; letter-spacing: .03em; }
+.printer h3 { margin: 9px 0 6px; font: 400 1rem/1.2 var(--font-identity); }
+.printer article p { overflow-wrap: anywhere; margin: .35rem 0 0; font: .87rem/1.34 var(--font-sans); color: #1a1c1b; }
+.printer .line { display: flex; align-items: baseline; justify-content: space-between; gap: .45rem; padding-block: .24rem; border-bottom: 1px dotted #71736e; }
+.printer .line b { font-weight: 500; text-align: right; }
+.printer details { margin: .2rem 0; font-size: .86rem; }
+.keybed {
+  grid-area: keys; display: grid; align-content: end; grid-template-columns: repeat(auto-fit, minmax(min(100%,8rem),1fr));
+  gap: 6px; padding: 5px; background: #1a1c1c; border: 1px solid; border-color: #141616 #414444 #353737 #191a1a;
+}
+.keybed button, .service button {
+  position: relative; cursor: pointer; color: #dcded9; background: #36393a;
+  border: 1px solid #151617; border-radius: 4px; box-shadow: inset 1px 1px #5a5d5d, inset -1px -2px #242627, 0 2px 0 #101212;
+}
+.keybed button {
+  display: flex; align-items: center; gap: 7px; padding: 9px 9px 10px; min-height: 46px;
+  text-align: left; font: 500 .93rem/1.22 var(--font-sans);
+}
+.keybed button[data-commit] { background: #585c5b; color: #fafbf6; box-shadow: inset 1px 1px #777b79, inset -1px -2px #373a39,0 2px 0 #111212; }
+.keybed kbd { align-self: flex-start; opacity: .72; font: .69rem/1.3 var(--font-identity); }
+.keybed button:active, .service button:active { transform: translateY(2px); box-shadow: inset 1px 1px #1b1c1c; }
+.keybed button:focus-visible, .service button:focus-visible { outline: 2px solid #e2e5df; outline-offset: 2px; }
+@media (hover: hover) { .keybed button:hover, .service button:hover { filter: brightness(1.08); } }
+.service {
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px;
+  padding: 6px clamp(11px,3cqw,21px) 10px;
+  background: #252728; border-top: 1px solid #191a1a; box-shadow: inset 0 1px #3b3e3e,inset 0 -3px #1c1e1e;
+}
+.service::before { content: ''; width: 43px; height: 9px; margin-right: auto; background: repeating-linear-gradient(90deg,#111313 0 2px,#484a4b 2px 4px,transparent 4px 6px); }
+.service button { min-height: 32px; padding: .3rem .55rem; font: .78rem/1.2 var(--font-identity); }
+.shell > .notice { margin: 0; padding: .4rem .8rem; font-size: .86rem; color: #cdd0ca; }
+.machine[data-advisory] .display h2 { font-size: clamp(1.7rem,6cqw,2.65rem); }
+@media screen and (min-width: 34rem) {
+  .shell, .machine { display: flex; flex-direction: column; flex: 1 0 auto; }
+  .housing { flex: 1 0 auto; }
+}
+@container (max-width: 29rem) {
+  .counter { height: 163px; }
+  .residentSpot { --spot-width: 117px; }
+  .residentNote { padding: 6px 8px; }
+  .housing { grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); grid-template-areas: 'display display' 'printer keys'; gap: 9px; padding: 10px; }
+  .display { padding: 10px 12px; }
+  .printer article { min-height: 112px; }
+  .keybed { grid-template-columns: minmax(0,1fr); align-content: start; }
+  .service button { min-height: 40px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .printer article[data-feed='roller'] { animation: unwind 500ms steps(11,end) both; }
+  .printer article[data-feed='roller'] p { animation: none; }
+}
+@keyframes unwind { from { transform: translateY(-94%); } to { transform: translateY(0); } }
+@media print {
+  .shell:has([data-printable]) { display: block; width: min(100%,76mm); margin: 0 auto; color: black; background: transparent; container-type: normal; }
+  .shell:has([data-printable]) :is(.counter,.display,.keybed,.service,.notice) { display: none; }
+  .shell:has([data-printable]) :is(.housing,.printer,.printer > div) { display: block; padding: 0; background: transparent; border: 0; box-shadow: none; }
+  .printer article[data-feed] { animation: none !important; box-shadow: none; }
+}

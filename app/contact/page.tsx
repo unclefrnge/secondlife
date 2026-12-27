@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import { frnge, siteMetadata } from '@/lib/config';
 import { headers } from 'next/headers';
 import { contactSettings } from '@/lib/contact-settings';
+import { ChamberOSLogo } from '@/components/ChamberOSLogo';
 import shell from '../home.module.css';
 import styles from './contact.module.css';
 import InquiryFields from './InquiryFields';
@@ -16,11 +18,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
     <main className={shell.page}>
       <div className={shell.window}>
         <header className={shell.bar}>
-          <h1 className={styles.title}><img src="/chamber-logo.svg" alt="" width="34" height="18" />contact</h1>
-          <span>ChamberOS</span>
+          <h1 className={styles.title}>contact</h1>
+          <ChamberOSLogo variant="horizontal" width={120} />
         </header>
         <section className={styles.body}>
-          <a className={styles.back} href="/">← back to links</a>
+          <Link prefetch={false} className={styles.back} href="/">← back to links</Link>
           {settings.mode === 'hosted' ? (
             submitted === '1' ? (
               <p role="status">Thanks for getting in touch.</p>

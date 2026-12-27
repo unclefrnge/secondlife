@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import './globals.css';
 import { frnge, siteMetadata } from '@/lib/config';
+import { DesktopBootRegistration } from '@/components/welcome/DesktopBoot';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -21,7 +22,7 @@ const jsonLd = {
 export const metadata: Metadata = {
   title: siteMetadata.title,
   description: siteMetadata.description,
-  icons: { icon: '/chamber-logo.svg' },
+  icons: { icon: { url: '/brand/chamberos/favicon.svg', type: 'image/svg+xml', sizes: 'any' } },
   metadataBase: new URL(siteMetadata.url),
   openGraph: {
     type: 'website',
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
+        <DesktopBootRegistration />
         {children}
         <script
           type="application/ld+json"

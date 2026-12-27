@@ -1,0 +1,185 @@
+<style>
+/* FONT_DATA */
+#frnge-type-comparison .type-stage { --type-scale: 1; --type-body: 'Proof R95 10', sans-serif; --type-heading: 'Proof Chicago', sans-serif; --type-lore: 'Proof GothicByte', serif; --type-meta: 'Proof R95 8', sans-serif; --type-heading-size: 32px; --type-title-size: 16px; background: #0b0b0c; color: #f3f1ea; min-height: calc(690px + 700px * (var(--type-scale) - 1)); padding: 24px; font-family: var(--type-body); font-size: calc(16px * var(--type-scale)); line-height: 1.6; font-synthesis: none; }
+#frnge-type-comparison .type-stage * { box-sizing: border-box; }
+#frnge-type-comparison .type-stage p, #frnge-type-comparison .type-stage h1, #frnge-type-comparison .type-stage h2 { margin: 0; font-weight: 400; }
+#frnge-type-comparison .type-stage p { font-family: inherit; font-size: inherit; line-height: inherit; }
+#frnge-type-comparison .type-stage .specimen-caption { font: 400 14px/1.5 'Proof Plex', sans-serif; color: #aaa8a3; padding: 0 108px 20px 0; }
+#frnge-type-comparison .type-stage .proof-window { background: #111113; border: 1px solid #393939; }
+#frnge-type-comparison .type-stage .proof-title { padding: 10px 18px; border-bottom: 1px solid #393939; font-family: var(--type-heading); font-size: calc(var(--type-title-size) * var(--type-scale)); line-height: 1.5; }
+#frnge-type-comparison .type-stage .proof-main { padding: 28px 26px; }
+#frnge-type-comparison .type-stage .proof-brand { color: #aaa8a3; margin-bottom: 8px; }
+#frnge-type-comparison .type-stage h1 { font-family: var(--type-heading); font-size: calc(var(--type-heading-size) * var(--type-scale)); line-height: 1.3; overflow-wrap: anywhere; }
+#frnge-type-comparison .type-stage .proof-intro { margin-top: 14px; }
+#frnge-type-comparison .type-stage .proof-controls { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+#frnge-type-comparison .type-stage .proof-control { padding: 9px 16px; border: 1px solid #55544f; background: #171719; color: #f3f1ea; font: inherit; line-height: 1.5; text-align: left; min-height: 44px; }
+#frnge-type-comparison .type-stage .proof-control[aria-pressed="true"] { background: #d8d6cf; color: #111113; }
+#frnge-type-comparison .type-stage .proof-control:hover { border-color: #f3f1ea; }
+#frnge-type-comparison .type-stage .proof-reading { border-top: 1px solid #393939; margin-top: 28px; padding-top: 24px; }
+#frnge-type-comparison .type-stage .proof-path { font-family: var(--type-meta); font-size: calc(13px * var(--type-scale)); color: #aaa8a3; margin-bottom: 12px; overflow-wrap: anywhere; }
+#frnge-type-comparison .type-stage h2 { font-family: var(--type-lore); font-size: calc(32px * var(--type-scale)); line-height: 1.5; margin-bottom: 12px; overflow-wrap: anywhere; }
+#frnge-type-comparison .type-stage .file-sample h2 { font-family: var(--type-heading); font-size: calc(20px * var(--type-scale)); }
+#frnge-type-comparison .type-stage .proof-reading p { max-width: 53ch; }
+#frnge-type-comparison .type-stage .proof-choice { margin-top: 16px; color: #d8d6cf; }
+#frnge-type-comparison .type-stage .proof-bottom { border-top: 1px solid #393939; margin-top: 24px; padding-top: 16px; color: #aaa8a3; }
+#frnge-type-comparison .type-stage .proof-status { font-family: var(--type-meta); font-size: calc(13px * var(--type-scale)); overflow-wrap: anywhere; }
+#frnge-type-comparison .type-stage .proof-sources { margin-top: 18px; display: flex; gap: 12px 24px; flex-wrap: wrap; font: 400 14px/1.5 'Proof Plex', sans-serif; color: #aaa8a3; }
+#frnge-type-comparison .type-stage .proof-sources strong { font-weight: 400; color: #f3f1ea; }
+#frnge-type-comparison .type-stage[data-style="hybrid"] { --type-body: 'Proof Plex', sans-serif; --type-meta: 'Proof Plex', sans-serif; }
+#frnge-type-comparison .type-stage[data-style="new-pixel"] { --type-body: 'Proof Plex', sans-serif; --type-heading: 'Proof Geist Pixel', monospace; --type-meta: 'Proof Plex', sans-serif; --type-heading-size: 32px; }
+@media (max-width: 520px) {
+  #frnge-type-comparison .type-stage { padding: 16px 12px; min-height: calc(850px + 1200px * (var(--type-scale) - 1)); }
+  #frnge-type-comparison .type-stage .proof-main { padding: 22px 18px; }
+  #frnge-type-comparison .type-stage .proof-controls { gap: 10px; }
+  #frnge-type-comparison .type-stage .proof-control { flex: 1 1 180px; }
+  #frnge-type-comparison .type-stage .specimen-caption { padding-right: 84px; }
+}
+</style>
+<div id="frnge-type-comparison" class="viz-carousel" aria-label="FRNGE typography directions">
+  <section data-variant="Refined original" aria-label="Refined original typography">
+    <div class="type-stage" data-style="original" aria-label="Original fonts with clearer roles">
+      <p class="specimen-caption">Existing fonts · clearer roles</p>
+      <div class="proof-window">
+        <div class="proof-title">FRNGE / Welcome</div>
+        <div class="proof-main">
+          <p class="proof-brand">FRNGE</p>
+          <h1>Second Life</h1>
+          <p class="proof-intro">The debut album by FRNGE.</p>
+          <div class="proof-controls" role="group" aria-label="Choose reading sample">
+            <button class="proof-control cursor-interaction" type="button" data-sample="chamber" aria-pressed="true">Chamber fragment</button>
+            <button class="proof-control cursor-interaction" type="button" data-sample="files" aria-pressed="false">File names</button>
+          </div>
+          <div class="proof-reading" aria-live="polite">
+            <div class="chamber-sample">
+              <div class="proof-path">CHAMBER / Places</div>
+              <h2>market of whispers</h2>
+              <p>Trade, suspect technology and objects with obscure effects.</p>
+              <p class="proof-choice">Open source record</p>
+            </div>
+            <div class="file-sample" hidden>
+              <div class="proof-path">SECOND LIFE / Tracks</div>
+              <h2>Second Life</h2>
+              <p>Let There Be Ghosts (feat. Killian Black)</p>
+              <p class="proof-choice">Open in Player</p>
+            </div>
+          </div>
+          <div class="proof-bottom"><p class="proof-status">Files · Settings · Back to welcome</p></div>
+        </div>
+      </div>
+      <div class="proof-sources"><span><strong>Titles</strong> Chicago</span><span><strong>Reading</strong> R95</span><span><strong>Accent</strong> GothicByte</span></div>
+    </div>
+  </section>
+  <section data-variant="Readable hybrid" aria-label="Readable hybrid typography" hidden>
+    <div class="type-stage" data-style="hybrid" aria-label="Chicago and IBM Plex Sans">
+      <p class="specimen-caption">Same identity · smoother reading</p>
+      <div class="proof-window">
+        <div class="proof-title">FRNGE / Welcome</div>
+        <div class="proof-main">
+          <p class="proof-brand">FRNGE</p>
+          <h1>Second Life</h1>
+          <p class="proof-intro">The debut album by FRNGE.</p>
+          <div class="proof-controls" role="group" aria-label="Choose reading sample">
+            <button class="proof-control cursor-interaction" type="button" data-sample="chamber" aria-pressed="true">Chamber fragment</button>
+            <button class="proof-control cursor-interaction" type="button" data-sample="files" aria-pressed="false">File names</button>
+          </div>
+          <div class="proof-reading" aria-live="polite">
+            <div class="chamber-sample">
+              <div class="proof-path">CHAMBER / Places</div>
+              <h2>market of whispers</h2>
+              <p>Trade, suspect technology and objects with obscure effects.</p>
+              <p class="proof-choice">Open source record</p>
+            </div>
+            <div class="file-sample" hidden>
+              <div class="proof-path">SECOND LIFE / Tracks</div>
+              <h2>Second Life</h2>
+              <p>Let There Be Ghosts (feat. Killian Black)</p>
+              <p class="proof-choice">Open in Player</p>
+            </div>
+          </div>
+          <div class="proof-bottom"><p class="proof-status">Files · Settings · Back to welcome</p></div>
+        </div>
+      </div>
+      <div class="proof-sources"><span><strong>Titles</strong> Chicago</span><span><strong>Reading</strong> IBM Plex Sans</span><span><strong>Accent</strong> GothicByte</span></div>
+    </div>
+  </section>
+  <section data-variant="New pixel" aria-label="New pixel typography" hidden>
+    <div class="type-stage" data-style="new-pixel" aria-label="Geist Pixel and IBM Plex Sans">
+      <p class="specimen-caption">New pixel face · smoother reading</p>
+      <div class="proof-window">
+        <div class="proof-title">FRNGE / Welcome</div>
+        <div class="proof-main">
+          <p class="proof-brand">FRNGE</p>
+          <h1>Second Life</h1>
+          <p class="proof-intro">The debut album by FRNGE.</p>
+          <div class="proof-controls" role="group" aria-label="Choose reading sample">
+            <button class="proof-control cursor-interaction" type="button" data-sample="chamber" aria-pressed="true">Chamber fragment</button>
+            <button class="proof-control cursor-interaction" type="button" data-sample="files" aria-pressed="false">File names</button>
+          </div>
+          <div class="proof-reading" aria-live="polite">
+            <div class="chamber-sample">
+              <div class="proof-path">CHAMBER / Places</div>
+              <h2>market of whispers</h2>
+              <p>Trade, suspect technology and objects with obscure effects.</p>
+              <p class="proof-choice">Open source record</p>
+            </div>
+            <div class="file-sample" hidden>
+              <div class="proof-path">SECOND LIFE / Tracks</div>
+              <h2>Second Life</h2>
+              <p>Let There Be Ghosts (feat. Killian Black)</p>
+              <p class="proof-choice">Open in Player</p>
+            </div>
+          </div>
+          <div class="proof-bottom"><p class="proof-status">Files · Settings · Back to welcome</p></div>
+        </div>
+      </div>
+      <div class="proof-sources"><span><strong>Titles</strong> <span data-title-face>Geist Pixel Square</span></span><span><strong>Reading</strong> IBM Plex Sans</span><span><strong>Accent</strong> GothicByte</span></div>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('frnge-type-comparison');
+  const stages = [...root.querySelectorAll('.type-stage')];
+  const state = { scale: 100, accent: 'GothicByte', pixel: 'Geist Pixel Square' };
+  const samples = ['chamber', 'chamber', 'chamber'];
+  const fontNames = { GothicByte: "'Proof GothicByte', serif", 'Old English Gothic Pixel': "'Proof Old English', serif", 'System heading': 'var(--type-heading)' };
+  const pixelNames = { 'Geist Pixel Square': "'Proof Geist Pixel', monospace", 'Departure Mono': "'Proof Departure', monospace" };
+  function render() {
+    stages.forEach((stage, index) => {
+      stage.style.setProperty('--type-scale', state.scale / 100);
+      stage.style.setProperty('--type-lore', fontNames[state.accent]);
+      stage.querySelector('.chamber-sample').hidden = samples[index] !== 'chamber';
+      stage.querySelector('.file-sample').hidden = samples[index] !== 'files';
+      stage.querySelectorAll('[data-sample]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sample === samples[index])));
+      stage.querySelector('.proof-sources > span:last-child').lastChild.textContent = ' ' + state.accent;
+    });
+    stages[2].style.setProperty('--type-heading', pixelNames[state.pixel]);
+    stages[2].style.setProperty('--type-heading-size', state.pixel === 'Departure Mono' ? '33px' : '32px');
+    stages[2].style.setProperty('--type-title-size', state.pixel === 'Departure Mono' ? '22px' : '16px');
+    root.querySelector('[data-title-face]').textContent = state.pixel;
+    stages[2].setAttribute('aria-label', state.pixel + ' and IBM Plex Sans');
+  }
+  function restore(saved) {
+    const content = saved && saved.privateContent;
+    if (!content) return;
+    if ([100, 125, 150, 175, 200].includes(content.scale)) state.scale = content.scale;
+    if (content.accent in fontNames) state.accent = content.accent;
+    if (content.pixel in pixelNames) state.pixel = content.pixel;
+    if (Array.isArray(content.samples)) content.samples.slice(0,3).forEach((value,index) => { if (['chamber','files'].includes(value)) samples[index] = value; });
+  }
+  function remember() {
+    if (window.openai && window.openai.setWidgetState) window.openai.setWidgetState({ modelContent: { typography: { accent: state.accent, pixelAlternative: state.pixel } }, privateContent: { ...state, samples: [...samples] } }).catch(() => {});
+  }
+  restore(window.openai && window.openai.widgetState);
+  render();
+  stages.forEach((stage, index) => stage.querySelectorAll('[data-sample]').forEach(button => button.addEventListener('click', () => { samples[index] = button.dataset.sample; render(); remember(); })));
+  window.addEventListener('openai:set_globals', event => { if (event.detail && event.detail.globals && event.detail.globals.widgetState) { restore(event.detail.globals.widgetState); render(); } });
+  if (globalThis.Tweak) {
+    const tweak = new Tweak({ container: root, onChange: () => { render(); remember(); } });
+    tweak.addSlider(state, 'scale', { label: 'Text scale', min: 100, max: 200, step: 25, unit: '%' });
+    tweak.addSelect(state, 'accent', { label: 'Story heading', options: Object.keys(fontNames) });
+    const pixelTweak = new Tweak({ container: stages[2], onChange: () => { render(); remember(); } });
+    pixelTweak.addSelect(state, 'pixel', { label: 'Pixel title face', options: Object.keys(pixelNames) });
+  }
+})();
+</script>

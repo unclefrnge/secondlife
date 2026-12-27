@@ -1,0 +1,427 @@
+{
+  "https://chambercollective.bandcamp.com/album/also": {
+    "released": "2026-10-09",
+    "label": "Chamber Collective & Wêreld",
+    "people": [
+      {
+        "role": "Poems and spoken word",
+        "names": "Jaco van der Merwe"
+      },
+      {
+        "role": "Instrumental production and mixing",
+        "names": "FRNGE, trxstxssx"
+      },
+      {
+        "role": "Mastering",
+        "names": "FRNGE"
+      },
+      {
+        "role": "Artwork",
+        "names": "Kyle Kemink / kem.inc"
+      }
+    ],
+    "rights": "℗ 2026 Chamber Collective | Wêreld",
+    "rightsSource": "https://music.apple.com/za/album/also/6814384905"
+  },
+  "https://frnge.bandcamp.com/album/faking-a-smile-for-the-snake": {
+    "released": "2022-09-06",
+    "label": "DISTORTION BOREDOM",
+    "rights": "℗ 2022 DISTORTION BOREDOM",
+    "rightsSource": "https://music.apple.com/za/album/faking-a-smile-for-the-snake-single/1644145125",
+    "digitalDate": "2022-09-09"
+  },
+  "https://frnge.bandcamp.com/album/distorted-songs-for-distorted-people": {
+    "released": "2020-08-07",
+    "label": "Wet Dreams Recordings",
+    "people": [
+      {
+        "role": "Production and mixing",
+        "names": "FRNGE"
+      },
+      {
+        "role": "Executive producer",
+        "names": "Montle Moorosi (Big Space)"
+      },
+      {
+        "role": "Mastering",
+        "names": "JBS Music Design"
+      },
+      {
+        "role": "Cover art",
+        "names": "Kyle Kemink"
+      }
+    ],
+    "rights": "℗ 2020 Wet Dreams Recordings",
+    "rightsSource": "https://music.apple.com/za/album/distorted-songs-for-distorted-people-ep/1521567052"
+  },
+  "https://occhiolismrecords.bandcamp.com/album/soft-colours": {
+    "released": "2019-09-05",
+    "label": "Occhiolism Records",
+    "rights": "℗ 2019 Occhiolism records",
+    "rightsSource": "https://music.apple.com/za/album/soft-colours-single/1638601655",
+    "digitalDate": "2019-08-30",
+    "catalogueNumber": "OCC-004"
+  },
+  "https://frnge.bandcamp.com/album/a-temporary-escape": {
+    "released": "2016-11-15",
+    "label": "I Suppose Ja",
+    "people": [
+      {
+        "role": "Recording, production and mixing",
+        "names": "FRNGE"
+      },
+      {
+        "role": "Mastering",
+        "names": "Zain Wolf"
+      },
+      {
+        "role": "Cover and booklet",
+        "names": "Kevin Radebe, Francois Maritz"
+      }
+    ],
+    "rights": "℗ 2020 I Suppose Ja",
+    "rightsSource": "https://music.apple.com/za/album/a-temporary-escape-ep/1537795995",
+    "digitalDate": "2016-11-14"
+  },
+  "https://frnge.bandcamp.com/album/black-02": {
+    "released": "2022-09-30",
+    "label": "like a lily among",
+    "people": [
+      {
+        "role": "Production, mixing and mastering",
+        "names": "FRNGE"
+      },
+      {
+        "role": "Cover art",
+        "names": "Gabriel Stephen"
+      }
+    ],
+    "rights": "℗ 2022 Lilies Records",
+    "rightsSource": "https://music.apple.com/za/album/black-02-single/1644494647"
+  },
+  "https://frnge.bandcamp.com/album/group-chat": {
+    "released": "2022-03-11",
+    "people": [
+      {
+        "role": "Production",
+        "names": "FRNGE, trxstxssx, Tzara"
+      },
+      {
+        "role": "Vocal writing and performance",
+        "names": "Tzara"
+      },
+      {
+        "role": "Mixing",
+        "names": "FRNGE, trxstxssx"
+      },
+      {
+        "role": "Mastering",
+        "names": "Gareth Jones / JBS Music Design"
+      },
+      {
+        "role": "Artwork",
+        "names": "Trevor Yardley-Jones"
+      }
+    ],
+    "rights": "℗ 2022 Calvin Harris In The Carwash",
+    "rightsSource": "https://music.apple.com/za/album/group-chat-single/1610617915",
+    "label": "Calvin Harris In The Carwash",
+    "labelSource": "https://www.deezer.com/album/296553542"
+  },
+  "https://frnge.bandcamp.com/track/tkzee-mambotjie-frnge-vault-edit": {
+    "released": "2026-03-20"
+  },
+  "https://frnge.bandcamp.com/track/babii-vyper-pro-frnge-edit": {
+    "released": "2025-02-10",
+    "people": [
+      {
+        "role": "Edit",
+        "names": "FRNGE"
+      },
+      {
+        "role": "Original recording",
+        "names": "BABii, Iglooghost, Warpstr"
+      }
+    ]
+  },
+  "https://frnge.bandcamp.com/track/let-there-be-ghosts-feat-killian-black": {
+    "released": "2024-11-29",
+    "label": "Chamber Collective",
+    "people": [
+      {
+        "role": "Production and mixing",
+        "names": "FRNGE"
+      },
+      {
+        "role": "Vocal writing and performance",
+        "names": "Killian Black"
+      },
+      {
+        "role": "Mastering",
+        "names": "Chamber Collective"
+      },
+      {
+        "role": "Atmos mix and master",
+        "names": "Andre Hough"
+      },
+      {
+        "role": "Artwork",
+        "names": "Kyle Kemink"
+      }
+    ],
+    "rights": "℗ 2024 Chamber Collective",
+    "rightsSource": "https://music.apple.com/za/album/let-there-be-ghosts-feat-killian-black-single/1777587501"
+  },
+  "https://frnge.bandcamp.com/track/scratcha-dva-trim-yardman-frnge-edit": {
+    "released": "2024-04-03"
+  },
+  "https://frnge.bandcamp.com/track/shearwater-xenarthran-frnge-edit": {
+    "released": "2023-07-28",
+    "people": [
+      {
+        "role": "Original song",
+        "names": "Shearwater"
+      }
+    ]
+  },
+  "https://frnge.bandcamp.com/track/idles-war-frnge-edit": {
+    "released": "2023-03-15"
+  },
+  "https://frnge.bandcamp.com/track/oklou-galore-frnge-ukg-edit": {
+    "released": "2023-02-17"
+  },
+  "https://frnge.bandcamp.com/track/fka-twigs-tears-in-the-club-frnge-edit": {
+    "released": "2023-02-03"
+  },
+  "https://frnge.bandcamp.com/track/baauer-let-me-love-u-frnge-remix": {
+    "released": "2023-01-15"
+  },
+  "https://frnge.bandcamp.com/album/still-hertz-ii": {
+    "released": "2022-10-31",
+    "people": [
+      {
+        "role": "Production, mixing and mastering",
+        "names": "FRNGE, with dj premium timeflex on Solstice and Hackslash on Seek"
+      },
+      {
+        "role": "Visuals, cover and booklet",
+        "names": "kem.inc"
+      },
+      {
+        "role": "Platform · vocal sample",
+        "names": "Mandoza — Nkalalatha"
+      },
+      {
+        "role": "Be A Stranger · poem excerpt",
+        "names": "Rick Holland — I Remember"
+      },
+      {
+        "role": "Bless · melody sample",
+        "names": "Motoi Sakuraba — Nameless Song"
+      },
+      {
+        "role": "Reawakening · vocal sample",
+        "names": "C'hantal — The Realm"
+      }
+    ],
+    "rights": "℗ 2022 FRNGE & kem.inc",
+    "rightsSource": "https://music.apple.com/za/album/still-hertz-ii/1652271008",
+    "label": "FRNGE & kem.inc",
+    "labelSource": "https://www.deezer.com/album/371350937"
+  },
+  "https://frnge.bandcamp.com/album/ytmp3-edits": {
+    "released": "2022-05-06"
+  },
+  "https://frnge.bandcamp.com/track/pinkpanthress-pain-frnge-edit": {
+    "released": "2022-01-12",
+    "people": [
+      {
+        "role": "Original recording",
+        "names": "PinkPanthress"
+      }
+    ]
+  },
+  "https://frnge.bandcamp.com/track/takalani-sesame-seed": {
+    "released": "2021-07-06",
+    "people": [
+      {
+        "role": "Production and mixing",
+        "names": "FRNGE"
+      },
+      {
+        "role": "Mastering",
+        "names": "DJ Premium Timeflex"
+      },
+      {
+        "role": "Artwork",
+        "names": "DISTORTION BOREDOM"
+      }
+    ]
+  },
+  "https://frnge.bandcamp.com/album/still-hertz": {
+    "released": "2021-02-05",
+    "people": [
+      {
+        "role": "Music",
+        "names": "FRNGE"
+      },
+      {
+        "role": "Design, artwork and drip textures",
+        "names": "kem.inc"
+      },
+      {
+        "role": "Vocals on The Truth Hurts",
+        "names": "kem.inc"
+      },
+      {
+        "role": "Make It Make Sense · collaboration",
+        "names": "FRNGE’s A.I. coom blap"
+      },
+      {
+        "role": "It’s Okay To Get Lost Sometimes · collaboration",
+        "names": "Rose Bonica"
+      }
+    ],
+    "rights": "℗ 2023 FRNGE & kem.inc",
+    "rightsSource": "https://music.apple.com/za/album/still-hertz/1683436506",
+    "label": "FRNGE & kem.inc",
+    "labelSource": "https://www.deezer.com/album/431877847"
+  },
+  "https://frnge.bandcamp.com/album/songs-i-changed-vol-1": {
+    "released": "2020-12-25",
+    "people": [
+      {
+        "role": "Reworks",
+        "names": "FRNGE"
+      }
+    ]
+  },
+  "https://frnge.bandcamp.com/track/nocturnal": {
+    "released": "2020-11-06",
+    "people": [
+      {
+        "role": "Production and mixing",
+        "names": "FRNGE"
+      },
+      {
+        "role": "Mastering",
+        "names": "JBS Music Design"
+      },
+      {
+        "role": "Artwork",
+        "names": "Kyle Kemink"
+      },
+      {
+        "role": "Herbalife advisor",
+        "names": "Montle Moorosi"
+      }
+    ]
+  },
+  "https://frnge.bandcamp.com/album/music-that-was-previously-unloved": {
+    "released": "2020-03-20"
+  },
+  "https://frnge.bandcamp.com/album/kepler-deaf-doves": {
+    "released": "2019-06-24",
+    "label": "I Suppose Ja",
+    "rights": "℗ 2019 I Suppose Ja",
+    "rightsSource": "https://music.apple.com/za/album/kepler-deaf-doves-single/1468277529"
+  },
+  "https://frnge.bandcamp.com/track/knowmeknowyou": {
+    "released": "2018-11-23",
+    "rights": "℗ 2018 I Suppose Ja",
+    "rightsSource": "https://music.apple.com/za/album/knowmeknowyou-single/1441943008",
+    "label": "I Suppose Ja",
+    "labelSource": "https://www.deezer.com/album/78535412"
+  },
+  "https://frnge.bandcamp.com/track/on-my-way": {
+    "released": "2018-06-01",
+    "rights": "℗ 2018 I Suppose Ja",
+    "rightsSource": "https://music.apple.com/za/album/on-my-way-single/1391571965",
+    "label": "I Suppose Ja",
+    "labelSource": "https://www.deezer.com/album/64753892"
+  },
+  "https://frnge.bandcamp.com/album/the-devil-and-the-darker-things": {
+    "released": "2018-03-23",
+    "label": "I Suppose Ja",
+    "people": [
+      {
+        "role": "Production and mixing",
+        "names": "FRNGE"
+      },
+      {
+        "role": "Lyrics and vocals on Sad Satan",
+        "names": "Weyland McKenzie"
+      },
+      {
+        "role": "Mastering",
+        "names": "Fin Mastering"
+      },
+      {
+        "role": "Artwork",
+        "names": "Kevin Radebe, Seth Pimentel"
+      }
+    ],
+    "rights": "℗ 2018 I Suppose Ja",
+    "rightsSource": "https://music.apple.com/za/album/the-devil-and-the-darker-things-ep/1360885969"
+  },
+  "https://frnge.bandcamp.com/track/i-sleep-with-the-light-on": {
+    "released": "2017-04-07",
+    "people": [
+      {
+        "role": "Piano sample",
+        "names": "deadmau5 — Gula"
+      }
+    ]
+  },
+  "https://frnge.bandcamp.com/album/textures-ep": {
+    "released": "2015-12-30",
+    "people": [
+      {
+        "role": "Production, mixing and mastering",
+        "names": "Francois Maritz"
+      },
+      {
+        "role": "Cover design",
+        "names": "Kevin Radebe"
+      },
+      {
+        "role": "Sampled guitar on Drink No Ocean",
+        "names": "Neil Buchner Jr."
+      }
+    ]
+  },
+  "https://distortionboredom.bandcamp.com/album/drolatic-dreams": {
+    "released": "2023-10-20",
+    "label": "DISTORTION BOREDOM"
+  },
+  "https://distortionboredom.bandcamp.com/track/doinit": {
+    "released": "2022-08-25",
+    "label": "DISTORTION BOREDOM",
+    "people": [
+      {
+        "role": "Contributors",
+        "names": "ANALOGUE ANDRE, BAL-97, BALE, BLLSNCKL, CASINO.MP3, CARESOHM, DJ SCREAMIUM TIMEFLEX, DJ سجق الثوم, FRNGE, JENAE INEZ, J.PURCELL, KILLIAN BLACK, MISSU, QUICKLINGTON, VAENOM, WEPSAR"
+      }
+    ]
+  },
+  "https://distortionboredom.bandcamp.com/track/cum-radio": {
+    "released": "2022-08-16",
+    "label": "DISTORTION BOREDOM",
+    "people": [
+      {
+        "role": "Contributors",
+        "names": "Bllsnckl, casino.mp3, DJ 4Skin, DJ Yasmins Ass, FRNGE, DJ سجق الثوم, GOTH MYSTERY MAFIA, J.Purcell, Killian Black, wepsar"
+      }
+    ]
+  },
+  "https://distortionboredom.bandcamp.com/track/pubg-money": {
+    "released": "2022-08-08",
+    "label": "DISTORTION BOREDOM",
+    "people": [
+      {
+        "role": "Contributors",
+        "names": "CARESOHM, DJ Piss Pants, DJ 4skin, Fizzoinks, FRNGE, Killian Black, Pachuco, PIR4TE, Zain Wolf"
+      }
+    ]
+  }
+}

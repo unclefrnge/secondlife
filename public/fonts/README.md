@@ -25,3 +25,5 @@ Chicago, R95, Old English Gothic Pixel and Pixelspace are inactive in the curren
 
 CSS uses web-only aliases and no `local()` source. Font Book is not required.
 The active interface uses Geist Pixel Square for system titles, IBM Plex Sans for reading and UI, and GothicByte for occasional story headings. Native monospace remains available for actual preformatted content. See `docs/TYPOGRAPHY.md`.
+
+The Chamber Pixel Latin and Chamber Sans Latin WOFF2 files are locally renamed subsets of the original Geist Pixel Square and IBM Plex Sans files above. They retain the original outlines, layout features, attribution and SIL Open Font Licenses. CSS serves these for common Latin letters, accents, punctuation and arrows. The complete fonts cover the remaining characters.

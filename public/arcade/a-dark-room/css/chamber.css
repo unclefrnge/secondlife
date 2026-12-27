@@ -1,0 +1,443 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+@font-face {
+  font-family: Chamber Pixel;
+  src: url('/fonts/GeistPixel-Square.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Chamber Pixel;
+  src: url('/fonts/ChamberPixelLatin-Regular.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0100-017F,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: Chamber Sans;
+  src: url('/fonts/IBMPlexSans-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Chamber Sans;
+  src: url('/fonts/ChamberSansLatin-Regular.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0100-017F,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF,U+FFFD;
+}
+:root {
+  --paper: #eeefe3;
+  --ink: #253022;
+  --quiet: #52604e;
+  --edge: #88937a;
+  --key: #e1e6d5;
+  --pressed: #ced8c0;
+  --shadow: #657359;
+  --line: #c7cdbb;
+  --sans: 'Chamber Sans', sans-serif;
+  --pixel: 'Chamber Pixel', var(--sans);
+}
+:root.lightsOut {
+  color-scheme: dark;
+  --paper: #272823;
+  --ink: #eaeddd;
+  --quiet: #b4bea5;
+  --edge: #75816a;
+  --key: #373e32;
+  --pressed: #47543e;
+  --shadow: #151b13;
+  --line: #52594a;
+}
+body { color: var(--ink); background-color: var(--paper); }
+body, #description { font-family: Georgia, 'Times New Roman', serif; line-height: 1.5; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+div.button[role=button] {
+  isolation: isolate;
+  box-sizing: border-box;
+  align-content: center;
+  min-height: 36px;
+  max-width: 100%;
+  padding: .4rem .65rem;
+  font: 1rem/1.2 var(--sans);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-bottom-color: var(--shadow);
+  background: var(--key);
+  box-shadow: 1px 2px 0 var(--shadow);
+  touch-action: manipulation;
+}
+div.button[role=button]:not(.disabled):is(:hover, :focus-visible) {
+  background: var(--pressed);
+  text-decoration: none;
+  z-index: 12;
+}
+div.button[role=button]:not(.disabled):active {
+  translate: 1px 1px;
+  box-shadow: none;
+}
+div.button[role=button].disabled {
+  color: var(--quiet);
+  border-color: var(--line);
+  box-shadow: none;
+  background-color: transparent;
+}
+div.button[role=button] div.cooldown {
+  inset: auto auto 0 0;
+  width: 0;
+  height: 3px;
+  background: var(--edge);
+}
+div.button .tooltip { font: .875rem/1.35 var(--sans); text-align: left; }
+div.button .tooltip.bottom { top: 100%; }
+div.button:focus-visible:not(.disabled, .free) > .tooltip { display: block; }
+
+/* The world map and flight use a fixed coordinate system. Only the settlement
+   uses document flow, so its controls can wrap inside a narrow game window. */
+body {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - var(--chamber-footer));
+}
+body #wrapper {
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  overflow: clip;
+  width: 100%;
+  max-width: 73rem;
+  padding: clamp(1rem, 3.7vw, 2rem);
+  margin: 0 auto;
+  display: grid;
+  grid-template: 'log title' auto 'log actions' minmax(0, 1fr) / minmax(9rem, 1fr) minmax(0, 3fr);
+  gap: 1.1rem clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+body.settlement :is(#content, .boardSurface, #outerSlider, #main) { display: contents; }
+body.settlement #outerSlider > :not(#main) { display: none; }
+body.settlement #header {
+  grid-area: title;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+  height: auto;
+  padding: 0;
+}
+.headerButton {
+  appearance: none;
+  margin: 0;
+  min-height: 38px;
+  padding: .2rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--quiet);
+  font: 1rem/1.25 var(--pixel);
+  text-align: start;
+  cursor: pointer;
+}
+.headerButton.selected { color: var(--ink); border-bottom-color: var(--edge); }
+.headerButton:only-child { font-size: 1.4rem; border-color: transparent; cursor: default; }
+.headerButton:not(.selected):hover { color: var(--ink); }
+body.settlement #locationSlider {
+  grid-area: actions;
+  align-self: stretch;
+  min-height: 0;
+  overflow: clip;
+  position: static;
+  width: auto !important; /* The engine sizes the map slider in 700px steps. */
+  min-width: 0;
+}
+body.settlement #locationSlider > .location { display: none; width: 100%; float: none; }
+body.settlement #locationSlider > .currentLocation {
+  display: block;
+  box-sizing: border-box;
+  height: 100%;
+  column-count: 1;
+  column-gap: 1rem;
+  column-fill: auto;
+}
+body.settlement #notifications {
+  grid-area: log;
+  position: relative;
+  inset: auto;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  max-height: min(55vh, 24rem);
+  padding-top: .5rem;
+  font-size: 1.05rem;
+}
+#notifications div.notification { margin-bottom: .45em; }
+body #notifications #notifyGradient { z-index: 1; background: linear-gradient(transparent 75%, var(--paper)); pointer-events: none; }
+.currentLocation > div.button { margin: 0 0 .55rem; width: fit-content !important; min-width: min(8.75rem, 100%); }
+.currentLocation :is(#buildBtns, #craftBtns, #buyBtns, #fabricateButtons) {
+  position: static;
+  width: 100%;
+  display: block;
+  margin-block: .45rem .75rem;
+  orphans: 1;
+  widows: 1;
+  font-size: 0;
+}
+.currentLocation :is(#buildBtns, #craftBtns, #buyBtns, #fabricateButtons)::before {
+  position: static;
+  display: block;
+  margin-bottom: .4rem;
+  color: var(--quiet);
+  break-after: avoid;
+  font: .9rem/1.2 var(--pixel);
+}
+.currentLocation :is(#buildBtns, #craftBtns, #buyBtns, #fabricateButtons) > .button {
+  display: inline-block;
+  vertical-align: top;
+  margin: 0 .5rem .45rem 0;
+  width: min(100%, 7rem) !important;
+}
+.currentLocation :is(#storesContainer, #workers, #pathScroller) {
+  position: static;
+  box-sizing: border-box;
+  width: min(100%, 26rem);
+}
+.currentLocation #storesContainer { order: 4; }
+.currentLocation #storesContainer:empty { display: none; }
+.currentLocation :is(#stores, #weapons, #village, #workers, #outfitting, #perks, #blueprints) {
+  box-sizing: border-box;
+  width: min(100%, 26rem);
+  font: .94rem/1.45 var(--sans);
+}
+.currentLocation :is(#stores, #weapons, #village, #outfitting, #perks, #blueprints) {
+  position: relative;
+  inset: auto;
+  padding: .75rem .8rem .55rem;
+  border: 1px solid var(--edge);
+  margin-top: .75rem;
+}
+.currentLocation :is(#stores, #weapons, #village, #outfitting, #perks, #blueprints)::before,
+.currentLocation :is(#population, #bagspace) {
+  background: var(--paper);
+  padding-inline: .2rem;
+  font: .875rem/1.4 var(--pixel);
+  top: -.67rem;
+}
+#outsidePanel.currentLocation :is(#village, #workers), #pathPanel.currentLocation #perks { order: 2; }
+:is(#outsidePanel, #shipPanel).currentLocation #weapons { display: none; }
+.currentLocation #pathScroller { max-height: none; overflow: visible; padding-top: 0; }
+.currentLocation .outfitRow { margin-right: 1rem; }
+.currentLocation #workers { padding-right: 1.5rem; }
+
+.gameTools {
+  flex: none;
+  box-sizing: border-box;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 73rem;
+  padding: .25rem clamp(1rem, 3.7vw, 2rem);
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font: .82rem/1.3 var(--sans);
+  color: var(--quiet);
+}
+#saveNotify { margin-inline-end: auto; opacity: 0; }
+.gameTools button, .gameTools select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.gameTools > button {
+  min-width: 2.75rem;
+  min-height: 2.5rem;
+  background: transparent;
+  border: 1px solid transparent;
+}
+.gameTools > button:is(:hover, :focus-visible, [aria-pressed=true]) {
+  color: var(--ink);
+  background: var(--key);
+  border-color: var(--line);
+}
+.optionsKey::after { content: '▴'; margin-left: .4em; font-size: .75em; }
+#gameOptions {
+  display: none;
+  z-index: 10;
+  position: fixed;
+  inset: auto .75rem calc(3.2rem + var(--chamber-footer)) auto;
+  box-sizing: border-box;
+  max-height: calc(100% - 4rem - var(--chamber-footer));
+  overflow: auto;
+  min-width: min(12rem, 90vw);
+  padding: .35rem;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  box-shadow: 2px 2px var(--shadow);
+  font: .95rem/1.3 var(--sans);
+}
+#gameOptions:is(:popover-open, .optionsOpen) { display: grid; }
+#gameOptions :is(button, select) {
+  min-height: 36px;
+  margin: 0;
+  padding: .35rem .6rem;
+  text-align: start;
+  border: 0;
+  background: var(--paper);
+}
+#gameOptions :is(button, select):is(:hover, :focus-visible) { background: var(--key); }
+#gameOptions select { border-bottom: 1px solid var(--line); }
+body .eventPanel {
+  position: fixed;
+  z-index: 20;
+  inset: calc((100% - var(--chamber-footer)) / 2) auto auto 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  color: var(--ink);
+  box-sizing: border-box;
+  width: min(25rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem - var(--chamber-footer));
+  max-width: calc(100% - 2rem);
+  overflow: clip;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  box-shadow: 2px 3px var(--shadow);
+}
+.eventPanel::backdrop { background: rgb(31 36 27 / 26%); }
+body.noMask .eventPanel::backdrop { background: transparent; }
+.eventPanel::before, .eventPanel::after, .eventTitle::after { display: none; }
+.eventPanel .eventTitle {
+  position: static;
+  margin-bottom: .75rem;
+  font: 1.2rem/1.25 var(--pixel);
+}
+body.noMask .eventPanel .button { background: transparent; }
+.eventPanel #description textarea { box-sizing: border-box; }
+.eventPanel #buttons { display: flex; flex-wrap: wrap; gap: .55rem; }
+.eventPanel #buttons > .button { margin: 0; flex: 0 1 auto; }
+
+
+body #locationSelect {
+  display: none;
+  grid-area: title;
+  justify-self: start;
+  max-width: 100%;
+  min-height: 40px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  font: 1.05rem var(--pixel);
+}
+.currentLocation :is(.button, .storeRow, .outfitRow, .workerRow, .perkRow, .blueprintRow) { break-inside: avoid; }
+.currentLocation :is(#stores, #weapons, #village, #outfitting, #perks, #blueprints) { box-decoration-break: clone; }
+.currentLocation .ledgerStart { margin-block-start: 1rem; }
+.currentLocation #storesContainer { padding-top: 1px; }
+@media (min-width: 45rem) {
+  body.settlement #locationSlider > .currentLocation { column-count: 2; }
+  .currentLocation .ledgerStart:not(:first-child) { break-before: column; margin-block-start: 0; }
+}
+
+@media (min-width: 66rem) {
+  body.settlement #locationSlider > .currentLocation { column-count: 3; }
+}
+.pageTurns { display: inline-flex; align-items: center; gap: .15rem; font: .85rem var(--sans); }
+.pageTurns[hidden] { display: none; }
+.pageTurns button {
+  appearance: none;
+  font: 1.25rem/1 var(--sans);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  min-width: 2.25rem;
+  min-height: 2.5rem;
+}
+.pageTurns button[aria-disabled=true] { opacity: .4; cursor: default; }
+.pageTurns button[aria-disabled=false]:hover { background: var(--key); }
+.pageTurns label { position: relative; }
+.pageTurns label:has(select:not([hidden])) { text-decoration: underline dotted; text-underline-offset: .24em; }
+.pageTurns label:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+.pageTurns select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.pageTurns span { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gameTools:has(.pageTurns:not([hidden])) #saveNotify { visibility: hidden; width: 0; }
+
+/* The map and the flight deck share the original 700-unit coordinate space.
+   Scale their containing board so the slider and movement distances stay intact. */
+body:not(.settlement) #wrapper {
+  grid-template: 'log board' minmax(0, 1fr) / minmax(8rem, 1fr) minmax(0, 3fr);
+}
+body:not(.settlement) #notifications { position: relative; inset: auto; width: 100%; height: 100%; }
+body:not(.settlement) #content {
+  grid-area: board;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+}
+#map { touch-action: none; }
+body:not(.settlement) .boardSurface {
+  position: absolute;
+  left: 50%;
+  margin-left: calc(-350px * var(--board-scale, 1));
+  width: 700px;
+  height: 700px;
+  overflow: clip;
+  transform: scale(var(--board-scale, 1));
+  transform-origin: top left;
+}
+@media (max-width: 35rem) {
+  body.settlement #wrapper {
+    grid-template: 'title' auto 'log' auto 'actions' minmax(0, 1fr) / minmax(0, 1fr);
+    gap: .65rem;
+  }
+  body.settlement #header:has(.headerButton:nth-child(2)) { display: none; }
+  body.settlement #header:has(.headerButton:nth-child(2)) + #locationSelect { display: block; }
+  body.settlement #notifications { max-height: clamp(3.25rem, 15dvh, 6rem); padding: 0; font: 1rem/1.4 Georgia, serif; }
+  body.settlement #notifications .notification { margin-bottom: .35rem; }
+  body.settlement #notifications:has(.notification:nth-child(3)) { mask-image: linear-gradient(black 72%, transparent); }
+  body:not(.settlement) #wrapper { grid-template: 'log' auto 'board' minmax(0, 1fr) / minmax(0, 1fr); gap: .5rem; }
+  body:not(.settlement) #notifications { height: clamp(2.5rem, 14dvh, 5rem); }
+}
+@media (max-height: calc(28rem + 45px)) {
+  body #wrapper { padding: .65rem .85rem; gap: .5rem 1rem; }
+  .gameTools { padding-block: 0; }
+  #gameOptions:is(:popover-open, .optionsOpen) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 35rem), (pointer: coarse) {
+  .headerButton, div.button[role=button], .gameTools > button, #gameOptions :is(button, select) { min-height: 44px; }
+}
+
+body.settlement #notifications:not(:has(.notification ~ .notification ~ .notification)) #notifyGradient { visibility: hidden; }
+
+.eventPanel:not([data-paged]) .eventPages { display: none; }
+.eventPanel[data-paged] {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 2rem - var(--chamber-footer));
+}
+.eventPanel[data-paged] .eventViewport { flex: 1; min-height: 0; overflow: clip; }
+.eventPanel[data-paged] .eventFlow { height: 100%; column-count: 1; column-fill: auto; column-gap: 1rem; }
+.eventPanel[data-paged] .eventPages { min-height: 2.5rem; text-align: end; }
+.eventPanel[data-paged] :is(.button, .lootRow, #fight) { break-inside: avoid; }
+.eventPanel[data-paged] #buttons { display: block; }
+.eventPanel[data-paged] #buttons .button { display: inline-block; float: none; margin: 0 .5rem .4rem 0; }
+.eventPanel #description:not(:has(.fighter)) { min-height: 0; }
+.eventPanel #description textarea { height: clamp(3rem, 24dvh, 12rem); }
+.eventPanel .pageTurns { justify-content: flex-end; color: var(--quiet); }
+body:has(.outroContainer, .centerCont) #wrapper { display: none; }
+body:has(.outroContainer, .centerCont) .gameTools { order: 1; }
+.outroContainer, .centerCont {
+  box-sizing: border-box;
+  margin: auto;
+  width: min(100%, 45rem);
+  padding: 1rem;
+}
+.outro { margin-bottom: .7em; font-size: clamp(.875rem, 3dvh, 1.25rem); }
+.centerCont .endGame { font-size: clamp(.875rem, 3.75dvh, 2rem); }
+@media (orientation: landscape) and (max-height: calc(20rem + 45px)) {
+  body.settlement #wrapper { grid-template: 'title actions' auto 'log actions' minmax(0, 1fr) / minmax(8rem, 1fr) minmax(0, 2.4fr); }
+  body.settlement #header:has(.headerButton:nth-child(2)) { display: none; }
+  body.settlement #header:has(.headerButton:nth-child(2)) + #locationSelect { display: block; }
+  body.settlement #notifications { max-height: 100%; }
+  body:not(.settlement) #wrapper { grid-template: 'log board' minmax(0, 1fr) / minmax(6.5rem, 1fr) minmax(0, 2.4fr); }
+}
+
+@media (max-height: calc(16rem + 45px)) {
+  #gameOptions:is(:popover-open, .optionsOpen) { inset: auto .5rem calc(.5rem + var(--chamber-footer)) auto; max-height: calc(100% - 1rem - var(--chamber-footer)); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #gameOptions :is(button, select) { min-height: 36px; }
+}
