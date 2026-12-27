@@ -51,15 +51,15 @@ function RecordsDocument({ edition, active, onNavigate }: { edition: RecordsEdit
   }
   return <>
     <div className={styles.documentRouteBar}>
-      <button type="button" className={styles.documentBack} onClick={() => onNavigate('archive')}>‹ Archive</button>
-      <label>Collection<select aria-label="Choose records collection" value={edition.slug} onChange={event => onNavigate(event.target.value)}>
+      <button type="button" className={styles.documentBack} onClick={() => onNavigate('archive')}>← Archive</button>
+      <label><span>Collection</span><select aria-label="Choose records collection" value={edition.slug} onChange={event => onNavigate(event.target.value)}>
         {recordsEditions.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}
       </select></label>
       <div className={styles.documentFilters} role="group" aria-label="Filter records">
-        <label>Genre<select aria-label="Filter by genre" value={genre} onChange={event => setGenre(event.target.value)}>
+        <label><span>Genre</span><select aria-label="Filter by genre" value={genre} onChange={event => setGenre(event.target.value)}>
           <option value="">All genres</option>{edition.genres.map(value => <option key={value} value={value}>{value}</option>)}
         </select></label>
-        <label>Listening experience<select aria-label="Filter by listening experience" value={experience} onChange={event => setExperience(event.target.value)}>
+        <label><span>Listening experience</span><select aria-label="Filter by listening experience" value={experience} onChange={event => setExperience(event.target.value)}>
           <option value="">All experiences</option>{edition.tags.map(value => <option key={value} value={value}>{value}</option>)}
         </select></label>
         <button type="button" className={styles.documentClear} disabled={!genre && !experience} onClick={() => { setGenre(''); setExperience(''); }}>Clear</button>
@@ -308,8 +308,8 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
           {edition ? <RecordsDocument key={edition.slug} edition={edition} active={front === 'records' && !utilityInFront} onNavigate={openRecords} />
             : <div className={styles.documentArchive}><div>
               <h1>Records archive</h1>
-              {recordsEditions.length ? <ul>{recordsEditions.map(item => <li key={item.slug}>
-                <Link href={recordsHref(item.slug)} scroll={false} onNavigate={() => navigate(recordsHref(item.slug))}><span>{item.title}</span><small>{item.year} · {item.records} records</small></Link>
+              {recordsEditions.length ? <ul>{[...recordsEditions].sort((a,b) => b.year - a.year).map(item => <li key={item.slug}>
+                <Link href={recordsHref(item.slug)} scroll={false} onNavigate={() => navigate(recordsHref(item.slug))}><span>{item.title}</span><small>{item.year} · {item.records} {item.records === 1 ? 'record' : 'records'}</small><i aria-hidden="true">→</i></Link>
               </li>)}</ul> : <p>No editions have been published yet.</p>}
             </div></div>}
         </PortfolioFrame>}
