@@ -29,9 +29,9 @@ function RecordsDocument({ edition, active, frame }: { frame: React.RefObject<HT
 
   function sendWidth() {
     const element = frame.current;
-    if (!element || element.clientWidth <= 0) return;
-    // The sandboxed document has an opaque origin. Only the visible width is sent.
-    element.contentWindow?.postMessage({ type: 'frnge-records-width', width: element.clientWidth }, '*');
+    if (!element || element.clientWidth <= 0 || element.clientHeight <= 0) return;
+    // The sandboxed document has an opaque origin. Only the visible dimensions are sent.
+    element.contentWindow?.postMessage({ type: 'frnge-records-width', width: element.clientWidth, height: element.clientHeight }, '*');
   }
   useEffect(() => {
     const element = frame.current;
