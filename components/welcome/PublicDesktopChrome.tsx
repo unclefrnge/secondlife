@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FolderIcon } from '@/components/desktop/FolderIcon';
+import { PixelGlyph } from '@/components/desktop/PixelGlyph';
 import { desktopWorkFolders } from '@/lib/work-folders';
 import { TILL_SLIP, tillSlip } from '@/lib/grocer-quest';
 import { useChamberWorld } from '@/lib/hooks/use-chamber-world';
@@ -159,10 +160,10 @@ export function PublicDesktopChrome({ children, windows, windowsRef, folderHref,
       {desktopWorkFolders.map(({ slug, name }) => (
         <Link key={slug} href={folderHref(slug)} scroll={false} onNavigate={() => onOpenFolder(folderHref(slug))}><FolderIcon kind={slug} /><span>{name}</span></Link>
       ))}
-      <Link href="/music" scroll={false} onNavigate={() => onOpenFolder('/music')}><img src="/icons/oxygen/media-optical.png" width="40" height="40" alt="" /><span>Music</span></Link>
+      <Link href="/music" scroll={false} onNavigate={() => onOpenFolder('/music')}><PixelGlyph name="music" /><span>Music</span></Link>
       {publicFeatures.games && <Link data-games-shortcut href={folderHref('games')} scroll={false} onNavigate={() => onOpenFolder(folderHref('games'))}><FolderIcon kind="games" /><span>Games</span></Link>}
       {hasSlip && <button data-launch-app={TILL_SLIP} type="button" onClick={() => launch(TILL_SLIP)}>
-        <img src="/icons/till-slip.png" width="48" height="40" alt="" /><span>{tillSlip.name}</span>
+        <PixelGlyph name="document" /><span>{tillSlip.name}</span>
       </button>}
     </nav>
   </>;

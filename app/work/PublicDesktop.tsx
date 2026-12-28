@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { PublicDesktopChrome } from '@/components/welcome/PublicDesktopChrome';
-import { FolderIcon } from '@/components/desktop/FolderIcon';
-import { discIcon } from '@/components/player/ChamberDeck';
+import { PixelGlyph } from '@/components/desktop/PixelGlyph';
 import { playerName } from '@/lib/work-folders';
 import { arcadeGameAt, arcadeGames, gameIconPath, type ArcadeGame } from '@/lib/desktop-games';
 import { Arcade, ArcadeSession } from '@/components/games/Arcade';
@@ -259,14 +258,14 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
           focus();
         }} wallpaperClass={styles.wallpaper}
         welcomeShortcut={<>
-          <Link data-welcome-shortcut href="/" scroll={false} onNavigate={() => navigate('/')}><FolderIcon /><span>Welcome</span></Link>
+          <Link data-welcome-shortcut href="/" scroll={false} onNavigate={() => navigate('/')}><PixelGlyph name="welcome" /><span>Welcome</span></Link>
           <Link href={recordsRoot} scroll={false} onNavigate={() => navigate(recordsRoot)}>
-            <span className={styles.documentIcon} aria-hidden="true">▤</span><span>Records</span>
+            <PixelGlyph name="records" /><span>Records</span>
           </Link>
         </>}>
       {(utilityInFront, openTill) => <div className={styles.workspace} data-window-area="" data-files-origin={files.openedFrom}>
         {tab && <PortfolioFrame id="files" kind="files" title={filesTitle} layer={2 + stack.indexOf('files')}
-          icon={<FolderIcon />} toolbar={welcomeActive ? <div className={styles.folderToolbar}><h1>Welcome</h1></div> : <FolderToolbar title={title} back={tab.back.at(-1)} forward={tab.forward.at(-1)}
+          icon={<PixelGlyph name={welcomeActive ? 'welcome' : 'folder'} size={24} />} toolbar={welcomeActive ? <div className={styles.folderToolbar}><h1>Welcome</h1></div> : <FolderToolbar title={title} back={tab.back.at(-1)} forward={tab.forward.at(-1)}
             navigate={navigate} />}
           hidden={files.hidden} expanded={expanded && large.includes('files')} focused={front === 'files'}
           onSize={enlarge => resize('files', enlarge)} onFocus={() => raise('files')}
@@ -297,7 +296,7 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
           <ArcadeSession game={game} active={front === game.id && !utilityInFront} />
         </PortfolioFrame>)}
         {recordsOpen && <PortfolioFrame id="records" kind="document" title={edition?.title ?? 'Records archive'} layer={2 + stack.indexOf('records')}
-          icon={<span aria-hidden="true">▤</span>}
+          icon={<PixelGlyph name="records" size={24} />}
           toolbar={edition ? <div className={styles.readerTitle}>
             <button className={styles.readerBack} type="button" title="Back to archive" aria-label="Back to archive"
               onPointerDown={event => event.stopPropagation()} onDoubleClick={event => event.stopPropagation()} onClick={() => openRecords('archive')} />
@@ -323,7 +322,7 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
             </div></div>}
         </PortfolioFrame>}
         {musicOpen && <PortfolioFrame id="player" kind="music" title={playerName} layer={2 + stack.indexOf('player')}
-          icon={<img src={discIcon} alt="" width="20" height="20" />} opener={trigger}
+          icon={<PixelGlyph name="music" size={24} />} opener={trigger}
           mini={mini ? { title: recording?.playerTitle ?? recording?.name ?? playerName,
             artwork: recording?.cover, restore: restorePlayer } : undefined}
           hidden={mini} expanded={expanded && large.includes('player')} focused={front === 'player'}

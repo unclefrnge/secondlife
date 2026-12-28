@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { workFolders } from '@/lib/work-folders';
 import { FolderIcon } from '@/components/desktop/FolderIcon';
+import { PixelGlyph } from '@/components/desktop/PixelGlyph';
 import { folderTrail, radioIndex, type WorkFile, type WorkFolder } from './directory';
 import { RecordingLink } from './Recordings';
 import styles from './work.module.css';
@@ -46,8 +47,8 @@ function FileList({ files, label, press = false }: { files: WorkFile[]; label: s
     {files.map(file => {
       const contents = <>
         {press && file.mark ? <span className={styles.publisher}><img src={file.mark} alt="" width="36" height="36" /></span>
-          : file.media ? <img className={styles.trackIcon} src="/icons/breeze/media-playback-start.svg" width="20" height="20" alt="" />
-          : <i className={styles.pageIcon} aria-hidden="true" />}
+          : file.media ? <PixelGlyph name="play" size={24} />
+          : <PixelGlyph name="document" size={24} />}
         <span>{file.name}{file.detail && <small>{file.detail}</small>}</span>
         {file.date && <span className={styles.date}>{file.date}</span>}
       </>;

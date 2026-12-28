@@ -189,7 +189,7 @@
   }
   .contact > img { display: none; }
   .contact > i {
-    --folder-size: 58px;
+    --folder-size: 48px;
     display: inline-block;
   }
 }

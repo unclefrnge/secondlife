@@ -11,14 +11,11 @@ import { PixelMoon } from '@/components/topbar/PixelMoon';
 import { WallpaperCanvas } from './WallpaperCanvas';
 import { wallpapers, type Wallpaper } from './wallpapers';
 import { FolderIcon } from '../desktop/FolderIcon';
+import { PixelGlyph, type GlyphName } from '../desktop/PixelGlyph';
 import styles from './settings.module.css';
 
-const icons: Record<SettingsSection, string> = {
-  General: 'M3 4h14v12H3z M6 8h8 M6 12h5',
-  Desktop: 'M2 3h16v11H2z M7 17h6 M10 14v3',
-  'Wi-Fi': 'M1 6q9-8 18 0 M4 9q6-6 12 0 M7 12q3-3 6 0 M10 16h.1',
-  Bluetooth: 'M5 5l10 10-5 4V1l5 4L5 15',
-  Clock: 'M10 2a8 8 0 1 0 .01 0z M10 5v5l3 2'
+const icons: Record<SettingsSection, GlyphName> = {
+  General: 'general', Desktop: 'desktop', 'Wi-Fi': 'wifi', Bluetooth: 'bluetooth', Clock: 'clock'
 };
 
 export function SystemSettings() {
@@ -66,7 +63,7 @@ export function SystemSettings() {
   return <section className={styles.settings} data-detail={detail} aria-label="System preferences">
     <nav ref={nav} className={styles.sections} aria-label="Settings sections">
       {settingsSections.map(name => <button key={name} aria-current={name === section ? 'page' : undefined} onClick={() => open(name)}>
-        <svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d={icons[name]} /></svg>
+        <PixelGlyph name={icons[name]} size={24} />
         {name}<span aria-hidden="true" className={styles.chevron}>›</span>
       </button>)}
     </nav>
