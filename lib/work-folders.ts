@@ -1,4 +1,4 @@
-export const playerName = 'CH4MB3R Player';
+export const playerName = 'iChoonz';
 
 export const workFolders = {
   selected: { name: 'Selected work', slug: 'selected-work' },
