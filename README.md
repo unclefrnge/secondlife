@@ -1,6 +1,6 @@
 # FRNGE / Second Life
 
-FRNGE’s personal website, centred on **Second Life, his debut album**, with a ChamberOS desktop, CH4MB3R Player listening window and Chamber Text Quest.
+FRNGE’s personal website, centred on **Second Life, his debut album**, with a ChamberOS desktop, iChoonz listening window and Chamber Text Quest.
 
 The public home opens to the music links. To promote a project above “listen”, add its title, URL and optional cover artwork and caption to `featuredLinks`. An empty list hides the section. Add, remove or reorder entries in [the home link list](lib/home-links.ts). Old `/desktop` bookmarks open the public desktop.
 
@@ -38,7 +38,7 @@ Chamber story references and desktop content boundaries are recorded in [docs/LO
 
 ## Core Behavior
 
-- CH4MB3R Player opens a compact ChamberOS window with a green recording display, silver-green transport and a selectable track list. The portfolio uses the same face for externally hosted recordings.
+- iChoonz opens a compact ChamberOS window with a green recording display, silver-green transport and a selectable track list. The portfolio uses the same face for externally hosted recordings.
 - Legacy listening routes (`/chapters`, `/appendix`) now route users back to desktop (`/`).
 - The desktop game `till.ch` opens Gogo’s relief shift. Issue a slip, handle the reserved loaf, file a printable handover and meet the returning customer. The original Two Brown Loaves story is available from the till. Chamber Text Quest has its own address at `/chamber-text-quest`.
 
@@ -85,7 +85,7 @@ Edit `lib/config.ts` for:
 
 Leave the visibility switch off for a draft. Draft content is excluded from the site’s calendar feed. For an embargoed announcement, keep the draft file local until you’re ready to share its contents with people who can read the repository.
 
-Bandcamp album and track pages, YouTube watch links, Apple Music song and album links, and Mixcloud show links can open CH4MB3R Player. The calendar uses the public release page if a provider has no available embed. Entries without a link still display the title and date. The existing Releases & radio archive supplies historical entries automatically.
+Bandcamp album and track pages, YouTube watch links, Apple Music song and album links, and Mixcloud show links can open iChoonz. The calendar uses the public release page if a provider has no available embed. Entries without a link still display the title and date. The existing Releases & radio archive supplies historical entries automatically.
 
 ## Local Development
 
