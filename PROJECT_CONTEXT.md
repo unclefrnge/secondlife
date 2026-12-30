@@ -25,6 +25,10 @@ The application uses Next.js 16.4.6 App Router, React 18.3.1, TypeScript, Tailwi
 
 GitHub is the shared workspace for the source and this living context. At the start of development, ChatGPT/Codex fetches and integrates the latest branch commits and reads the updated context. At the end, it records decisions, implementation, verification and unfinished work, commits the changes and pushes the development branch. This applies to research/decision sessions as well as code changes. Before switching Macs, let the current session finish its push. If either checkout contains overlapping local edits, preserve and reconcile them before pushing. Local-only files and browser saves require their own transfer when needed.
 
+### iChoonz UX audit · 30 December 2026
+
+- See the [execution plan](docs/ICHOONZ-UX-PLAN.md) for the proposed fixed transport, shared playback state, provider exceptions, queue and navigation fixes. Source and archived screenshots were reviewed. No runtime changes, live interaction tests or deployment. Start with the baseline reproduction and P0 checks.
+
 ### Player naming · 30 December 2026
 
 - Francois approved `iChoonz` (lowercase i, uppercase C) as the replacement for CH4MB3R Player. The shared player name and `/music` page title use the new spelling. The Music shortcut, routes, playback, queue, and window behaviour are unchanged. Source labels and consumers were checked; rendered and build checks remain outstanding because this session has GitHub connector access but no reachable local clone. No production deployment.
