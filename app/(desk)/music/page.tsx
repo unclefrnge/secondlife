@@ -1,4 +1,4 @@
-export const metadata = { title: 'Music · CH4MB3R Player' };
+export const metadata = { title: 'Music · iChoonz' };
 
 export default function MusicPage() {
   return null;
