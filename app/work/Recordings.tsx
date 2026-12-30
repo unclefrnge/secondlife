@@ -35,7 +35,7 @@ export function SourcePlayer({ file, startAt, ...events }: PlayerEvents & { file
   } else if (media === 'SoundCloud') {
     const url = new URL(sources[href]?.embed ?? 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(href));
     url.searchParams.set('visual', 'false');
-    url.searchParams.set('auto_play', 'true');
+    url.searchParams.set('auto_play', 'false');
     url.searchParams.set('color', '#465c43');
     return <SoundCloudPlayer src={url.href} title={title} {...events} />;
   } else if (media === 'Apple Music') {

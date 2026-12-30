@@ -1,7 +1,7 @@
 'use client';
 
 import Script from 'next/script';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { PlayerEvents } from './playback';
 import deck from '@/components/player/chamber-deck.module.css';
 
@@ -20,34 +20,43 @@ export function MixcloudPlayer({ src, title, onControls, ...events }: PlayerEven
   const frame = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const latest = useRef(events);
-  useEffect(() => { latest.current = events; });
+  useLayoutEffect(() => { latest.current = events; });
   useLayoutEffect(() => {
     if (!ready || !frame.current || !window.Mixcloud) return;
     const widget = window.Mixcloud.PlayerWidget(frame.current);
     let active = true;
     let attached = false;
     let gestureTimer: ReturnType<typeof setTimeout>;
-    const listeners = {
-      play: () => { clearTimeout(gestureTimer); latest.current.onPlaying(true); },
-      pause: () => latest.current.onPlaying(false),
-      ended: () => { latest.current.onPlaying(false); latest.current.onEnd(); },
-      error: () => latest.current.onError()
+    let request = 0;
+    let attempted = false;
+    const play = () => {
+      const id = ++request;
+      attempted = true;
+      clearTimeout(gestureTimer);
+      const prompt = () => { if (active && request === id && attempted) latest.current.onNeedsGesture?.(); };
+      gestureTimer = setTimeout(prompt, 5000);
+      void widget.play().catch(() => { if (active && request === id) { clearTimeout(gestureTimer); prompt(); } });
     };
-    const clock = (position: number, duration: number) => latest.current.onProgress(position, duration);
+    const pause = () => {
+      ++request; attempted = false; clearTimeout(gestureTimer);
+      void widget.pause().catch(() => { if (active) latest.current.onError(); });
+    };
+    const listeners = {
+      play: () => { if (active) { attempted = false; clearTimeout(gestureTimer); latest.current.onPlaying(true); } },
+      pause: () => { if (active && !attempted) { clearTimeout(gestureTimer); latest.current.onPlaying(false); } },
+      ended: () => { if (active) { attempted = false; clearTimeout(gestureTimer); latest.current.onPlaying(false); latest.current.onEnd(); } },
+      error: () => { if (active) latest.current.onError(); }
+    };
+    const clock = (position: number, duration: number) => { if (active) latest.current.onProgress(position, duration); };
     const names = Object.keys(listeners) as (keyof typeof listeners)[];
     void widget.ready.then(() => {
       if (!active) return;
-      latest.current.onReady?.();
-      onControls({ play: () => { void widget.play().catch(listeners.error); }, pause: () => { void widget.pause().catch(listeners.error); },
-        seek: seconds => { void widget.seek(seconds).catch(listeners.error); }, volume: level => { void widget.setVolume(level).catch(listeners.error); } });
+      onControls({ play, pause, seek: seconds => { void widget.seek(seconds).catch(listeners.error); }, volume: level => { void widget.setVolume(level).catch(listeners.error); } });
       for (const name of names) widget.events[name].on(listeners[name]);
       widget.events.progress.on(clock);
       attached = true;
-      gestureTimer = setTimeout(() => { if (active) latest.current.onNeedsGesture?.(); }, 5000);
-      return widget.play().catch(() => {
-        clearTimeout(gestureTimer);
-        if (active) latest.current.onNeedsGesture?.();
-      });
+      latest.current.onReady?.();
+      play();
     }).catch(() => active && listeners.error());
     return () => {
       active = false; clearTimeout(gestureTimer); onControls(null);

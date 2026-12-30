@@ -35,7 +35,7 @@ export function changeShuffle(queue: ListeningQueue, enabled: boolean): Listenin
 
 export function appendTrack(queue: ListeningQueue, track: LibraryTrack): ListeningQueue {
   const entry = { track };
-  return { sequence: [...queue.sequence, entry], order: [...queue.order, entry], index: Math.max(0, queue.index) };
+  return { sequence: [...queue.sequence, entry], order: [...queue.order, entry], index: queue.index };
 }
 
 export function removeUpcoming(queue: ListeningQueue, index: number): ListeningQueue {
@@ -46,6 +46,7 @@ export function removeUpcoming(queue: ListeningQueue, index: number): ListeningQ
 
 export function nextIndex(queue: ListeningQueue, offset: 1 | -1, mode: RepeatMode, ended = false): number | undefined {
   if (!queue.order.length) return;
+  if (queue.index < 0) return offset === 1 ? 0 : undefined;
   if (ended && mode === 'one') return queue.index;
   const target = queue.index + offset;
   if (target >= 0 && target < queue.order.length) return target;

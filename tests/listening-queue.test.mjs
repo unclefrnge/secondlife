@@ -17,7 +17,7 @@ test('shuffle preserves playback history and restores the unplayed release order
 });
 
 test('adding or removing one occurrence of the same recording keeps the playing occurrence', () => {
-  const first = appendTrack(emptyQueue, tracks[0]);
+  const first = makeQueue([tracks[0]], tracks[0], false);
   const two = appendTrack(appendTrack(first, tracks[1]), tracks[0]);
   assert.notEqual(two.order[0], two.order[2]);
   assert.equal(removeUpcoming(two, 0), two);
@@ -37,4 +37,22 @@ test('repeat one replays on completion and Next still skips; repeat queue wraps 
   assert.equal(nextIndex(last, 1, 'all', true), 0);
   assert.equal(nextIndex(last, 1, 'off', true), undefined);
   assert.equal(nextIndex(emptyQueue, 1, 'all', true), undefined);
+});
+
+
+test('idle queue counts every waiting occurrence, and starts at the first remaining entry', () => {
+  const first = appendTrack(emptyQueue, tracks[0]);
+  const waiting = appendTrack(appendTrack(first, tracks[1]), tracks[0]);
+  assert.equal(waiting.index, -1);
+  assert.deepEqual(names(waiting.order.slice(waiting.index + 1)), ['A', 'B', 'A']);
+  assert.equal(nextIndex(waiting, -1, 'all'), undefined);
+  assert.equal(nextIndex(waiting, 1, 'off'), 0);
+  const removed = removeUpcoming(waiting, 0);
+  assert.deepEqual(names(removed.order), ['B', 'A']);
+  assert.equal(removed.order[1], waiting.order[2]);
+  const shuffled = changeShuffle(removed, true);
+  assert.equal(shuffled.index, -1);
+  assert.deepEqual(names(shuffled.order).sort(), ['A', 'B']);
+  const empty = removeUpcoming(removeUpcoming(shuffled, 0), 0);
+  assert.deepEqual(empty, emptyQueue);
 });

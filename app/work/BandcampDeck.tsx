@@ -8,18 +8,21 @@ import styles from './library.module.css';
 type Position = { left: number; top: number; width: number; height: number; dock: boolean };
 type Slot = Position & { href: string; context: string };
 
-function NativeKey({ track, slot, active, select }: {
-  track: LibraryTrack; slot: Slot; active: boolean; select: () => void;
+function NativeKey({ track, slot, active, generation, select }: {
+  track: LibraryTrack; slot: Slot; active: boolean; generation: number; select: () => void;
 }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
-  const previous = useRef(active);
+  const previous = useRef({ active, generation });
   useLayoutEffect(() => {
-    // Replacing only the outgoing frame stops its audio. The incoming frame keeps the user's gesture.
-    if (previous.current && !active) { setState('loading'); setAttempt(value => value + 1); }
-    previous.current = active;
-  }, [active]);
+    // Stop outgoing audio or reopen an explicitly selected occurrence. Moving a live
+    // frame between surfaces keeps its generation and DOM node.
+    if (previous.current.active && (!active || previous.current.generation !== generation)) {
+      setState('loading'); setAttempt(value => value + 1);
+    }
+    previous.current = { active, generation };
+  }, [active, generation]);
   useLayoutEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.origin === 'https://bandcamp.com' && event.source === frame.current?.contentWindow && event.data === 'playerinited') setState('ready');
@@ -38,22 +41,23 @@ function NativeKey({ track, slot, active, select }: {
   return <div className={styles.nativeKey} data-native-track={track.href} data-dock={dock || undefined} data-ready={state} data-shelf={slot.context.startsWith('https:') || undefined} data-current={active || undefined}
     style={{ left, top, width, height }} title={track.name + ' on Bandcamp'}>
     {state !== 'error' && <iframe ref={frame} key={attempt} src={src} title={'Play or pause ' + track.name + ' on Bandcamp'} data-provider="Bandcamp"
-      data-native-context={slot.context} data-native-href={track.href}
+      data-native-context={slot.context} data-native-href={track.href} tabIndex={active ? 0 : -1}
       allow="autoplay" referrerPolicy="strict-origin-when-cross-origin"
       style={dock ? undefined : { transform: 'scale(' + ((width - 4) / 42) + ')' }}
       onError={() => setState('error')} />}
     {!active && state === 'ready' && slot.context.startsWith('https:') && <span className={styles.nativeShelfFace}><PlaybackIcon name="play"/></span>}
     {state === 'loading' && <span className={styles.pendingKey} role="status" aria-label={'Loading ' + track.name}>…</span>}
     {state === 'error' && <button type="button" aria-label={'Retry ' + track.name} title="Retry Bandcamp" onClick={() => {
-      select(); setState('loading'); setAttempt(value => value + 1);
+      if (!active) select();
+      setState('loading'); setAttempt(value => value + 1);
     }}>↻</button>}
   </div>;
 }
 
 // The keys live in the scrolling pane, so the browser moves and clips them with the covers.
 // The active iframe stays mounted when its control switches to the fixed transport.
-export function BandcampDeck({ tracks, current, screen, browse, onSelect }: {
-  tracks: Map<string, LibraryTrack>;
+export function BandcampDeck({ tracks, current, generation, screen, browse, onSelect }: {
+  tracks: Map<string, LibraryTrack>; generation: number;
   current?: string; screen: string; browse: boolean; onSelect: (track: LibraryTrack, context: string) => void;
 }) {
   const layer = useRef<HTMLDivElement>(null);
@@ -81,7 +85,7 @@ export function BandcampDeck({ tracks, current, screen, browse, onSelect }: {
         if (distance <= bounds.height) warm.add(anchor);
         if (distance > 3 * bounds.height) warm.delete(anchor);
         if (!dock && !warm.has(anchor)) continue;
-        if (!dock && href === current && !inView) continue;
+        if (!dock && href === current) continue;
         if (visible.has(href)) continue;
         if (!dock && inView) visible.add(href);
         // Include the pane's scroll offset once. The resulting content coordinates stay constant during a swipe.
@@ -110,28 +114,21 @@ export function BandcampDeck({ tracks, current, screen, browse, onSelect }: {
   useEffect(() => {
     if (!slots.length) return;
     let last: Element | null = null;
-    let keyboard = false;
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Tab') keyboard = true; };
-    const pointer = () => { keyboard = false; };
     const check = () => {
       const focus = document.activeElement;
       if (focus === last) return;
       last = focus;
-      if (keyboard || !(focus instanceof HTMLIFrameElement) || !layer.current?.contains(focus)) return;
+      if (!(focus instanceof HTMLIFrameElement) || !layer.current?.contains(focus)) return;
       const track = tracks.get(focus.dataset.nativeHref ?? '');
       if (track && focus.dataset.nativeContext && track.href !== current) latest.current(track, focus.dataset.nativeContext);
     };
     // The browser transfers focus into the embedded document even for a direct touch.
     // Moving between two frames may leave the outer window blurred throughout.
     const timer = setInterval(check, 100);
-    document.addEventListener('keydown', onKey, true);
-    document.addEventListener('pointermove', pointer, true);
-    document.addEventListener('pointerdown', pointer, true);
-    return () => { clearInterval(timer); document.removeEventListener('keydown', onKey, true);
-      document.removeEventListener('pointermove', pointer, true); document.removeEventListener('pointerdown', pointer, true); };
+    return () => clearInterval(timer);
   }, [slots.length, current, tracks]);
   return <div ref={layer} className={styles.nativeDeck}>{slots.map(slot => {
     const track = tracks.get(slot.href);
-    return track && <NativeKey key={slot.href} track={track} slot={slot} active={current === slot.href} select={() => onSelect(track, slot.context)}/>;
+    return track && <NativeKey key={slot.href} track={track} slot={slot} active={current === slot.href} generation={generation} select={() => onSelect(track, slot.context)}/>;
   })}</div>;
 }

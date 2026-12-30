@@ -85,3 +85,38 @@ Use a source generation token or equivalent to ignore stale callbacks, timers an
 - Run project type generation, typecheck, Node tests, lint and build per PROJECT_CONTEXT.md. Add targeted state and queue tests plus browser geometry checks using existing tooling where possible. Smoke-test Chromium, WebKit and real iPhone Safari if available. Report missing coverage explicitly. Return a small before/after screenshot set, test results, changed files, provider exceptions and shared branch commit. Update the project handoff. Leave main and production untouched unless separately requested.
 
 Suggested checkpoints are baseline tests, stable shell, shared playback state, native provider exceptions, then queue and navigation fixes. If time is limited, finish and verify P0 before expanding scope.
+
+## Implementation and verification · 30 December 2026
+
+The fixed transport and shared action state, provider exceptions, idle queue and Back restoration are implemented in the shared development branch. The baseline failed in a real Chrome session with the ALSO release open. The global key did not exist until scrolling at both 1024px and 390px viewports. The revised key remains mounted at both sizes and maintains its anchor across the release and scroll transition.
+
+The regression runner is `tests/ichoonz-browser.mjs`. It checks exact player container widths of 320, 390, 640, 641, 768 and 1024px in Chrome, independent window resizing, phone and landscape layouts, and WebKit at 390 and 1024px. Synthetic local tones exercise advancement, pause/resume, queue/track change, mini and close without requiring any personal audio. A SoundCloud fixture injects delayed ready, play, progress, pause, error and stale callbacks. Queue and navigation checks cover waiting duplicates, removal, seek and returning from Queue through Now Playing to the release at its prior scroll offset.
+
+To reproduce with an external Playwright install, run the development server with the local preview overrides used by the regression runner. The test intercepts these two requests and generates the tones in memory.
+
+```sh
+NEXT_PUBLIC_BROWN_TINT_AUDIO_URL=/preview-audio/transport-a.wav \
+NEXT_PUBLIC_ENTOURAGE_AUDIO_URL=/preview-audio/transport-b.wav \
+npm run dev -- --port 3100
+```
+
+Then, from a checkout with Chrome and Playwright WebKit available, run:
+
+```sh
+ICHOONZ_PLAYWRIGHT_MODULE=/path/to/node_modules/playwright/index.mjs \
+node tests/ichoonz-browser.mjs
+```
+
+Screenshots are written to ignored `output/playwright/ichoonz/`. The current application dependency list is unchanged.
+
+| Provider | Verified behaviour |
+| --- | --- |
+| Hosted audio | Real browser media advances, pauses and resumes on Chrome and WebKit using the test tones, including mini and source changes. The public Baauer stream resolver was outside these fixture checks. |
+| SoundCloud | Live Chrome playback, pause/resume and mini iframe identity. WebKit recovered through a second Play gesture. The genuine widget is revealed when playback requires a direct gesture. Deterministic events verified delayed readiness, cancellation, stale events and retry. |
+| Mixcloud | Native gesture was needed in the tested sessions, after which app Pause and resume worked. WebKit also confirmed mini resume. |
+| YouTube | Live Chrome playback time and pause/resume, same visible stage through Queue and mini. WebKit needed a recovery Play press and then paused/resumed in mini. |
+| Bandcamp | Native widget reported ready and actual media time advanced from about 2.3s to 3.9s after minimise with the same iframe. A native press paused it. Selecting a second queued occurrence opened a fresh native session at zero. App action remains Open player because the integration has no reliable state bridge. |
+| Apple Music | Explicit Apple Music option from a feature track opened the native preview. Media advanced from about 1.1s to 2.7s through minimise using the same frame. Native Pause stopped it. App action remains Open player. |
+| Publisher | Link remains external and is excluded from playback order and queue addition. |
+
+Files and calendar entry selected the correct feature recording and returned to the desktop when the player closed. Provider playback was checked separately. Route type generation, typecheck, all 31 Node tests, and local build passed. Lint has one pre-existing error in the Records UI state effect in `PublicDesktop.tsx` and 33 warnings. Physical iPhone, on-device keyboard/safe-area and exhaustive high-zoom/slow-network testing remain open. No production deployment.

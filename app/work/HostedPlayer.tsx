@@ -11,7 +11,9 @@ export function HostedPlayer({ src, onControls, ...events }: PlayerEvents & { sr
     const node = audio.current!;
     let live = true;
     const play = () => { void node.play().catch((error: DOMException) => {
-      if (live && error.name !== 'AbortError') latest.current.onError();
+      if (!live || error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') latest.current.onNeedsGesture?.();
+      else latest.current.onError();
     }); };
     onControls({ play, pause: () => node.pause(), seek: value => { node.currentTime = value; },
       position: () => node.currentTime, volume: value => { node.volume = value; } });
