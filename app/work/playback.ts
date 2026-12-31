@@ -3,7 +3,7 @@ export type PlaybackControls = {
   play: () => void;
   pause: () => void;
   seek: (seconds: number) => void;
-  volume: (fraction: number) => void;
+  volume?: (fraction: number) => void;
 };
 export type PlayerEvents = {
   onReady?: () => void;

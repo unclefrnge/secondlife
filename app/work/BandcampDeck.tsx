@@ -43,7 +43,7 @@ function NativeKey({ track, slot, active, generation, select }: {
     {state !== 'error' && <iframe ref={frame} key={attempt} src={src} title={'Play or pause ' + track.name + ' on Bandcamp'} data-provider="Bandcamp"
       data-native-context={slot.context} data-native-href={track.href} tabIndex={active ? 0 : -1}
       allow="autoplay" referrerPolicy="strict-origin-when-cross-origin"
-      style={dock ? undefined : { transform: 'scale(' + ((width - 4) / 42) + ')' }}
+      style={{ transform: 'scale(' + ((width - 4) / 42) + ')' }}
       onError={() => setState('error')} />}
     {!active && state === 'ready' && slot.context.startsWith('https:') && <span className={styles.nativeShelfFace}><PlaybackIcon name="play"/></span>}
     {state === 'loading' && <span className={styles.pendingKey} role="status" aria-label={'Loading ' + track.name}>…</span>}
