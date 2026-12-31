@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { PixelGlyph } from '@/components/desktop/PixelGlyph';
 import { recordsEditions, recordsHref } from '@/lib/records-publication';
 import { FolderIcon } from '@/components/desktop/FolderIcon';
 import { featuredLinks, footerLinks, musicLinks } from '@/lib/home-links';
@@ -30,12 +29,7 @@ export function WelcomeContent() {
         )}
         <nav className={styles.featured} aria-label="Chamber Records">
           <Link href={recordsHref(latestRecords?.slug ?? 'archive')} className={styles.recordsFeature} scroll={false}>
-            <span className={styles.recordsGlyph}><PixelGlyph name="records" size={34} /></span>
-            <span className={styles.projectTitle}>
-              <small>Chamber Records{latestRecords ? ' · ' + latestRecords.records + ' records' : ''}</small>
-              {latestRecords?.title ?? 'Favourite albums'}
-            </span>
-            <span className={styles.projectSigil} aria-hidden="true">→</span>
+            <span className={styles.projectTitle}>{latestRecords?.title ?? 'some of my favourite music from 2026'}</span>
           </Link>
         </nav>
         <nav id="listen" tabIndex={-1} className={styles.directory} aria-label="Listen to FRNGE">
@@ -51,8 +45,7 @@ export function WelcomeContent() {
           </ul>
         </nav>
         <a className={styles.contact} href="/contact">
-          <img className={styles.platform} src="/icons/platforms/mail.png" width="25" height="19" alt="" />
-          <FolderIcon kind="contact" />
+          <span className={styles.shortcutIcon}><FolderIcon kind="contact" /></span>
           Contact
         </a>
       </div>

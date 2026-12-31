@@ -81,15 +81,25 @@
 }
 .gameShortcuts :is(a, button) {
   --folder-size: 48px;
-  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 48px auto; justify-items: center; align-items: end;
-  align-content: start; width: 116px; min-height: 88px; padding: 6px 2px; gap: 7px;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 54px auto; justify-items: center; align-items: end;
+  align-content: start; width: 116px; min-height: 90px; padding: 6px 2px; gap: 7px;
   font: 400 .94rem/1.2 var(--font-identity); text-align: center; cursor: pointer;
 }
 .gameShortcuts img { object-fit: contain; image-rendering: pixelated; }
 .gameShortcuts :is(img, i) { filter: var(--shortcut-shadow); }
-.gameShortcuts [data-pixel-glyph] { color: #cdd0cb; }
-.gameShortcuts :is(a, button):is(:hover, :focus-visible) [data-pixel-glyph] { color: #fff; }
-[data-plate='true'] .gameShortcuts :is(img, i) { outline: 4px solid #20281e; background-color: #20281e; }
+.gameShortcuts [data-pixel-glyph] {
+  box-sizing: border-box; width: 54px; height: 54px; padding: 9px;
+  color: #c4d59c; background: #333f2e;
+  border: 1px solid; border-color: #69785c #212a1e #212a1e #69785c;
+  box-shadow: 2px 2px 0 #10170e; filter: none;
+}
+.gameShortcuts [data-pixel-glyph]::after {
+  content: ''; position: absolute; left: -3px; bottom: -2px;
+  width: 16px; height: 16px; background: url('/icons/shortcut.svg') center / contain no-repeat;
+  image-rendering: pixelated;
+}
+.gameShortcuts :is(a, button):is(:hover, :focus-visible) [data-pixel-glyph] { color: #e3edcf; background: #3c4935; }
+[data-plate='true'] .gameShortcuts :is(img, i):not([data-pixel-glyph]) { outline: 4px solid #20281e; background-color: #20281e; }
 .gameShortcuts :is(a, button) > span {
   max-width: 100%; padding: 2px 4px; text-shadow: 0 1px 2px #101810; color: #e4e8db; text-wrap: balance;
 }
@@ -125,6 +135,8 @@
     gap: 3px; padding: 4px 0 1px; font-size: .81rem;
   }
   .gameShortcuts img { max-height: 32px; }
+  .gameShortcuts [data-pixel-glyph] { width:36px;height:36px;padding:6px;box-shadow:1px 1px 0 #10170e; }
+  .gameShortcuts [data-pixel-glyph]::after { width:12px;height:12px;left:-2px;bottom:-1px; }
 }
 @media (max-width: 520px) {
   .menus details:has(> .windowMenu) { position: static; }
