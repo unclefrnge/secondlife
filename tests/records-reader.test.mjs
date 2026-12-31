@@ -161,3 +161,12 @@ test('mixed edition versions validate with distinct positional allowlists and or
  ]){const invalid=topTen();bad(invalid);assert.throws(()=>validatePublication({schema:mixed.schema,collections:[invalid]}))}
  const exact=topTen();exact.entries=exact.entries.slice(0,10);assert.doesNotMatch(renderEdition(exact),/id="other-records"/);
 });
+
+test('countdown reverses only the ranked articles and keeps their original rank identities',()=>{
+ const e=topTen();e.rankOrder='descending';
+ const html=renderEdition(e);
+ assert.deepEqual([...html.matchAll(/aria-label="Rank (\d+)"/g)].map(m=>Number(m[1])),[10,9,8,7,6,5,4,3,2,1]);
+ assert(html.indexOf('aria-label="Rank 1"')<html.indexOf('id="other-records"'));
+ assert.match(html,/<article id="record-7"[^>]*>.*?aria-label="Rank 7"/);
+ assert.throws(()=>renderEdition({...e,rankOrder:'unknown'}));
+});

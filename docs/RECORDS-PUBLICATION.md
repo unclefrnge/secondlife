@@ -53,3 +53,7 @@ The archive envelope remains `frnge.records.publication.v1`. A standard edition 
 The reader presents a small olive full stop beside the rank, existing artwork-led reviews, and a compact unnumbered listing section. The original rank remains visible when genre or Fit for filters hide other records. The section heading disappears when no listings match. Chapters and print use the actual visible releases. Listening and purchasing destinations share the inline text treatment and explicitly labelled search links.
 
 The private Desk stages through a separate local reader copy. Before Top 10 can be published live, release both reader source files to main with any existing generated documents regenerated from the current main manifest. The Desk verifies byte equality of both sources and generated files before submission. Keep synthetic publications in disposable local checkouts. Actual publication remains an explicitly confirmed Desk action after the renderer release.
+
+### Countdown option
+
+A v2 edition may include `rankOrder: "descending"` to render the first ten entries starting at rank ten and ending at rank one. Array order still defines ranks and the extra listings remain in their existing order after the ranked section. The absence of this optional field retains the legacy ascending presentation. Compact listings use their explicitly selected artwork, artist, title, genres and listening-experience tags.

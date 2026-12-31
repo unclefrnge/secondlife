@@ -42,7 +42,8 @@ function validateManifest(value,working=false) {
   value.collections.forEach((e,i)=>{
     const where='Edition '+(i+1);
     const top10=e?.schema==='frnge.records.edition.v2';
-    object(e,top10?[...editionFields,'layout']:editionFields,top10?[...editionFields.slice(0,8),'layout']:editionFields.slice(0,8),where);
+    object(e,top10?[...editionFields,'layout','rankOrder']:editionFields,top10?[...editionFields.slice(0,8),'layout']:editionFields.slice(0,8),where);
+    if('rankOrder' in e&&!['ascending','descending'].includes(e.rankOrder))fail(where+': invalid reading order');
     if (top10?e.layout!=='top10':e.schema!=='frnge.records.edition.v1') fail(where+': invalid edition schema or layout');
     for (const key of ['id','collectionId']) string(e[key],100,where+' '+key,true);
     if (revisions.has(e.id) || collections.has(e.collectionId) || slugs.has(e.slug)) fail('Select one unique frozen edition per collection and slug');
@@ -121,7 +122,9 @@ function renderDocument(e,working=false){
   const count=e.entries.length+' '+(e.entries.length===1?'record':'records');
   const header='<header class="editionHeader"><h1>'+esc(e.title)+'</h1><div class="editionDate">'+esc(e.issueDate?formatDate(e.issueDate):e.year)+' · '+count+'</div>'+(e.subtitle?'<p class="subtitle">'+esc(e.subtitle)+'</p>':'')+(e.introduction?'<p class="intro">'+esc(e.introduction)+'</p>':'')+'</header>';
   const controls='<div class="filterline"><label>Genre<select id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option>'+genres+'</select></label><label>Fit for<select id="experience-filter" aria-label="Fit for"><option value="">Fit for…</option>'+experiences+'</select></label><button id="filter-clear" type="button" aria-label="Clear filters"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 2v5h5M2 7l4-4h6v2h2v7h-2v2H5v-2"/></svg>Clear</button></div>';
-  const records=e.entries.map((r,i)=>{
+  const indexed=e.entries.map((r,i)=>[r,i]);
+  const readingOrder=top10&&e.rankOrder==='descending'?[...indexed.slice(0,10).reverse(),...indexed.slice(10)]:indexed;
+  const records=readingOrder.map(([r,i])=>{
     const extra=top10&&i>=10;
     const cover=r.artworkURL?'<figure class="recordCover"><span class="artworkFallback" role="status" hidden>Artwork unavailable</span><img referrerpolicy="no-referrer" loading="lazy" src="'+esc(r.artworkURL)+'" alt="'+esc(r.title)+' cover" width="480" height="480" onerror="this.hidden=true;this.previousElementSibling.hidden=false"></figure>':'';
     const facets=facetLine('Main genres',r.genres)+facetLine('Fit for',r.tags);
