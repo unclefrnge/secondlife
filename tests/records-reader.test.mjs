@@ -133,3 +133,31 @@ test('release metadata displays LP, date and optional escaped record label',()=>
  delete r.recordLabel;validatePublication(m);assert(!renderEdition(e).includes('Example &amp; Records'));
  r.recordLabel={private:'no'};assert.throws(()=>validatePublication(m));
 });
+
+function topTen(){
+ const standard=clone().collections[0],entry=standard.entries[0];
+ return {...standard,schema:'frnge.records.edition.v2',layout:'top10',slug:'top-ten-synthetic',id:'top-ten-synthetic-revision',collectionId:'top-ten-synthetic-collection',entries:[
+  ...Array.from({length:10},(_,i)=>({...entry,id:'rank-'+i,artist:'Synthetic artist '+(i+1),note:'Exact synthetic review '+(i+1),genres:[i===6?'Seventh':'Ranked']})),
+  ...Array.from({length:3},(_,i)=>({id:'extra-'+i,artist:'Synthetic extra '+(i+1),title:'Fictional title',genres:['Extras'],tags:['Walking']}))
+ ]};
+}
+test('mixed edition versions validate with distinct positional allowlists and original visible ranks',()=>{
+ const e=topTen(),mixed={schema:'frnge.records.publication.v1',collections:[...clone().collections,e]};
+ validatePublication(mixed);
+ const html=renderEdition(e);
+ assert.equal((html.match(/class="recordRank"/g)||[]).length,10);
+ assert.equal((html.match(/class="extraRecord"/g)||[]).length,3);
+ assert.equal((html.match(/class="note"/g)||[]).length,10);
+ assert.match(html,/aria-label="Rank 7">7/);
+ assert.match(html,/Other great records/);
+ assert.doesNotMatch(html,/Rank 11|Review in progress/);
+ const index=JSON.parse(publicationFiles(mixed).get('content/records/index.json')).at(-1);
+ assert.equal(index.records,13);assert(index.genres.includes('Extras'));assert(index.tags.includes('Walking'));
+ for(const bad of [
+  e=>delete e.layout,e=>e.layout='standard',e=>e.schema='frnge.records.edition.v1',e=>e.entries=e.entries.slice(0,9),
+  e=>delete e.entries[0].note,e=>e.entries[0].note=' ',e=>e.entries[10].note='',e=>e.entries[10].links=[],
+  e=>e.entries[10].releaseDate='2026-02-02',e=>e.entries[10].privateNotes='PRIVATE',
+  e=>e.entries[10].artworkURL='https://evil.test/cover',e=>e.entries[10].id=e.entries[0].id
+ ]){const invalid=topTen();bad(invalid);assert.throws(()=>validatePublication({schema:mixed.schema,collections:[invalid]}))}
+ const exact=topTen();exact.entries=exact.entries.slice(0,10);assert.doesNotMatch(renderEdition(exact),/id="other-records"/);
+});

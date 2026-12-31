@@ -279,6 +279,31 @@ a:hover{text-decoration-thickness:2px}
 .hosted #popup{right:max(6px,calc(100vw - var(--host-width,100vw) + 6px));min-width:190px;font:15px Plex,Arial,sans-serif}
 .hosted #popup button{min-height:44px}
 
+
+.recordRank{display:block;font:600 1.15em/1.2 Plex,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#52594a;margin-bottom:.45em}
+.recordRank span{display:inline-block;width:.16em;height:.16em;margin-left:.06em;background:#78836b;font-size:0.95em;color:transparent;overflow:hidden;vertical-align:baseline}
+.otherHeading{border-top:1px solid #b8bab3;padding:1.15em 0 .4em;margin:0;font:italic 1.65em/1.2 var(--reading),Georgia,serif;break-after:avoid}
+.extraRecord{display:flex;align-items:flex-start;gap:14px;padding:.75em 0;border-top:1px solid #dededb}
+.otherHeading+.extraRecord{border-top:0}
+.extraRecord .recordCover{flex:0 0 52px;float:none;width:52px;margin:0;max-width:none}
+.extraCopy{flex:1;min-width:0}
+.extraRecord h2{margin:0 0 .25em;line-height:1.35;overflow-wrap:anywhere}
+.extraRecord .recordArtist{display:inline;font-size:.91em;letter-spacing:-.012em}
+.extraRecord .recordTitle{display:inline;font-size:1.07em;letter-spacing:-.015em;margin:0}
+.extraRecord .recordTags{gap:.25em 1em;font-size:.75em}
+.extraRecord .recordFacet{display:flex;gap:.35em;align-items:baseline;flex-wrap:wrap}
+.extraRecord .recordFacet strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.extraRecord .artworkFallback{font-size:.54em;overflow-wrap:anywhere}
+.links{display:flex;align-items:baseline;gap:.6em;flex-wrap:wrap}
+.links strong{font-size:1em;color:#444}
+.links div{display:flex;flex-wrap:wrap;gap:.3em 0;overflow:hidden;margin-left:-.55em}
+.links a{border-left:1px solid #b6b6b0;margin-left:-1px;padding:0 .55em;color:#292929}
+.workingPreview{font:13px Plex,Arial,sans-serif;margin-bottom:1em;color:#626c54}
+.reader-compact .extraRecord{padding:.75em 0}
+.reader-compact .extraRecord .recordCover{width:52px;margin:0}
+.reader-compact .links a{min-height:32px}
+.otherHeading[hidden],.extraRecord[hidden]{display:none!important}
+
 @media print{
  html.hosted{overflow:visible}.hosted body{height:auto!important;overflow:visible;max-width:none}
  #chrome,#popup,#filter-count{display:none!important}body{background:white;max-width:none}
@@ -356,6 +381,7 @@ function filterRecords(reveal=false){
   article.hidden=!!(genre.value&&!JSON.parse(article.dataset.genres).includes(genre.value)||experience.value&&!JSON.parse(article.dataset.tags).includes(experience.value));
   if(!article.hidden)count++;
  }
+ const other=$('other-records');if(other)other.hidden=!document.querySelector('.extraRecord:not([hidden])');
  const active=!!(genre.value||experience.value),status=$('filter-count');
  status.textContent=count+' of '+document.querySelectorAll('main article').length+' records';
  status.setAttribute('data-active',String(active));
