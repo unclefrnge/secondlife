@@ -1,4 +1,1036 @@
 {
   "schema": "frnge.records.publication.v1",
-  "collections": []
+  "collections": [
+    {
+      "schema": "frnge.records.edition.v2",
+      "layout": "top10",
+      "rankOrder": "descending",
+      "id": "3f07b7f0-8c69-40c9-9a95-060f097539b6",
+      "year": 2026,
+      "collectionId": "b16a126a-bf6b-4f82-bdea-2e5a7539c37c",
+      "slug": "some-of-my-favourite-stuff-from-2026",
+      "title": "some of my favourite music from 2026",
+      "createdAt": "2026-12-31T15:08:48.103Z",
+      "entries": [
+        {
+          "id": "inbox-2026-05",
+          "artist": "Cyst",
+          "title": "ᲘᲘ",
+          "format": "LP",
+          "releaseDate": "2026-09-04",
+          "releaseURL": "https://iglooghost.bandcamp.com/album/-",
+          "genres": [
+            "Electronic",
+            "Beats",
+            "Bass",
+            "Leftfield",
+            "Breakbeat",
+            "Alternative pop",
+            "IDM"
+          ],
+          "tags": [
+            "Whole-album listening",
+            "Immersive",
+            "Production focus",
+            "Revisit",
+            "Walking",
+            "Headphones"
+          ],
+          "note": "A stranger wonders into a second hand book store. Near the entrance to the left, a strange illustrated children's book and the story a rabbit and a record deal gone wrong, hides at the bottom of a small pile. ",
+          "recordLabel": "LUCKYME®",
+          "links": [
+            {
+              "label": "Spotify",
+              "url": "https://open.spotify.com/album/3VssYONv9JggXulFIcQlds"
+            },
+            {
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/%E1%83%98%E1%83%98/6778034126"
+            },
+            {
+              "label": "Search Bandcamp",
+              "url": "https://bandcamp.com/search?q=Cyst%20%E1%B2%98%E1%B2%98",
+              "kind": "search"
+            },
+            {
+              "label": "Search YouTube Music",
+              "url": "https://music.youtube.com/search?q=Cyst%20%E1%B2%98%E1%B2%98",
+              "kind": "search"
+            },
+            {
+              "label": "Search Tidal",
+              "url": "https://tidal.com/search?q=Cyst%20%E1%B2%98%E1%B2%98",
+              "kind": "search"
+            }
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/66/bf/e066bfab-d8f0-ac1b-7673-95fe0f3bb455/5056818809842.png/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-08",
+          "artist": "Underscores",
+          "title": "U",
+          "format": "LP",
+          "releaseDate": "2026-03-20",
+          "releaseURL": "https://open.spotify.com/album/1qSS0T6Ffrb3rFVpizzOuk",
+          "genres": [
+            "Hyperpop",
+            "Pop",
+            "Dance",
+            "Art pop",
+            "Electropop"
+          ],
+          "tags": [
+            "Dance",
+            "Energising",
+            "Revisit"
+          ],
+          "note": "I love music! WOWWOWOWOWOW! I don't really have anything serious Fantano-coded to say about this album. This is just just really good fuckin pop music with incredible production and songwriting. The album got layers, worth a few listens. ",
+          "recordLabel": "Mom+Pop Music",
+          "links": [
+            {
+              "label": "Spotify",
+              "url": "https://open.spotify.com/album/1qSS0T6Ffrb3rFVpizzOuk"
+            },
+            {
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/u/1878382378"
+            },
+            {
+              "label": "Bandcamp",
+              "url": "https://underscores.bandcamp.com/album/u"
+            },
+            {
+              "label": "Tidal",
+              "url": "https://tidal.com/album/506480825"
+            },
+            {
+              "label": "Search YouTube Music",
+              "url": "https://music.youtube.com/search?q=Underscores%20U",
+              "kind": "search"
+            }
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/e9/68/34e9680c-152b-9fc6-07e7-8f253e76d8f2/810090098852_Cover.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-01",
+          "artist": "Kiss Facility",
+          "title": "KHAZNA",
+          "format": "LP",
+          "releaseDate": "2026-02-27",
+          "releaseURL": "https://open.spotify.com/album/1e6TOfQPLEkZG03XHkY3s3",
+          "genres": [
+            "Krautrock",
+            "Leftfield",
+            "Ambient",
+            "Electronic",
+            "Avant-garde classical",
+            "Alternative pop"
+          ],
+          "tags": [
+            "Feed the ducks",
+            "Immersive",
+            "Nostalgic",
+            "Comforting"
+          ],
+          "note": "I feel like setting up a DIY sound system in some warehouse in somewhere Europe (maybe Estonia or Hungary), pull up a few milk crates for my friends, light up some masala chai incense, and then go non verbal with this playing at a respectable volume so that the pigeons in the rafters can sleep.",
+          "recordLabel": "ambient tweets",
+          "links": [
+            {
+              "label": "Spotify",
+              "url": "https://open.spotify.com/album/1e6TOfQPLEkZG03XHkY3s3"
+            },
+            {
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/khazna/1868656276"
+            },
+            {
+              "label": "Bandcamp",
+              "url": "https://kissfacility.bandcamp.com/album/khazna"
+            },
+            {
+              "label": "Search YouTube Music",
+              "url": "https://music.youtube.com/search?q=Kiss%20Facility%20KHAZNA",
+              "kind": "search"
+            },
+            {
+              "label": "Search Tidal",
+              "url": "https://tidal.com/search?q=Kiss%20Facility%20KHAZNA",
+              "kind": "search"
+            }
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/03/fa/bc/03fabce9-637b-0aeb-1233-ae8c88014688/5060644137963.png/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-33",
+          "artist": "K Wata",
+          "title": "Give U Space",
+          "format": "LP",
+          "releaseDate": "2026-05-15",
+          "releaseURL": "https://open.spotify.com/album/1mFJyEMLd5aAtcVr3SyGQX",
+          "genres": [
+            "Dub",
+            "Post-dubstep",
+            "Ambient dub",
+            "Abstract hip-hop",
+            "Ambient",
+            "Space ambient"
+          ],
+          "tags": [
+            "Immersive",
+            "Late night",
+            "Whole-album listening",
+            "Production focus",
+            "Revisit"
+          ],
+          "note": "This album reminded me of the time when i was at builders warehouse and i spent an ominously long time looking at the different shades of paints to try and decipher what shade of dark grey to paint my room in. I think I chose the right colour swatch because i was starting at it for exactly 55 minutes.",
+          "recordLabel": "Short Span",
+          "links": [
+            {
+              "label": "Spotify",
+              "url": "https://open.spotify.com/album/1mFJyEMLd5aAtcVr3SyGQX"
+            },
+            {
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/give-u-space/1895910310"
+            },
+            {
+              "label": "Search Bandcamp",
+              "url": "https://bandcamp.com/search?q=K%20Wata%20Give%20U%20Space",
+              "kind": "search"
+            },
+            {
+              "label": "Search YouTube Music",
+              "url": "https://music.youtube.com/search?q=K%20Wata%20Give%20U%20Space",
+              "kind": "search"
+            },
+            {
+              "label": "Search Tidal",
+              "url": "https://tidal.com/search?q=K%20Wata%20Give%20U%20Space",
+              "kind": "search"
+            }
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a5/98/5d/a5985dcd-2659-33aa-9a03-067736199c28/8718723318952.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-32",
+          "artist": "Carmen Villain",
+          "title": "Memoria",
+          "format": "LP",
+          "releaseDate": "2026-09-04",
+          "releaseURL": "https://open.spotify.com/album/3ft2ciSLYU5tmxZGDVuBv3",
+          "genres": [
+            "Ambient dub",
+            "Ambient",
+            "Dub"
+          ],
+          "tags": [
+            "Immersive",
+            "Headphones",
+            "Sleep"
+          ],
+          "note": "I don't understand the artwork, but it illustrates the feeling of this album. I'm a snail in a glass cup, sluggin around looking for the nearest water source, taking my time and making sure to test the pH before I dive in.",
+          "recordLabel": "Smalltown Supersound",
+          "links": [
+            {
+              "label": "Spotify",
+              "url": "https://open.spotify.com/album/3ft2ciSLYU5tmxZGDVuBv3"
+            },
+            {
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/memoria/6783470771"
+            },
+            {
+              "label": "Bandcamp",
+              "url": "https://carmenvillain.bandcamp.com/album/memoria"
+            },
+            {
+              "label": "Search YouTube Music",
+              "url": "https://music.youtube.com/search?q=Carmen%20Villain%20Memoria",
+              "kind": "search"
+            },
+            {
+              "label": "Search Tidal",
+              "url": "https://tidal.com/search?q=Carmen%20Villain%20Memoria",
+              "kind": "search"
+            }
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3f/93/a7/3f93a72b-0715-48cf-0f28-44428640beb9/66927.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-03",
+          "artist": "Hudson Freeman",
+          "title": "Doom Country",
+          "format": "LP",
+          "releaseDate": "2026-11-06",
+          "releaseURL": "https://open.spotify.com/album/5vSqwLudI1148yxdAD80uG",
+          "genres": [
+            "Indie folk",
+            "Contemporary folk",
+            "Alt-country",
+            "Americana",
+            "Singer-songwriter",
+            "Folk",
+            "Midwest emo"
+          ],
+          "tags": [
+            "Feed the ducks",
+            "Studio",
+            "Nostalgic",
+            "Immersive"
+          ],
+          "note": "This record felt sad, but it also felt warming? Reminded me of a comfortable hug from a relative or an old friend. The old friend told me I would be okay, and that it's okay to be sad and happy at the same time.",
+          "recordLabel": "Mom+Pop Music",
+          "links": [
+            {
+              "label": "Spotify",
+              "url": "https://open.spotify.com/album/5vSqwLudI1148yxdAD80uG"
+            },
+            {
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/doom-country/6815456883"
+            },
+            {
+              "label": "Search Bandcamp",
+              "url": "https://bandcamp.com/search?q=Hudson%20Freeman%20Doom%20Country",
+              "kind": "search"
+            },
+            {
+              "label": "Search YouTube Music",
+              "url": "https://music.youtube.com/search?q=Hudson%20Freeman%20Doom%20Country",
+              "kind": "search"
+            },
+            {
+              "label": "Search Tidal",
+              "url": "https://tidal.com/search?q=Hudson%20Freeman%20Doom%20Country",
+              "kind": "search"
+            }
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/21/02/68210250-8904-f4bc-ee04-754ffaa2140a/823375477723_Cover.jpg/100x100bb.jpg"
+        },
+        {
+          "id": "inbox-2026-15",
+          "artist": "Andy Stott",
+          "title": "2 part screw",
+          "format": "",
+          "releaseDate": "2026-12-03",
+          "releaseURL": "https://music.apple.com/za/album/2-part-screw/6847696759?uo=4",
+          "genres": [
+            "Dub techno",
+            "Ambient dub",
+            "Slow Moving",
+            "Hard"
+          ],
+          "tags": [
+            "Immersive",
+            "Headphones",
+            "Late night",
+            "Production focus"
+          ],
+          "note": "Andy, you fucker. You kept this one from us neh? I listened to this when I was in a thrift store shopping for christmas presents, applicable in a weird way. Worth a listen if you are familiar with Andy Stott's work. Hard hitting and slow.",
+          "recordLabel": "Modern Love",
+          "links": [
+            {
+              "label": "Search Spotify",
+              "url": "https://open.spotify.com/search/Andy%20Stott%202%20part%20screw",
+              "kind": "search"
+            },
+            {
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/2-part-screw/6847696759"
+            },
+            {
+              "label": "Search Bandcamp",
+              "url": "https://bandcamp.com/search?q=Andy%20Stott%202%20part%20screw",
+              "kind": "search"
+            },
+            {
+              "label": "Search YouTube Music",
+              "url": "https://music.youtube.com/search?q=Andy%20Stott%202%20part%20screw",
+              "kind": "search"
+            },
+            {
+              "label": "Search Tidal",
+              "url": "https://tidal.com/search?q=Andy%20Stott%202%20part%20screw",
+              "kind": "search"
+            }
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/16/1e/b9161e46-eac6-4d91-f0ee-83fe6ce51088/5060165488933.jpg/3000x3000bb.jpg"
+        },
+        {
+          "id": "ae038a65-4c84-4bcf-ae24-c1ea35dd2ba4",
+          "artist": "By Storm & Injury Reserve",
+          "title": "My Ghosts Go Ghost",
+          "format": "LP",
+          "releaseDate": "2026-01-30",
+          "releaseURL": "https://music.apple.com/za/album/my-ghosts-go-ghost/1869647098?uo=4",
+          "genres": [
+            "Hip-hop",
+            "electronica",
+            "Abstract hip-hop"
+          ],
+          "tags": [
+            "Feed the ducks",
+            "Walking",
+            "Comforting",
+            "Whole-album listening"
+          ],
+          "note": "hmmmmm, inchrresting, ja noooo, drums, weird as poes, can see why they didn't carry on with Injury Reserve. A rebirth and wonderfully coherent record. Full of life, feeling, catharsis and chaos, and the soft delicate touch.",
+          "recordLabel": "By(e) Storm, under exclusive license to deadAir",
+          "links": [
+            {
+              "label": "Spotify",
+              "url": "https://open.spotify.com/album/3PVx0nf16eZmTOiTu33UaK"
+            },
+            {
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/my-ghosts-go-ghost/1869647098"
+            },
+            {
+              "label": "Bandcamp",
+              "url": "https://injuryreserve.bandcamp.com/album/my-ghosts-go-ghost"
+            },
+            {
+              "label": "Search YouTube Music",
+              "url": "https://music.youtube.com/search?q=By%20Storm%20%26%20Injury%20Reserve%20My%20Ghosts%20Go%20Ghost",
+              "kind": "search"
+            },
+            {
+              "label": "Search Tidal",
+              "url": "https://tidal.com/search?q=By%20Storm%20%26%20Injury%20Reserve%20My%20Ghosts%20Go%20Ghost",
+              "kind": "search"
+            }
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/07/8f/21/078f2133-1c3c-aeed-a08f-74f535d7e3e4/193436454834_MGGGCoverIRL.jpg/3000x3000bb.jpg"
+        },
+        {
+          "id": "inbox-2026-31",
+          "artist": "Holy Tongue",
+          "title": "Basilikum",
+          "format": "LP",
+          "releaseDate": "2026-10-09",
+          "releaseURL": "https://open.spotify.com/album/7AzbIh1Tnveuy2TXbs2fin",
+          "genres": [
+            "Dub",
+            "Post-dubstep",
+            "Traditional",
+            "Experimental electronic",
+            "Ambient dub",
+            "World"
+          ],
+          "tags": [
+            "Headphones",
+            "Late night",
+            "Production focus"
+          ],
+          "note": "This one deserves a little bit of time and attention. So much to pull apart. A late find to my listens of 2026 but it instantly grabbed me. It feels traditional to the core but something you can easily throw in an electronic set if done right.",
+          "recordLabel": "AD 93",
+          "links": [
+            {
+              "label": "Spotify",
+              "url": "https://open.spotify.com/album/7AzbIh1Tnveuy2TXbs2fin"
+            },
+            {
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/basilikum/6793525652"
+            },
+            {
+              "label": "Bandcamp",
+              "url": "https://holytongue.bandcamp.com/album/basilikum"
+            },
+            {
+              "label": "Search YouTube Music",
+              "url": "https://music.youtube.com/search?q=Holy%20Tongue%20Basilikum",
+              "kind": "search"
+            },
+            {
+              "label": "Search Tidal",
+              "url": "https://tidal.com/search?q=Holy%20Tongue%20Basilikum",
+              "kind": "search"
+            }
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f3/45/d3/f345d310-5af3-e1c6-da0c-782c3c96572c/191400680654.png/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-23",
+          "artist": "2hollis",
+          "title": "Pirouette",
+          "format": "LP",
+          "releaseDate": "2026-11-11",
+          "releaseURL": "https://open.spotify.com/album/6TnYUZpDRbl6GiREL8Md4F",
+          "genres": [
+            "Hyperpop",
+            "Pop",
+            "Bass",
+            "Trap",
+            "Dance"
+          ],
+          "tags": [
+            "Energising",
+            "Unsettling",
+            "Brain-melting"
+          ],
+          "note": "U wanna dance? 2hollis gotchu. U wanna cry? 2hollis gotchu. U wanna geek out on the production? HE GOTCHUUUU. So much to dissect. So much to sink into. I have to come back to this a bit more but an easy top album after one listen for me.",
+          "recordLabel": "2hollis under exclusive license to Interscope Records",
+          "links": [
+            {
+              "label": "Spotify",
+              "url": "https://open.spotify.com/album/6TnYUZpDRbl6GiREL8Md4F"
+            },
+            {
+              "label": "Apple Music",
+              "url": "https://music.apple.com/za/album/pirouette/6812861964"
+            },
+            {
+              "label": "Search Bandcamp",
+              "url": "https://bandcamp.com/search?q=2hollis%20Pirouette",
+              "kind": "search"
+            },
+            {
+              "label": "Search YouTube Music",
+              "url": "https://music.youtube.com/search?q=2hollis%20Pirouette",
+              "kind": "search"
+            },
+            {
+              "label": "Search Tidal",
+              "url": "https://tidal.com/search?q=2hollis%20Pirouette",
+              "kind": "search"
+            }
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/1f/b4/dd1fb404-93e5-4259-8230-27dec2c70675/26UM1IM13151.rgb.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-12",
+          "artist": "Loukeman",
+          "title": "Sd-3",
+          "genres": [
+            "Electronic",
+            "Dance",
+            "Ambient",
+            "Sampling",
+            "Downtempo"
+          ],
+          "tags": [
+            "Immersive",
+            "Nostalgic",
+            "Relaxing",
+            "Commuting"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/47/32/00/47320002-2175-3cac-ada8-c936e66a362c/196874113424.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-04",
+          "artist": "Bleech 9:3",
+          "title": "Bleech 9:3",
+          "genres": [
+            "Punk",
+            "Post-rock",
+            "Midwest emo"
+          ],
+          "tags": [
+            "Energising",
+            "Immersive"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f7/ba/bb/f7babb23-c354-75b8-2aec-7f5d7d8ea41c/26UMGIM35329.rgb.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-07",
+          "artist": "Charli xcx",
+          "title": "Music, Fashion, Film",
+          "genres": [
+            "PC Music",
+            "Pop",
+            "Dance-pop",
+            "Indie pop",
+            "Alternative pop"
+          ],
+          "tags": [
+            "Whole-album listening",
+            "Nostalgic"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/34/bd/5c/34bd5c11-fc93-a067-f495-12293a4bb9c1/075679573865.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-09",
+          "artist": "Black Math",
+          "title": "BLOOD SWEAT SPARKLES",
+          "genres": [
+            "Garage rock",
+            "Noise rock",
+            "Progressive rock"
+          ],
+          "tags": [
+            "Energising",
+            "Shower"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/89/55/95/895595f2-8fe0-d72d-9df3-0fd0a3049c11/artwork.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-10",
+          "artist": "DJ Plead",
+          "title": "Please",
+          "genres": [
+            "Experimental Club",
+            "Ambient dub",
+            "Post-dubstep",
+            "Dabke",
+            "Shaabi"
+          ],
+          "tags": [
+            "Relaxing",
+            "Late night",
+            "Immersive"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/62/0b/ac/620bacdd-a46b-1cd5-a76d-203e79550bb9/65598.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-13",
+          "artist": "ring Noord, Sleepnet, Former",
+          "title": "Lownoise",
+          "genres": [
+            "Neurofunk",
+            "Drum & bass",
+            "Rave",
+            "Fast Club"
+          ],
+          "tags": [
+            "Energising",
+            "Production focus",
+            "Brain-melting",
+            "Unsettling"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/70/32/27/70322777-36e7-722e-9bdc-e4038ba36e99/5063857056878.png/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-14",
+          "artist": "Jacques Greene",
+          "title": "jg",
+          "genres": [
+            "Electronic",
+            "Dance",
+            "Breaks",
+            "Deconstructed club"
+          ],
+          "tags": [
+            "Late night",
+            "Headphones",
+            "Nostalgic"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/eb/76/79/eb7679d3-69b6-b842-0879-6da575841f08/5056818810152.png/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-16",
+          "artist": "DJ Python",
+          "title": "to accomplish many things",
+          "genres": [
+            "Ambient Pop",
+            "Downtempo",
+            "Experimental electronic"
+          ],
+          "tags": [
+            "Immersive",
+            "Late night"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/8f/35/8f8f359a-7fe3-a8fa-00b8-021da676284b/191404166765.png/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-17",
+          "artist": "Shygirl",
+          "title": "SWALLOW!",
+          "genres": [
+            "Breakbeat",
+            "UK bass",
+            "Dance",
+            "Experimental Pop"
+          ],
+          "tags": [
+            "Energising",
+            "Dance",
+            "Late night"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a7/54/77/a75477a8-1f9f-ffd6-37c5-774c1ceb6cfb/5056556184614_cover.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-18",
+          "artist": "Internet Girl",
+          "title": "YES",
+          "genres": [
+            "Pop Punk",
+            "Electronic",
+            "Hyperpop",
+            "Alternative hip-hop"
+          ],
+          "tags": [
+            "Production focus",
+            "Energising"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bc/ed/c2/bcedc2da-8d87-deeb-3010-593130f72ccf/612891163544.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-19",
+          "artist": "Xerxes Osborne",
+          "title": "Omnia in se redeunt",
+          "genres": [
+            "Electronic",
+            "Bass",
+            "Breaks",
+            "Dance",
+            "Ambient"
+          ],
+          "tags": [
+            "Immersive",
+            "Headphones",
+            "Late night"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/d9/18/5dd918b0-1ae3-14c7-aed3-5e9c5797a9c7/824296598122_cover.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-20",
+          "artist": "FREDDY L",
+          "title": "Roadside Assistance",
+          "genres": [
+            "Indie rock",
+            "Alternative pop",
+            "Folk",
+            "South African"
+          ],
+          "tags": [
+            "Nostalgic",
+            "Comforting"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/30/6f/34/306f34bb-7d03-d432-f6ed-d36bd46b3fbb/0.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-21",
+          "artist": "Sassy 009",
+          "title": "Dreamer+",
+          "genres": [
+            "Electronic Pop",
+            "Dream pop",
+            "Breakbeat",
+            "Downtempo",
+            "Shoegaze"
+          ],
+          "tags": [
+            "Headphones",
+            "Late night",
+            "Nostalgic"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6b/23/a0/6b23a036-9d2c-cf38-2f14-654d0d76a482/5400863194109_cover.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-22",
+          "artist": "Yoofee",
+          "title": "Green Eyes",
+          "genres": [
+            "Dubstep",
+            "Post-dubstep",
+            "Breakbeat",
+            "Electronic"
+          ],
+          "tags": [
+            "Feed the ducks",
+            "Immersive",
+            "Production focus"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/46/e1/4c/46e14c1b-362c-d5aa-4ad1-b272fdc79e99/8718723330558.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-24",
+          "artist": "Luc Veermeer",
+          "title": "Elsewhere",
+          "genres": [
+            "Breakbeat",
+            "Electronic",
+            "Dance"
+          ],
+          "tags": [
+            "Nostalgic",
+            "Commuting"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/99/f4/7499f434-3e4d-afef-faf4-024c7f92236b/4062548147049.png/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-25",
+          "artist": "Fontaines D.C.",
+          "title": "Dopamine Chamber",
+          "genres": [
+            "Post-rock",
+            "Alternative rock",
+            "Indie rock"
+          ],
+          "tags": [
+            "Shower",
+            "Commuting",
+            "Late night",
+            "Sleep"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/24/10/8c/24108c9c-845b-40f3-6175-9effb95e1d5c/191404167373.png/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-26",
+          "artist": "Lip Critic",
+          "title": "Theft World",
+          "genres": [
+            "Digital hardcore",
+            "Dance",
+            "Punk",
+            "Breakcore"
+          ],
+          "tags": [
+            "Brain-melting",
+            "Unsettling",
+            "Energising"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3b/cf/05/3bcf058c-3257-5e5e-1e60-aa1183777234/0720841306498_Cover.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-28",
+          "artist": "apolyphase",
+          "title": "patched",
+          "genres": [
+            "Bass",
+            "Jungle",
+            "Dubstep",
+            "Leftfield bass"
+          ],
+          "tags": [
+            "Energising",
+            "Studio",
+            "Headphones"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/0a/42/2d0a424c-3e57-1937-5c41-8f2ae541c052/artwork.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-29",
+          "artist": "Show Me The Body",
+          "title": "Alone Together",
+          "genres": [
+            "Hardcore punk",
+            "Noise rock",
+            "Post-hardcore",
+            "Industrial hip-hop"
+          ],
+          "tags": [
+            "Energising",
+            "Whole-album listening",
+            "Brain-melting"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/03/e3/c8/03e3c82d-cb4b-7fd0-9dd7-88e719e2b404/26CRGIM53563.rgb.jpg/640x640bb.jpg"
+        },
+        {
+          "id": "inbox-2026-30",
+          "artist": "PISS",
+          "title": "you made me / skin on linen",
+          "genres": [
+            "Noise rock",
+            "Hardcore punk",
+            "Experimental rock",
+            "Noise Punk"
+          ],
+          "tags": [
+            "Brain-melting",
+            "Unsettling",
+            "Whole-album listening"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e8/de/b7/e8deb7a4-aa6f-a232-b44f-c8b9ab1fdd2d/098787175363.png/640x640bb.jpg"
+        },
+        {
+          "id": "b7b9d0b5-b8dc-4df6-998d-4b21ede5b2f3",
+          "artist": "Genesis Owusu",
+          "title": "REDSTAR WU & THE WORLDWIDE SCOURGE",
+          "genres": [
+            "Experimental hip-hop",
+            "Neo-soul",
+            "Post-punk",
+            "Dance",
+            "Punk"
+          ],
+          "tags": [
+            "Energising",
+            "Whole-album listening",
+            "Immersive"
+          ],
+          "artworkURL": "https://coverartarchive.org/release-group/09971ea6-eb01-4eb8-aee0-126e22bf6bc0/front-1200"
+        },
+        {
+          "id": "ee439de2-fef3-41f9-a823-052c8fccc912",
+          "artist": "Andy Stott",
+          "title": "Late Loop",
+          "genres": [
+            "Ambient dub",
+            "Dark ambient",
+            "Ambient techno",
+            "Deconstructed club"
+          ],
+          "tags": [
+            "Late night",
+            "Headphones",
+            "Whole-album listening"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f8/32/aa/f832aa4d-f909-daac-947c-0ceae0c369ad/5060165488810.jpg/3000x3000bb.jpg"
+        },
+        {
+          "id": "345ac3d8-9787-443d-aa9d-f365ce9b6cce",
+          "artist": "tristesse_",
+          "title": "BIO",
+          "genres": [
+            "Electronica",
+            "Leftfield",
+            "Dream pop",
+            "Cloud rap"
+          ],
+          "tags": [
+            "Late night",
+            "Nostalgic"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/46/2f/97/462f978e-5238-a43e-2a15-b9e0b1966764/artwork.jpg/3000x3000bb.jpg"
+        },
+        {
+          "id": "832f1053-c4db-4e34-bf8d-956e7cc3e386",
+          "artist": "FJAAK",
+          "title": "FJAAK 015 - EP",
+          "genres": [
+            "Techno",
+            "Hypnotic techno",
+            "Hard techno"
+          ],
+          "tags": [
+            "Dance",
+            "Energising",
+            "Late night"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/63/95/cc/6395cc4e-4ead-998e-ec64-127c2fb690c3/885288317633.jpg/3000x3000bb.jpg"
+        },
+        {
+          "id": "c0b6ee13-18b1-422c-9f9a-8a82f135f1af",
+          "artist": "Laura Misch",
+          "title": "Lithic",
+          "genres": [
+            "Jazz",
+            "Ambient",
+            "Experimental electronic"
+          ],
+          "tags": [
+            "Late night",
+            "Relaxing",
+            "Sleep"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/60/01/10/6001100b-bde4-9a28-1bc1-9706498cdc76/5016958110413.png/3000x3000bb.jpg"
+        },
+        {
+          "id": "243b587c-dd01-4ec2-92cc-97c00c3b2486",
+          "artist": "Sega Bodega",
+          "title": "Live & Altared - EP",
+          "genres": [
+            "Downtempo",
+            "Electronic",
+            "Ambient"
+          ],
+          "tags": [
+            "Feed the ducks",
+            "Relaxing",
+            "Shower"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2c/79/ac/2c79ace9-e899-4bdf-416f-0d1f18b7f7e9/5060644138304.png/3000x3000bb.jpg"
+        },
+        {
+          "id": "6e401438-fd16-41f7-b418-f62ff3bb87d9",
+          "artist": "Joost",
+          "title": "Dutch Hardcore",
+          "genres": [
+            "Hardcore",
+            "Gabber"
+          ],
+          "tags": [
+            "Energising",
+            "Dance",
+            "Brain-melting"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ef/b7/a6/efb7a605-cfe7-9d20-3dbc-fbc6cc001367/1200214668518.jpg/3000x3000bb.jpg"
+        },
+        {
+          "id": "b1e25fcc-41a8-46d6-b0a3-a772043eb734",
+          "artist": "Lumtz",
+          "title": "tesoros",
+          "genres": [
+            "Ambient",
+            "Field recording"
+          ],
+          "tags": [
+            "Feed the ducks",
+            "Walking"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c0/68/af/c068af4e-870a-e1a1-cf59-61644d640211/3663729437655_cover.jpg/3000x3000bb.jpg"
+        },
+        {
+          "id": "c3bf4077-517b-440e-8730-eec24db380a6",
+          "artist": "the sound chalk makes",
+          "title": "Re: - EP",
+          "genres": [
+            "Ambient",
+            "Experimental electronic",
+            "Microsound",
+            "IDM"
+          ],
+          "tags": [
+            "Production focus",
+            "Late night",
+            "Studio"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ec/04/5e/ec045e68-0365-0210-dd1e-84fafdfa4adb/4699.jpg/3000x3000bb.jpg"
+        },
+        {
+          "id": "56643a18-0420-43b4-9554-b8a9f9c1acdd",
+          "artist": "Mandy, Indiana",
+          "title": "URGH",
+          "genres": [
+            "Industrial rock",
+            "Noise rock",
+            "Experimental electronic",
+            "Dance",
+            "Punk"
+          ],
+          "tags": [
+            "Energising",
+            "Late night"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/ad/06/15ad06af-36f4-978f-542c-a4c37f77c296/59392.jpg/3000x3000bb.jpg"
+        },
+        {
+          "id": "4e857760-8d98-4103-9570-e6c8555d2dbf",
+          "artist": "Arlo Parks",
+          "title": "Ambiguous Desire",
+          "genres": [
+            "Alternative R&B",
+            "Electronic Pop"
+          ],
+          "tags": [
+            "Immersive",
+            "Nostalgic"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/86/10/2a/86102a67-2d84-24f7-dd60-4c7a6846ed05/5400863205140_cover.jpg/3000x3000bb.jpg"
+        },
+        {
+          "id": "61e93248-98fd-4afd-b770-5f51f51a71b0",
+          "artist": "Clark",
+          "title": "Steep Stims II",
+          "genres": [
+            "Electronic",
+            "Dance",
+            "Breaks",
+            "Experimental Club"
+          ],
+          "tags": [
+            "Late night",
+            "Headphones",
+            "Dance",
+            "Brain-melting"
+          ],
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/66/fa/26/66fa26d4-1d1a-20e9-2ec9-ee6cfb0d0294/3663729475701_cover.jpg/1500x1500bb.jpg"
+        }
+      ],
+      "introduction": "I've always found it interesting how music becomes attached to different periods of your life. \nSometimes a record makes complete sense on the first listen, sometimes it takes months or years even. \n\nWith that said, I took it upon myself this year to really make an effort to record, take note and log the music I listen to. \n\nThese are some (not all) of the records that stuck with me throughout 2026. There is no particular sophisticated Fantano-esque criteria methodology behind this list, just a lot of listening, gut feelings and off the dome thoughts spammed into my notes. \n\nHopefully you will find something you like, wishing you (whoever you are) a wonderful 2027. :)",
+      "issueDate": "2026-12-31"
+    }
+  ]
 }
