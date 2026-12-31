@@ -28,7 +28,7 @@ GitHub is the shared workspace for the source and this living context. At the st
 ### Records Welcome refinement · 31 December 2026
 
 - The yearly collection title is left-aligned at all viewport sizes. The star sigil is replaced by the existing monochrome disc glyph. Typecheck and generated reader consistency checks passed.
-- All 32 listing release dates were checked against Apple Music catalogue records (31) and the Genesis Owusu official artist store (one). The 42-record edition is staged in the private Records Desk for live submission.
+- All 32 listing release dates were checked against Apple Music catalogue records (31) and the Genesis Owusu official artist store (one). The 42-record edition was published to main at 011e9d7f523cf5e7e87f6506b092c8c3b595414a. Vercel deployment dpl_FZhABu6AezfWcZHFQVufokDVzKKu is Ready. The live reader matched the exact approved edition byte-for-byte, and Chrome verified the heading, disc icon and working edition link at 1440px and 390px. All 33 website Node tests passed.
 
 ### Latest session · 31 December 2026 · iChoonz toolbar correction
 
