@@ -120,3 +120,8 @@ Screenshots are written to ignored `output/playwright/ichoonz/`. The current app
 | Publisher | Link remains external and is excluded from playback order and queue addition. |
 
 Files and calendar entry selected the correct feature recording and returned to the desktop when the player closed. Provider playback was checked separately. Route type generation, typecheck, all 31 Node tests, and local build passed. Lint has one pre-existing error in the Records UI state effect in `PublicDesktop.tsx` and 33 warnings. Physical iPhone, on-device keyboard/safe-area and exhaustive high-zoom/slow-network testing remain open. No production deployment.
+
+
+## Toolbar correction · 31 December 2026
+
+The desktop primary Play/Pause position applies to the actual Bandcamp control as well as app-controlled sources. The existing fixed anchor now receives the native iframe itself, retaining its identity across browse, queue, resize and mini mode. The volume slider stays visible and works with hosted audio, SoundCloud and YouTube. The Bandcamp and Mixcloud widgets have no supported in-app volume command, and Apple Music has no app bridge, so the control explicitly indicates device or player volume. Verified the live Bandcamp Brown Tint transport and its mini continuation, the YouTube alternate volume, and the browser regression suite covering control alignment and volume capability. Production hotfix `ff0b8ff9e3fab766615c00d4cdeedada3000d1bc` reached Ready on 31 December.

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { discIcon } from '@/components/player/ChamberDeck';
 import { allRecordings, collections, duration, releases, resolveRecording, songKinds, kindLabels, type LibraryTrack, type Release, type Section } from '@/lib/music-catalogue';
@@ -100,6 +100,7 @@ export function Library({ incoming, mini, onTrack }: { incoming: Recording | nul
   const [run, setRun] = useState(0);
   const [clock, setClock] = useState({ position: 0, length: 0 });
   const [volume, setVolume] = useState(1);
+  const volumeHintId = useId();
   const [menu, setMenu] = useState(false);
   const [notice, setNotice] = useState<{ text: string }>();
   const [incomingSeen, setIncomingSeen] = useState<Recording | null>(null);
@@ -125,7 +126,8 @@ export function Library({ incoming, mini, onTrack }: { incoming: Recording | nul
       const label = focus.getAttribute('aria-label');
       const opener = label && Array.from(shell.current?.querySelectorAll<HTMLElement>('[aria-label]') ?? [])
         .find(element => element.getAttribute('aria-label') === label && element.getClientRects().length);
-      (opener || shell.current?.querySelector<HTMLElement>('[data-play-key]'))?.focus({ preventScroll: true });
+      (opener || shell.current?.querySelector<HTMLElement>('[data-native-track][data-dock] iframe, [data-native-track][data-dock] button')
+        || shell.current?.querySelector<HTMLElement>('[data-play-key]'))?.focus({ preventScroll: true });
     }
   }, [view, release]);
   const current = queue.order[queue.index]?.track;
@@ -142,6 +144,8 @@ export function Library({ incoming, mini, onTrack }: { incoming: Recording | nul
   const showStage = loaded && youtube && !failed;
   const nativeAudio = loaded && (source?.media === 'Mixcloud' || source?.media === 'Apple Music' || soundcloud && showSoundCloud) && !failed;
   const nativeOnly = bandcamp || source?.media === 'Apple Music';
+  const dockBandcamp = bandcamp && loaded && !!current;
+  const volumeHint = bandcamp || source?.media === 'Mixcloud' ? 'Device volume' : source?.media === 'Apple Music' ? 'Player volume' : undefined;
   const term = searchText(query.trim());
   const categories = section === 'Songs' ? songKinds.map(kind => kindLabels[kind])
     : section === 'Radio shows' ? ['Distortion Chamber', 'Guest appearances', 'Tracks played'] : [];
@@ -366,7 +370,7 @@ export function Library({ incoming, mini, onTrack }: { incoming: Recording | nul
     if (!state && endedGeneration.current === run) return;
     if (state && endedGeneration.current === run) endedGeneration.current = -1;
     setPhase(state ? 'playing' : 'paused');
-    if (state && (soundcloud || fileAudio || nativeAudio)) controls.current?.volume(volume);
+    if (state) controls.current?.volume?.(volume);
   }
   function onError() { failPlayback(); }
   const orderButtons = <>
@@ -473,14 +477,18 @@ export function Library({ incoming, mini, onTrack }: { incoming: Recording | nul
       <div className={styles.toolbar} role="group" aria-label="Now playing controls">
         <div className={styles.buttons}>
           <button aria-label="Previous recording" disabled={previous === undefined} onClick={() => skip(-1)}><PlaybackIcon name="previous" /></button>
-          <button data-play-key="" className={styles.mainKey} disabled={!primary.enabled} aria-busy={primary.busy || undefined} aria-label={primary.label + ' recording'} onClick={togglePlayback}>
-            <PlaybackIcon name={primary.icon} /></button>
+          <button data-play-key="" className={styles.mainKey} disabled={!primary.enabled} aria-busy={primary.busy || undefined}
+            data-bc-slot={dockBandcamp ? current.href : undefined} data-bc-context={dockBandcamp ? 'dock' : undefined}
+            aria-label={dockBandcamp ? 'Focus Bandcamp playback control' : primary.label + ' recording'}
+            onFocus={dockBandcamp ? () => openProvider(false) : undefined}
+            onClick={dockBandcamp ? () => openProvider(false) : togglePlayback}>
+            {!dockBandcamp && <PlaybackIcon name={primary.icon} />}</button>
           <button aria-label="Next recording" disabled={next === undefined} onClick={() => skip(1)}><PlaybackIcon name="next" /></button>
         </div>
         <div className={styles.lcd}>
           <button className={styles.display} disabled={!current || mini || view === 'now'} onClick={() => { setMenu(false); navigate('now'); }} aria-label={'Now playing: ' + (current?.name ?? 'No track')}>
             {current && <Cover item={current}/>}<span className={styles.readout}><strong>{current?.name ?? (queue.order.length ? 'Ready to play queue' : 'No track playing')}</strong>
-              {current && <small>{current.artist}</small>}</span><span className={styles.time} aria-label="Time remaining">{failed ? 'Unavailable' : nativeOnly && loaded ? 'Native player' : time}</span>
+              {current && <small>{current.artist}</small>}</span><span className={styles.time} aria-label={nativeOnly && loaded ? 'Playback provider' : 'Time remaining'}>{failed ? 'Unavailable' : nativeOnly && loaded ? sourceName : time}</span>
           </button>
           {!!current && (soundcloud || fileAudio) && length > 0 && <input className={styles.scrub} type="range" min={0} max={length} step={1} value={Math.min(clock.position,length)}
             aria-label="Seek recording" aria-valuetext={duration(clock.position)} disabled={!loaded || failed}
@@ -492,18 +500,21 @@ export function Library({ incoming, mini, onTrack }: { incoming: Recording | nul
         <div className={styles.dockQueue}>{queueButton}</div>
         {soundcloud && source && !failed && <a className={styles.sourceCredit} href={source.href} target="_blank" rel="noreferrer">SoundCloud</a>}
         {mini && source && !soundcloud && <span className={styles.sourceCredit}>{sourceName}</span>}
-        {loaded && (soundcloud || fileAudio) && !failed && <div className={styles.audioKeys}>
-          <label title="Volume" className={styles.volume}><PlaybackIcon name="volume" /><input type="range" aria-label="Volume" min="0" max="1" step=".02" value={volume}
-            onChange={event => { const level = Number(event.target.value); setVolume(level); controls.current?.volume(level); }} /></label>
-        </div>}
+        <div className={styles.audioKeys}>
+          <label title={bandcamp ? 'Use your device volume for Bandcamp' : volumeHint ? 'Use the provider or device volume' : 'Volume'} className={styles.volume}>
+            <PlaybackIcon name="volume" /><input type="range" aria-label="Volume" aria-describedby={volumeHint ? volumeHintId : undefined}
+              min="0" max="1" step=".02" value={volume} disabled={!!volumeHint}
+              onChange={event => { const level = Number(event.target.value); setVolume(level); controls.current?.volume?.(level); }} />
+            {volumeHint && <span className={styles.volumeHint} id={volumeHintId}>{volumeHint}</span>}
+          </label>
+        </div>
       </div>
       <label className={styles.search}><span aria-hidden="true">⌕</span><input type="search" aria-label="Search library" placeholder="Search library" value={query}
         onChange={event => { releaseReturn.current = undefined; setQuery(event.target.value); setRelease(undefined); navigate('browse'); setMenu(false); resetBrowseScroll(); }} /></label>
-      <div className={styles.body} data-view={view} data-stage-open={showStage || nativeAudio || bandcamp && loaded} data-video={youtube} data-error={failed}>
-        <div className={styles.stage} data-stage="" data-native={!youtube || undefined} hidden={!showStage && !nativeAudio && !(bandcamp && loaded)}>
+      <div className={styles.body} data-view={view} data-stage-open={showStage || nativeAudio} data-video={youtube} data-error={failed}>
+        <div className={styles.stage} data-stage="" data-native={!youtube || undefined} hidden={!showStage && !nativeAudio}>
           {engine}
           {phase === 'gesture' && nativeAudio && <p className={styles.gesturePrompt} role="status">Press Play in the provider or use the transport.</p>}
-          {bandcamp && loaded && current && <div className={styles.nativeDock}><span className={styles.bcDock} data-bc-slot={current.href} data-bc-context="dock"/><span>Bandcamp · {current.name}</span></div>}
         </div>
         <nav className={styles.sidebar} data-open={menu} aria-label="Music library">
           {sections.map((name, i) => <div key={name}>{(i === 0 || i === 6) && <h2>{i === 0 ? 'Library' : 'Playlists'}</h2>}

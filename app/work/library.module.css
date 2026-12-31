@@ -24,7 +24,8 @@
 .buttons button { display:grid; place-items:center; height:32px; width:32px; border-radius:50%; color:#344333; background:linear-gradient(#f0f2e9,#cbd3c4);
   border:1px solid #879480; box-shadow:inset 0 1px #fff,0 1px 2px #56604e55; }
 .buttons svg { width:18px; height:18px; }
-.buttons .mainKey { width:44px; height:44px; color:#1f3223; }
+.buttons .mainKey { width:44px; height:44px; color:#1f3223; flex:none; }
+.buttons .mainKey[data-bc-slot] { background:transparent; border-color:transparent; box-shadow:none; }
 .mainKey svg { width:23px; height:23px; }
 .buttons button:active:not(:disabled),.navKey:active { background:#bdc8b4; box-shadow:inset 0 1px 2px #71816c; }
 .lcd { flex:1; min-width:0; position:relative; border-radius:4px; border:1px solid #657360; color:#d9e8c6; background:#293d32;
@@ -43,12 +44,14 @@
 .scrub::-moz-range-track { height:2px; background:#78916e; }
 .scrub::-moz-range-thumb { width:7px; height:7px; border:0; background:#dceaca; }
 .audioKeys:empty { display:none; }
-.audioKeys,.volume { display:flex; align-items:center; }
+.audioKeys { display:flex; align-items:center; }
 .audioKeys { flex:none; gap:8px; }
 .audioKeys svg { width:18px; height:18px; }
 .audioKeys button { display:grid; place-items:center; width:40px; height:44px; }
-.volume { gap:5px; }
-.volume input { width:clamp(40px,6cqw,80px); height:32px; accent-color:#475e42; }
+.volume { display:grid; grid-template-columns:18px clamp(40px,6cqw,80px); align-items:center; gap:0 5px; }
+.volume input { width:100%; min-width:0; height:28px; accent-color:#475e42; }
+.volume:has(.volumeHint) input { height:22px; opacity:.55; cursor:default; }
+.volumeHint { grid-column:1 / -1; color:inherit; font-size:.65rem; text-align:center; white-space:nowrap; }
 .search { grid-area:search; display:flex; align-items:center; gap:6px; min-height:36px; margin-right:12px; padding:4px 8px; color:var(--ink);
   background:#f4f5ee; border:1px solid #879381; border-radius:4px; box-shadow:inset 1px 1px 2px #b7bfac70; }
 .search input { width:100%; min-width:0; color:#283626; background:transparent; }
@@ -131,8 +134,7 @@
   .readout strong { font-size:1rem; }
   .display .readout small { font-size:.8rem; }
   .time { font-size:.77rem; }
-  .audioKeys { display:none; }
-  .shell:has(.body[data-view=now]) .audioKeys { display:flex; grid-area:credit; justify-self:start; }
+  .audioKeys { grid-area:credit; justify-self:start; }
   .body,.body[data-stage-open=true],.body[data-stage-open=true][data-view=now] {
     grid-template:"stage" auto "content" minmax(0,1fr) / minmax(0,1fr);
   }
@@ -148,16 +150,17 @@
   .library[data-current=true] .queueNotice { bottom:68px; }
 }
 .library[data-mini=true] .shell { display:flex; flex-direction:column; }
-.library[data-mini=true] :is(.search,.location,.sidebar,.lcd,.audioKeys) { display:none; }
+.library[data-mini=true] :is(.search,.location,.sidebar,.lcd) { display:none; }
 .library[data-mini=true] .content { position:absolute; inset:0; visibility:hidden; pointer-events:none; }
 .library[data-mini=true] .browser { overflow:visible; padding:0; }
 .library[data-mini=true] .browser > :not(.nativeDeck) { display:none; }
 .nativeDeck { display:contents; }
 .nativeKey[data-dock] { position:fixed; visibility:visible; pointer-events:auto; }
 .library[data-mini=true] .body { display:block; width:100%; flex:none; border:0; }
-.library[data-mini=true] .toolbar { order:2; display:grid; grid-template:"credit" 20px "keys" 46px / minmax(0,1fr); gap:2px; justify-items:center; width:100%; padding:3px; }
+.library[data-mini=true] .toolbar { order:2; display:grid; grid-template:"credit volume" 30px "keys keys" 46px / minmax(0,1fr) minmax(0,1fr); gap:2px; justify-items:center; width:100%; padding:3px; }
 .library[data-mini=true] .buttons { display:flex; grid-area:keys; gap:4px; }
 .library[data-mini=true] .sourceCredit { grid-area:credit; display:flex; min-height:20px; }
+.library[data-mini=true] .audioKeys { grid-area:volume; justify-self:center; }
 .library[data-mini=true] .dockQueue { display:none; }
 .library[data-mini=true] .buttons button { display:grid; width:44px; height:44px; }
 .library[data-mini=true] .stage :global(youtube-video) { height:200px; }
@@ -214,14 +217,11 @@
 .sourceCredit:hover { text-decoration:underline; }
 .stage > div { margin:0; }
 .stage[data-native] iframe { border:0; }
-.nativeDock { min-height:54px; display:flex; align-items:center; justify-content:center; gap:.6rem; padding:5px; color:var(--muted); font-size:.8rem; }
 .gesturePrompt { padding:4px 8px; color:var(--muted); font-size:.8rem; text-align:center; }
-.nativeDock > span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .trouble .navKey,.problem .navKey { display:inline-flex; color:var(--ink); }
 @container (max-width:40rem) {
   .toolbar .sourceCredit { min-height:20px; padding:2px 4px; }
-  .library[data-mini=true] .shell .toolbar { display:grid; grid-template:"credit" 20px "keys" 46px / minmax(0,1fr); row-gap:2px; }
-  .library[data-mini=true] .shell .audioKeys { display:none; }
+  .library[data-mini=true] .shell .toolbar { display:grid; grid-template:"credit volume" 30px "keys keys" 46px / minmax(0,1fr) minmax(0,1fr); row-gap:2px; }
   .library[data-mini=true] .toolbar .sourceCredit { justify-self:center; }
   .library[data-mini=true] .shell .buttons button { display:grid; grid-area:auto; }
   .library[data-mini=true] .shell .buttons .mainKey { width:44px; height:44px; }
@@ -299,7 +299,7 @@
 .nativeKey:focus-within { outline:2px solid #d7ecc5; outline-offset:2px; }
 .pendingKey,.nativeKey > button { position:absolute; inset:0; display:grid; place-items:center;
   background:#c3ceb8; color:#233323; font-weight:700; }
-.rowNative,.bcDock,.shelfNative { display:block; flex:none; width:44px; height:44px; }
+.rowNative,.shelfNative { display:block; flex:none; width:44px; height:44px; }
 .rowNative { align-self:center; margin:4px 6px; }
 .shelfNative { position:absolute; bottom:4px; right:4px; }
 .leadText { flex:1; min-width:6rem; }
@@ -315,7 +315,6 @@
 .headCover .artKey { opacity:0; }
 .headCover:is(:hover,:focus-visible) .artKey { opacity:1; }
 @media (hover:none) { .headCover .artKey { opacity:1; } }
-.bcDock { height:44px; width:44px; }
 .releaseActions + .tracks:empty { display:none; }
 .rowNative { display:grid; place-items:center; }
 .rowNative .number { text-align:center; }
@@ -337,7 +336,6 @@
 
 @container (40rem < width < 48rem) {
   .toolbar { gap:5px; padding-inline:6px; }
-  .audioKeys { display:none; }
   .toolbar .sourceCredit { font-size:.65rem; }
   .display { padding-inline:5px; }
 }

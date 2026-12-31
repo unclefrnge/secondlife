@@ -9,7 +9,7 @@ type WidgetEvent<T> = { on: (fn: T) => void; off: (fn: T) => void };
 type Widget = {
   ready: Promise<void>;
   play: () => Promise<unknown>; pause: () => Promise<unknown>;
-  seek: (seconds: number) => Promise<unknown>; setVolume: (fraction: number) => Promise<unknown>;
+  seek: (seconds: number) => Promise<unknown>;
   events: Record<'play' | 'pause' | 'ended' | 'error', WidgetEvent<() => void>> & {
     progress: WidgetEvent<(position: number, duration: number) => void>;
   };
@@ -51,7 +51,7 @@ export function MixcloudPlayer({ src, title, onControls, ...events }: PlayerEven
     const names = Object.keys(listeners) as (keyof typeof listeners)[];
     void widget.ready.then(() => {
       if (!active) return;
-      onControls({ play, pause, seek: seconds => { void widget.seek(seconds).catch(listeners.error); }, volume: level => { void widget.setVolume(level).catch(listeners.error); } });
+      onControls({ play, pause, seek: seconds => { void widget.seek(seconds).catch(listeners.error); } });
       for (const name of names) widget.events[name].on(listeners[name]);
       widget.events.progress.on(clock);
       attached = true;

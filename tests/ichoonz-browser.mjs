@@ -83,6 +83,7 @@ for (const [name, launch] of engines) {
       const key = page.locator('[data-play-key]');
       const group = page.getByRole('group', { name: 'Now playing controls' });
       const pane = page.locator('[class*="library-module"][class*="browser"]');
+      const volume = group.getByRole('slider', { name: 'Volume' });
       await key.waitFor({ timeout: 60000 });
       await page.waitForTimeout(1200);
       const resize = async () => {
@@ -114,6 +115,9 @@ for (const [name, launch] of engines) {
         window.originalTransportKey = el;
       });
       const anchor = await position();
+      assert.equal(await volume.isVisible(), true);
+      assert.equal(await volume.isEnabled(), true);
+      await volume.fill('0.36');
       const anchored = async (label) => {
         const now = await position();
         assert.ok(
@@ -135,6 +139,9 @@ for (const [name, launch] of engines) {
         { timeout: 15000 },
       );
       await anchored('playing');
+      await page.waitForFunction(() => Math.abs(document.querySelector('audio').volume - 0.36) < 0.001);
+      await volume.fill('0.62');
+      await page.waitForFunction(() => Math.abs(document.querySelector('audio').volume - 0.62) < 0.001);
       await key.focus();
       await pane.evaluate((el) => (el.scrollTop = el.scrollHeight));
       await anchored('scroll');
@@ -167,7 +174,9 @@ for (const [name, launch] of engines) {
       await page.getByRole('button', { name: 'Switch to mini player' }).click();
       await page.locator('[data-mini-player=true]').waitFor();
       if (!phone) await frame.evaluate((el) => el.style.removeProperty('width'));
+      await page.waitForTimeout(150);
       const mini = await position();
+      assert.equal(await volume.isVisible(), true);
       assert.ok(Math.abs(mini.x - mini.width / 2) <= 1, `mini anchor ${JSON.stringify(mini)}`);
       await key.click();
       await page.waitForFunction(
@@ -179,7 +188,11 @@ for (const [name, launch] of engines) {
         { timeout: 8000 },
       );
       const miniPlaying = await position();
-      assert.ok(Math.abs(mini.x - miniPlaying.x) <= 1 && Math.abs(mini.y - miniPlaying.y) <= 1);
+      assert.equal(await volume.inputValue(), '0.62');
+      assert.ok(
+        Math.abs(mini.x - miniPlaying.x) <= 1 && Math.abs(mini.y - miniPlaying.y) <= 1,
+        `mini ${JSON.stringify(mini)} -> ${JSON.stringify(miniPlaying)}`,
+      );
       await key.click();
       await page.getByRole('button', { name: 'Enlarge player' }).click();
       await page.locator('[data-mini=false]').waitFor();
@@ -215,13 +228,13 @@ const fakeSoundCloud = `window.testWidgets = [];
 window.SC = { Widget() {
   const handlers = {}, saved = {};
   const widget = {
-    plays: 0, pauses: 0,
+    plays: 0, pauses: 0, volume: 100,
     bind(name, callback) { handlers[name] = saved[name] = callback; },
     unbind(name) { delete handlers[name]; },
     getDuration(callback) { callback(120000); },
     play() { this.plays++; },
     pause() { this.pauses++; handlers.pause?.({}); },
-    seekTo() {}, setVolume() {},
+    seekTo() {}, setVolume(value) { this.volume = value; },
     emit(name, data = {}, stale = false) { (stale ? saved : handlers)[name]?.(data); }
   };
   window.testWidgets.push(widget);
@@ -289,6 +302,8 @@ try {
     () => document.querySelector('[data-play-key]').getAttribute('aria-label') === 'Pause recording',
   );
   assert.equal(await page.evaluate(() => window.testWidgets[2].plays), 1);
+  await controls.getByRole('slider', { name: 'Volume' }).fill('0.4');
+  assert.equal(await page.evaluate(() => window.testWidgets[2].volume), 40);
   await page
     .getByRole('button', { name: /^Pause my oh my$/i })
     .last()
@@ -374,4 +389,129 @@ try {
   await page.close();
 } finally {
   await navigationBrowser.close();
+}
+
+// Bandcamp's real control must occupy the reserved key, without reloading the active frame.
+const nativeBrowser = await chromium.launch({ channel: 'chrome', headless: true });
+try {
+  for (const width of [1200, 390]) {
+    const page = await nativeBrowser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
+    await page.route('**/*', fixtureRoute);
+    await page.route('https://bandcamp.com/EmbeddedPlayer/**', (route) =>
+      route.fulfill({
+        contentType: 'text/html',
+        body: `<button aria-label="Play" style="position:absolute;inset:0;width:42px;height:42px">▶</button>
+        <script>
+          const button = document.querySelector('button');
+          button.onclick = () => {
+            const playing = button.getAttribute('aria-label') === 'Play';
+            button.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+          };
+          setTimeout(() => parent.postMessage('playerinited', '*'), 100);
+        </script>`,
+      }),
+    );
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
+    const key = page.locator('[data-play-key]');
+    const toolbar = page.getByRole('group', { name: 'Now playing controls' });
+    const volume = toolbar.getByRole('slider', { name: 'Volume' });
+    await key.waitFor();
+    await page.waitForTimeout(1200);
+    await page.getByRole('searchbox', { name: 'Search library' }).fill('Private Number');
+    const before = await key.boundingBox();
+    const opener = page.getByRole('button', { name: 'Open player for Search results' });
+    await opener.focus();
+    await opener.press('Enter');
+    const dock = page.locator('[data-native-track][data-dock]');
+    await page.locator('[data-native-track][data-dock][data-ready=ready]').waitFor();
+    const nativeFrame = dock.locator('iframe');
+    const assertDocked = async () => {
+      await page.waitForFunction(
+        () => {
+          const anchor = document.querySelector('[data-play-key]')?.getBoundingClientRect();
+          const real = document.querySelector('[data-native-track][data-dock]')?.getBoundingClientRect();
+          return anchor && real && Math.abs(real.x - anchor.x) <= 1 && Math.abs(real.y - anchor.y) <= 1;
+        },
+        undefined,
+        { timeout: 3000 },
+      );
+      const anchor = await key.boundingBox();
+      const real = await dock.boundingBox();
+      assert.ok(Math.abs(real.x - anchor.x) <= 1 && Math.abs(real.y - anchor.y) <= 1);
+      assert.ok(Math.abs(real.width - anchor.width) <= 1 && Math.abs(real.height - anchor.height) <= 1);
+      return anchor;
+    };
+    const active = await assertDocked();
+    assert.ok(Math.abs(active.x - before.x) <= 1 && Math.abs(active.y - before.y) <= 1);
+    assert.equal(await volume.isVisible(), true);
+    assert.equal(await volume.isDisabled(), true);
+    assert.equal(await toolbar.getByText('Device volume').isVisible(), true);
+    await nativeFrame.evaluate((element) => {
+      element.dataset.testIdentity = 'original';
+    });
+    await nativeFrame.contentFrame().getByRole('button', { name: 'Play' }).click();
+    await toolbar.getByRole('button', { name: /View queue/ }).click();
+    await assertDocked();
+    await page.getByRole('button', { name: 'Switch to mini player' }).click();
+    await page.locator('[data-mini-player=true]').waitFor();
+    await assertDocked();
+    assert.equal(await nativeFrame.getAttribute('data-test-identity'), 'original');
+    assert.equal(await volume.isVisible(), true);
+    await nativeFrame.contentFrame().getByRole('button', { name: 'Pause' }).click();
+    await nativeFrame.contentFrame().getByRole('button', { name: 'Play' }).waitFor();
+    console.log('PASS native Bandcamp transport dock and device-volume indicator', width);
+    await page.close();
+  }
+} finally {
+  await nativeBrowser.close();
+}
+
+// The Mixcloud bridge does not define a volume method. Playback must keep working.
+const mixcloudBrowser = await chromium.launch({ channel: 'chrome', headless: true });
+try {
+  const page = await mixcloudBrowser.newPage({
+    viewport: { width: 1200, height: 850 },
+    reducedMotion: 'reduce',
+  });
+  const mixcloudScript = `window.Mixcloud = { PlayerWidget() {
+    const listeners = {};
+    return {
+      ready: Promise.resolve(),
+      events: Object.fromEntries(['play','pause','ended','error','progress'].map(name => [name, {
+        on(callback) { listeners[name] = callback; }, off() { delete listeners[name]; }
+      }])),
+      play() { listeners.play?.(); return Promise.resolve(); },
+      pause() { listeners.pause?.(); return Promise.resolve(); },
+      seek() { return Promise.resolve(true); }
+    };
+  }};`;
+  await page.route('**/*', fixtureRoute);
+  await page.route('https://player-widget.mixcloud.com/**', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<html></html>' }),
+  );
+  await page.route('https://widget.mixcloud.com/media/js/widgetApi.js', (route) =>
+    route.fulfill({ contentType: 'text/javascript', body: mixcloudScript }),
+  );
+  await page.addInitScript(mixcloudScript);
+  await page.goto(base, { waitUntil: 'domcontentloaded' });
+  const key = page.locator('[data-play-key]');
+  const volume = page.getByRole('slider', { name: 'Volume' });
+  await key.waitFor();
+  await page.waitForTimeout(1200);
+  await page.getByRole('searchbox', { name: 'Search library' }).fill('Bassmint Party 8');
+  await page.getByRole('button', { name: /^Play Bassmint Party 8$/i }).click();
+  await page.waitForFunction(
+    () => document.querySelector('[data-play-key]').getAttribute('aria-label') === 'Pause recording',
+  );
+  assert.equal(await volume.isDisabled(), true);
+  await key.click();
+  assert.equal(await key.getAttribute('aria-label'), 'Play recording');
+  await key.click();
+  await page.waitForFunction(
+    () => document.querySelector('[data-play-key]').getAttribute('aria-label') === 'Pause recording',
+  );
+  console.log('PASS Mixcloud play and pause without a volume API');
+  await page.close();
+} finally {
+  await mixcloudBrowser.close();
 }
