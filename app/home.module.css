@@ -195,17 +195,16 @@
 }
 
 .featured .recordsFeature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.5rem;
   min-height: 64px;
-  gap: clamp(.75rem, 3cqi, 1.25rem);
+  gap: .65rem;
   padding: .7rem clamp(.8rem, 3.8cqi, 1.5rem);
 }
-.recordsFeature .projectTitle { font-size: clamp(1.05rem, 3.6cqi, 1.4rem); line-height: 1.25; }
-
-.featured .recordsFeature { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 1.5rem; gap: .65rem; }
-.recordsFeature .projectTitle { grid-column: 2; text-align: center; }
-.recordsFeature .projectSigil { grid-column: 3; justify-self: end; margin-left: 0; }
-@media (max-width: 599px) {
-  .featured .recordsFeature { grid-template-columns: minmax(0, 1fr) 1.5rem; }
-  .recordsFeature .projectTitle { grid-column: 1; text-align: left; }
-  .recordsFeature .projectSigil { grid-column: 2; }
+.recordsFeature .projectTitle {
+  grid-column: 1;
+  text-align: left;
+  font-size: clamp(1.05rem, 3.6cqi, 1.4rem);
+  line-height: 1.25;
 }
+.recordsFeature .projectSigil { grid-column: 2; justify-self: end; margin-left: 0; }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { recordsEditions, recordsHref } from '@/lib/records-publication';
 import { FolderIcon } from '@/components/desktop/FolderIcon';
+import { PixelGlyph } from '@/components/desktop/PixelGlyph';
 import { featuredLinks, footerLinks, musicLinks } from '@/lib/home-links';
 import styles from '@/app/home.module.css';
 
@@ -30,7 +31,7 @@ export function WelcomeContent() {
         <nav className={styles.featured} aria-label="Chamber Records">
           <Link href={recordsHref(latestRecords?.slug ?? 'archive')} className={styles.recordsFeature} scroll={false}>
             <span className={styles.projectTitle}>{latestRecords?.title ?? 'some of my favourite music from 2026'}</span>
-            <span className={styles.projectSigil} aria-hidden="true">⁂</span>
+            <span className={styles.projectSigil} aria-hidden="true"><PixelGlyph name="music" size={24} /></span>
           </Link>
         </nav>
         <nav id="listen" tabIndex={-1} className={styles.directory} aria-label="Listen to FRNGE">

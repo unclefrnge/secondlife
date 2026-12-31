@@ -25,6 +25,11 @@ The application uses Next.js 16.4.6 App Router, React 18.3.1, TypeScript, Tailwi
 
 GitHub is the shared workspace for the source and this living context. At the start of development, ChatGPT/Codex fetches and integrates the latest branch commits and reads the updated context. At the end, it records decisions, implementation, verification and unfinished work, commits the changes and pushes the development branch. This applies to research/decision sessions as well as code changes. Before switching Macs, let the current session finish its push. If either checkout contains overlapping local edits, preserve and reconcile them before pushing. Local-only files and browser saves require their own transfer when needed.
 
+### Records Welcome refinement · 31 December 2026
+
+- The yearly collection title is left-aligned at all viewport sizes. The star sigil is replaced by the existing monochrome disc glyph. Typecheck and generated reader consistency checks passed.
+- All 32 listing release dates were checked against Apple Music catalogue records (31) and the Genesis Owusu official artist store (one). The 42-record edition is staged in the private Records Desk for live submission.
+
 ### Latest session · 31 December 2026 · iChoonz toolbar correction
 
 - Francois reported the live Bandcamp transport sitting below the control bar and the missing volume slider. The live native Bandcamp iframe now occupies the existing Play/Pause slot on desktop, narrow windows and mini mode. Its actual key stays in the same place and the frame keeps playback through browsing and minimise. The redundant Bandcamp strip is removed.
