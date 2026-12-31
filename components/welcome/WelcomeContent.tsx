@@ -1,8 +1,12 @@
+import Link from 'next/link';
+import { PixelGlyph } from '@/components/desktop/PixelGlyph';
+import { recordsEditions, recordsHref } from '@/lib/records-publication';
 import { FolderIcon } from '@/components/desktop/FolderIcon';
 import { featuredLinks, footerLinks, musicLinks } from '@/lib/home-links';
 import styles from '@/app/home.module.css';
 
 export function WelcomeContent() {
+  const latestRecords = [...recordsEditions].sort((a, b) => b.year - a.year)[0];
   return (
     <>
       <div className={styles.content}>
@@ -24,6 +28,16 @@ export function WelcomeContent() {
             </ul>
           </nav>
         )}
+        <nav className={styles.featured} aria-label="Chamber Records">
+          <Link href={recordsHref(latestRecords?.slug ?? 'archive')} className={styles.recordsFeature} scroll={false}>
+            <span className={styles.recordsGlyph}><PixelGlyph name="records" size={34} /></span>
+            <span className={styles.projectTitle}>
+              <small>Chamber Records{latestRecords ? ' · ' + latestRecords.records + ' records' : ''}</small>
+              {latestRecords?.title ?? 'Favourite albums'}
+            </span>
+            <span className={styles.projectSigil} aria-hidden="true">→</span>
+          </Link>
+        </nav>
         <nav id="listen" tabIndex={-1} className={styles.directory} aria-label="Listen to FRNGE">
           <ul>
             {musicLinks.map(link => (

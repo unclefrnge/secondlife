@@ -71,6 +71,10 @@ GitHub is the shared workspace for the source and this living context. At the st
 - Added optional v2 countdown presentation with the canonical rank sequence retained, plus collection-scoped listing artwork consent and direct tag editing in Desk. The reader accepts mixed ascending and descending editions. The current user's private collection preference is set to countdown with listing artwork included. Website renderer release to main remains separate.
 - CMS and website Node regression suites passed; existing public archive remains unchanged.
 
+### Welcome Records feature · 31 December 2026
+
+- Added a compact cream Chamber Records panel immediately below ALSO. It links to the most recent published edition when available and the Records archive otherwise. The Welcome frame has additional room and keeps existing music links, contact and footer. Chrome verified desktop and 390px mobile appearance and archive navigation. Type generation, typecheck, all 33 Node tests, generated reader consistency and production build passed. Production release remains separately authorised.
+
 ## Where development stands
 
 | Area | Current implementation |

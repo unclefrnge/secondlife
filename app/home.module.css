@@ -193,3 +193,13 @@
     display: inline-block;
   }
 }
+
+.featured .recordsFeature {
+  min-height: 64px;
+  gap: clamp(.75rem, 3cqi, 1.25rem);
+  padding: .7rem clamp(.8rem, 3.8cqi, 1.5rem);
+}
+.recordsGlyph { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; }
+.recordsFeature .projectTitle { font-size: clamp(1.05rem, 3.6cqi, 1.4rem); line-height: 1.25; }
+.recordsFeature .projectTitle small { margin-bottom: .2rem; font-size: .75rem; }
+.recordsFeature .projectSigil { font-size: 1.15rem; }

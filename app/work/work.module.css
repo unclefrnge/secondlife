@@ -290,7 +290,7 @@
 }
 @media (min-width: 600px) {
   .desktop[data-welcome-open='true'] .workspace .frame[data-work-window='files']:not([data-expanded='true']) {
-    --width: min(100%, 28rem); --height: min(100%, 39rem);
+    --width: min(100%, 28rem); --height: min(100%, 43rem);
     height: max-content; max-height: var(--height);
   }
 }
@@ -299,7 +299,7 @@
   .workspace .frame { --x: 0px; --y: 0px; }
   .frame[data-work-window='files'] { --height: 100%; }
   .workspace[data-files-origin='welcome'] .frame[data-work-window='files'] {
-    --height: min(100%, calc(20.25rem + 30vw), 33rem);
+    --height: min(100%, calc(24.25rem + 30vw), 37rem);
     top: 0;
   }
   .frame:not([data-mini-player]) > header { cursor: default; touch-action: auto; }
