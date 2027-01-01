@@ -5,12 +5,12 @@
       "schema": "frnge.records.edition.v2",
       "layout": "top10",
       "rankOrder": "descending",
-      "id": "e1477057-e52f-4600-a5b9-05ca7e91e3b0",
+      "id": "51787a0c-66e1-48a3-b326-0c9f94367fcf",
       "year": 2026,
       "collectionId": "b16a126a-bf6b-4f82-bdea-2e5a7539c37c",
       "slug": "some-of-my-favourite-stuff-from-2026",
       "title": "some of my favourite music from 2026",
-      "createdAt": "2027-01-01T18:02:05.053Z",
+      "createdAt": "2027-01-01T19:23:41.673Z",
       "entries": [
         {
           "id": "inbox-2026-05",
@@ -182,7 +182,7 @@
             "Production focus",
             "Revisit"
           ],
-          "note": "This album reminded me of the time when i was at builders warehouse and i spent an ominously long time looking at the different shades of paints to try and decipher what shade of dark grey to paint my room in. I think I chose the right colour swatch because i was starting at it for exactly 55 minutes.",
+          "note": "This album reminded me of the time when i was at builders warehouse and i spent an ominously long time looking at the different shades of paints to try and decipher what shade of dark grey to paint my room in. I think I chose the right colour swatch because i was staring at it for exactly 55 minutes.",
           "recordLabel": "Short Span",
           "links": [
             {
