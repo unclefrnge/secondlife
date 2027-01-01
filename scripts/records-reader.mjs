@@ -32,7 +32,7 @@ function tags(values, where) {
   if (!Array.isArray(values) || values.length > 30) fail(where + ': invalid tag list');
   values.forEach(value => string(value, 80, where, true));
 }
-const editionFields = ['schema','id','year','collectionId','slug','title','createdAt','entries','subtitle','introduction','issueDate'];
+const editionFields = ['schema','id','year','collectionId','slug','title','createdAt','entries','subtitle','introduction','issueDate','illustration'];
 const entryFields = ['id','artist','title','format','releaseDate','releaseURL','genres','tags','note','links','artworkURL','recordLabel'];
 export function validatePublication(value){return validateManifest(value)}
 function validateManifest(value,working=false) {
@@ -55,6 +55,12 @@ function validateManifest(value,working=false) {
     if ('subtitle' in e) string(e.subtitle,300,where+' subtitle');
     if ('introduction' in e) string(e.introduction,15000,where+' introduction');
     if ('issueDate' in e) date(e.issueDate,where+' issue date');
+    if ('illustration' in e) {
+      string(e.illustration,450000,where+' illustration',true);
+      if (!/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(e.illustration)) fail(where+': invalid illustration');
+      const bytes=Buffer.from(e.illustration.slice(23),'base64');
+      if(bytes.at(-2)!==255||bytes.at(-1)!==217||bytes.toString('base64')!==e.illustration.slice(23)) fail(where+': invalid illustration');
+    }
     if (!Array.isArray(e.entries)||e.entries.length<(top10&&!working?10:1)||e.entries.length>2000) fail(where+': empty or oversized edition');
     const seen = new Set();
     e.entries.forEach((r,j)=>{
@@ -120,7 +126,9 @@ function renderDocument(e,working=false){
   const top10=e.layout==='top10';
   const genres=selectOptions(e.entries.flatMap(r=>r.genres)),experiences=selectOptions(e.entries.flatMap(r=>r.tags));
   const count=e.entries.length+' '+(e.entries.length===1?'record':'records');
-  const header='<header class="editionHeader"><h1>'+esc(e.title)+'</h1><div class="editionDate">'+esc(e.issueDate?formatDate(e.issueDate):e.year)+' · '+count+'</div>'+(e.subtitle?'<p class="subtitle">'+esc(e.subtitle)+'</p>':'')+(e.introduction?'<p class="intro">'+esc(e.introduction)+'</p>':'')+'</header>';
+  const heading='<h1>'+esc(e.title)+'</h1><div class="editionDate">'+esc(e.issueDate?formatDate(e.issueDate):e.year)+' · '+count+'</div>'+(e.subtitle?'<p class="subtitle">'+esc(e.subtitle)+'</p>':'');
+  const opening=e.illustration?'<div class="illustratedHeading"><img class="editionIllustration" src="'+esc(e.illustration)+'" alt="" width="768" height="768"><div class="editionHeadingCopy">'+heading+'</div></div>':heading;
+  const header='<header class="editionHeader">'+opening+(e.introduction?'<p class="intro">'+esc(e.introduction)+'</p>':'')+'</header>';
   const controls='<div class="filterline"><label>Genre<select id="genre-filter" aria-label="Filter by genre"><option value="">All genres</option>'+genres+'</select></label><label>Fit for<select id="experience-filter" aria-label="Fit for"><option value="">Fit for…</option>'+experiences+'</select></label><button id="filter-clear" type="button" aria-label="Clear filters"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 2v5h5M2 7l4-4h6v2h2v7h-2v2H5v-2"/></svg>Clear</button></div>';
   const indexed=e.entries.map((r,i)=>[r,i]);
   const readingOrder=top10&&e.rankOrder==='descending'?[...indexed.slice(0,10).reverse(),...indexed.slice(10)]:indexed;

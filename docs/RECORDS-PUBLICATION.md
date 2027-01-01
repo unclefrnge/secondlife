@@ -57,3 +57,7 @@ The private Desk stages through a separate local reader copy. Before Top 10 can 
 ### Countdown option
 
 A v2 edition may include `rankOrder: "descending"` to render the first ten entries starting at rank ten and ending at rank one. Array order still defines ranks and the extra listings remain in their existing order after the ranked section. The absence of this optional field retains the legacy ascending presentation. Compact listings use their explicitly selected artwork, artist, title, genres and listening-experience tags.
+
+### Edition illustration · 1 January 2027
+
+An optional `illustration` field on either edition schema is a bounded square JPEG data URL supplied through Record Crate. This is the playful editorial opening image, chosen for character and clean social screenshots. It is independent of individual album covers. Desktop and medium-width readers place the illustration on the right of the title, date and subtitle. Narrow readers centre it above the title and give the paper generous horizontal and vertical spacing; the reference border indicates the screen extent. The 2026 edition uses François’s supplied monochrome barrel character on white. Future editions can replace or omit their image. Existing image-free editions retain their layout.
