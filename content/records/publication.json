@@ -5,12 +5,12 @@
       "schema": "frnge.records.edition.v2",
       "layout": "top10",
       "rankOrder": "descending",
-      "id": "51787a0c-66e1-48a3-b326-0c9f94367fcf",
+      "id": "a0eda5ac-c0dc-4586-bd9a-8e137fd864dc",
       "year": 2026,
       "collectionId": "b16a126a-bf6b-4f82-bdea-2e5a7539c37c",
       "slug": "some-of-my-favourite-stuff-from-2026",
       "title": "some of my favourite music from 2026",
-      "createdAt": "2027-01-01T19:23:41.673Z",
+      "createdAt": "2027-01-01T19:30:37.983Z",
       "entries": [
         {
           "id": "inbox-2026-05",
@@ -668,7 +668,7 @@
         {
           "id": "inbox-2026-19",
           "artist": "Xerxes Osborne",
-          "title": "Omnia in se redeunt",
+          "title": "omnia in se redeunt",
           "genres": [
             "Electronic",
             "Bass",
@@ -681,7 +681,7 @@
             "Headphones",
             "Late night"
           ],
-          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/d9/18/5dd918b0-1ae3-14c7-aed3-5e9c5797a9c7/824296598122_cover.jpg/640x640bb.jpg"
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/d9/18/5dd918b0-1ae3-14c7-aed3-5e9c5797a9c7/824296598122_cover.jpg/1500x1500bb.jpg"
         },
         {
           "id": "inbox-2026-20",
