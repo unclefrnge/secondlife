@@ -25,6 +25,11 @@ The application uses Next.js 16.4.6 App Router, React 18.3.1, TypeScript, Tailwi
 
 GitHub is the shared workspace for the source and this living context. At the start of development, ChatGPT/Codex fetches and integrates the latest branch commits and reads the updated context. At the end, it records decisions, implementation, verification and unfinished work, commits the changes and pushes the development branch. This applies to research/decision sessions as well as code changes. Before switching Macs, let the current session finish its push. If either checkout contains overlapping local edits, preserve and reconcile them before pushing. Local-only files and browser saves require their own transfer when needed.
 
+### Record Crate direct publication · 1 January 2027
+
+- Record Crate stores approved editions in its private database and stages generated public files in the sibling `frnge-reader-integration/work` project. The website checkout had remained at the previous publication. Francois explicitly approved the staged revision `1bec5356-5b75-446a-91a7-6490aa835df4` for live release, including its test subtitle. Main commit `3c90a4b57f0f5f22c2371ed6a30a65e5eb88721f` and Vercel deployment `dpl_9P3oHQjap3Ld54QnUeT78oiSg8zz` are verified live on frn.ge. The live reader matched the staged HTML byte-for-byte. The development branch incorporates that production publication.
+- The private Record Crate confirmation now offers direct live publishing or local staging, with visible confirmation controls and automatic exact-edition verification. The existing public-only projection and atomic GitHub update remain in use. The private application passed all 137 tests and an isolated Chromium test exercised direct publishing, a pending deployment and the verified live link. The website passed reader consistency, route generation, typecheck, all 33 tests and the production build. The previously recorded ESLint error remains outside this publication change.
+
 ### Records Welcome refinement · 31 December 2026
 
 - The yearly collection title is left-aligned at all viewport sizes. The star sigil is replaced by the existing monochrome disc glyph. Typecheck and generated reader consistency checks passed.
