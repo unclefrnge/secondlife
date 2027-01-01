@@ -5,12 +5,12 @@
       "schema": "frnge.records.edition.v2",
       "layout": "top10",
       "rankOrder": "descending",
-      "id": "1bec5356-5b75-446a-91a7-6490aa835df4",
+      "id": "c7c7d745-818b-40c9-ad4d-802efe082c93",
       "year": 2026,
       "collectionId": "b16a126a-bf6b-4f82-bdea-2e5a7539c37c",
       "slug": "some-of-my-favourite-stuff-from-2026",
       "title": "some of my favourite music from 2026",
-      "createdAt": "2027-01-01T17:17:17.419Z",
+      "createdAt": "2027-01-01T17:44:38.189Z",
       "entries": [
         {
           "id": "inbox-2026-05",
@@ -1030,7 +1030,7 @@
         }
       ],
       "subtitle": "meowwwwwww",
-      "introduction": "i've always found it quite wonderful and strange how music attaches itself to different periods in our lives. \nsometimes an album or an EP makes complete sense on the first listen, everything clicks, but sometimes it can take a week, months or years even (death grips for me).\n\ni usually make my top 10 albums list of a year in my notes app, hit a screenshot and post it on my story and call it for another year. so, I took it upon myself in the big '26 to really make an effort to record what i listen to, take notes, personally log the music, make private notes, public notes, feelings, genres in a central person archive. i built something really fuckin cool in the backend of this where i keep my reviews and notes stored (maybe something worth to share one day!).\n\nso anyway, here are my top 10 favourite releases from 2026, and other great listens from 2026. hopefully there is something you might have not listened to, and find a new gem for yourself. wishing you (whoever you are) a wonderful 2027! :)",
+      "introduction": "i've always found it quite wonderful and strange how music attaches itself to different periods in our lives. \nsometimes an album or an EP makes complete sense on the first listen, everything clicks, but sometimes it can take a week, months or years even (death grips for me).\n\ni usually make my top 10 albums list of a year in my notes app, hit a screenshot and post it on my story and call it for another year. so, I took it upon myself in the big '26 to really make an effort to record what i listen to, take notes, personally log the music, make private notes, public notes, feelings, genres in a central person archive. i built something really fuckin cool in the backend of this where i keep my reviews and notes stored (maybe something worth to share one day!). \n\ni owe it to music and how central it is to me as a person, the least i can do is share what shapes me as an artist, but as a person.\n\nso anywayyyy, here are my top 10 favourite releases from 2026, and other great listens from 2026. hopefully there is something you might have not listened to, and find a new gem for yourself. wishing you (whoever you are) a wonderful 2027! :)",
       "issueDate": "2026-12-31"
     }
   ]
