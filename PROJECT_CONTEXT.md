@@ -25,6 +25,11 @@ The application uses Next.js 16.4.6 App Router, React 18.3.1, TypeScript, Tailwi
 
 GitHub is the shared workspace for the source and this living context. At the start of development, ChatGPT/Codex fetches and integrates the latest branch commits and reads the updated context. At the end, it records decisions, implementation, verification and unfinished work, commits the changes and pushes the development branch. This applies to research/decision sessions as well as code changes. Before switching Macs, let the current session finish its push. If either checkout contains overlapping local edits, preserve and reconcile them before pushing. Local-only files and browser saves require their own transfer when needed.
 
+### Records screenshot mode · 1 January 2027
+
+- The camera button in the edition toolbar opens the same public reader with the `#screenshot` fragment. The standalone view removes all desktop chrome, toolbar and filters and uses a borderless white page with generous mobile margins. The complete 42-record edition is scrollable and browser Back returns to the standard reader. This adds a screenshot-friendly entry point for future editions as well.
+- Production commit `f9951091b9e0e1a92a23c7e446285921dff2d793`, Vercel deployment `dpl_5KciYDHiLD7YZdB4GnA1t71gupBu` Ready on frn.ge. Chromium verified the camera button, clean white page, image, full record count, scrolling and Back on desktop and 390px mobile in the production build and live website. Local checks also covered 320px. Website reader consistency, typecheck, 34 tests and build passed, as did all 138 private CMS tests and live publication preflight with the updated renderer.
+
 ### Records opening illustration · 1 January 2027
 
 - François supplied a square monochrome barrel character to give the blog visual character and make its opening suitable for social screenshots. Optional edition artwork sits to the right of the headline, date and subtitle on desktop and medium widths; narrow mobile readers centre it above the title with generous white space. The mobile reference border represents the screen edge. Keep the paper white and preserve the image proportions.
