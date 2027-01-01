@@ -266,6 +266,15 @@ a:hover{text-decoration-thickness:2px}
 .reader-narrow body{background:white}
 .reader-compact main{padding:1.35em 1.1em 3em}
 .reader-compact h1{font-size:2.16em}
+.illustratedHeading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,29%);gap:1.25em;align-items:start}
+.editionHeadingCopy{grid-column:1;grid-row:1;min-width:0}
+.illustratedHeading{margin-bottom:.7em}
+.reader-compact .illustratedHeading{margin-bottom:0}
+.editionIllustration{grid-column:2;grid-row:1;display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:white}
+.reader-compact .illustratedHeading{display:flex;flex-direction:column;align-items:stretch;gap:1.6em}
+.reader-compact .editionIllustration{width:58%;max-width:220px;align-self:center}
+.reader-compact .illustratedHeading h1{font-size:1.9em}
+.reader-compact main:has(.editionIllustration){padding:1.6em 10% 3.5em}
 .reader-compact .recordArtist{font-size:1.18em}
 .reader-compact .recordTitle{font-size:1.47em}
 .reader-compact .recordCover{float:none;width:100%;max-width:24rem;margin:0 0 1.2em}

@@ -170,3 +170,11 @@ test('countdown reverses only the ranked articles and keeps their original rank 
  assert.match(html,/<article id="record-7"[^>]*>.*?aria-label="Rank 7"/);
  assert.throws(()=>renderEdition({...e,rankOrder:'unknown'}));
 });
+
+test('optional edition illustration accepts a bounded JPEG and rejects unsafe image sources',()=>{
+ const e=clone().collections[0], image='data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAgDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAj/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AKpAB//Z';
+ e.illustration=image;
+ const html=renderEdition(e);assert(html.includes('<img class="editionIllustration" src="'+image+'"'));
+ assert(!renderEdition(clone().collections[0]).includes('<img class="editionIllustration"'));
+ for(const invalid of ['https://example.org/illustration.jpg','data:image/svg+xml;base64,PHN2Zz4=','data:image/jpeg;base64,/9j/AAAA',image+'A']){e.illustration=invalid;assert.throws(()=>renderEdition(e),/illustration/)}
+});
