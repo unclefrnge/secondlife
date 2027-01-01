@@ -5,12 +5,12 @@
       "schema": "frnge.records.edition.v2",
       "layout": "top10",
       "rankOrder": "descending",
-      "id": "3f07b7f0-8c69-40c9-9a95-060f097539b6",
+      "id": "1bec5356-5b75-446a-91a7-6490aa835df4",
       "year": 2026,
       "collectionId": "b16a126a-bf6b-4f82-bdea-2e5a7539c37c",
       "slug": "some-of-my-favourite-stuff-from-2026",
       "title": "some of my favourite music from 2026",
-      "createdAt": "2026-12-31T15:08:48.103Z",
+      "createdAt": "2027-01-01T17:17:17.419Z",
       "entries": [
         {
           "id": "inbox-2026-05",
@@ -305,7 +305,7 @@
               "kind": "search"
             }
           ],
-          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/21/02/68210250-8904-f4bc-ee04-754ffaa2140a/823375477723_Cover.jpg/100x100bb.jpg"
+          "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/21/02/68210250-8904-f4bc-ee04-754ffaa2140a/823375477723_Cover.jpg/3000x3000bb.jpg"
         },
         {
           "id": "inbox-2026-15",
@@ -1029,7 +1029,8 @@
           "artworkURL": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/66/fa/26/66fa26d4-1d1a-20e9-2ec9-ee6cfb0d0294/3663729475701_cover.jpg/1500x1500bb.jpg"
         }
       ],
-      "introduction": "I've always found it interesting how music becomes attached to different periods of your life. \nSometimes a record makes complete sense on the first listen, sometimes it takes months or years even. \n\nWith that said, I took it upon myself this year to really make an effort to record, take note and log the music I listen to. \n\nThese are some (not all) of the records that stuck with me throughout 2026. There is no particular sophisticated Fantano-esque criteria methodology behind this list, just a lot of listening, gut feelings and off the dome thoughts spammed into my notes. \n\nHopefully you will find something you like, wishing you (whoever you are) a wonderful 2027. :)",
+      "subtitle": "meowwwwwww",
+      "introduction": "i've always found it quite wonderful and strange how music attaches itself to different periods in our lives. \nsometimes an album or an EP makes complete sense on the first listen, everything clicks, but sometimes it can take a week, months or years even (death grips for me).\n\ni usually make my top 10 albums list of a year in my notes app, hit a screenshot and post it on my story and call it for another year. so, I took it upon myself in the big '26 to really make an effort to record what i listen to, take notes, personally log the music, make private notes, public notes, feelings, genres in a central person archive. i built something really fuckin cool in the backend of this where i keep my reviews and notes stored (maybe something worth to share one day!).\n\nso anyway, here are my top 10 favourite releases from 2026, and other great listens from 2026. hopefully there is something you might have not listened to, and find a new gem for yourself. wishing you (whoever you are) a wonderful 2027! :)",
       "issueDate": "2026-12-31"
     }
   ]
