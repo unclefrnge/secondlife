@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>some of my favourite music from 2026 · FRNGE</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<!doctype html><html id="screenshot" lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>some of my favourite music from 2026 · FRNGE</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <!--
 Copyright 2026 The Geist Project Authors (https://github.com/vercel/geist-font)
 
@@ -312,6 +312,13 @@ a:hover{text-decoration-thickness:2px}
 .reader-compact .extraRecord .recordCover{width:52px;margin:0}
 .reader-compact .links a{min-height:32px}
 .otherHeading[hidden],.extraRecord[hidden]{display:none!important}
+
+/* The root fragment opens a clean, independently scrollable editorial page. */
+html#screenshot:target{background:white;scroll-padding-top:0}
+html#screenshot:target body{background:white;max-width:none}
+html#screenshot:target #chrome,html#screenshot:target #popup,html#screenshot:target #filter-count{display:none!important}
+html#screenshot:target main{margin:0 auto;border:0;box-shadow:none;background:white}
+html#screenshot:target.reader-compact main{padding-top:1.8em;padding-inline:10%;padding-bottom:3.5em}
 
 @media print{
  html.hosted{overflow:visible}.hosted body{height:auto!important;overflow:visible;max-width:none}

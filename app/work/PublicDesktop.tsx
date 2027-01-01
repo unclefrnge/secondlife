@@ -305,6 +305,9 @@ export function PublicDesktop({ welcome }: { welcome: ReactNode }) {
               <button ref={chapterButton} type="button" title="Chapters" aria-label="Chapters" aria-expanded={chaptersOpen} onClick={() => readingTool('list')}>
                 <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 5h2m3 0h11M2 10h2m3 0h11M2 15h2m3 0h11"/></svg>
               </button>
+              <button type="button" title="Screenshot mode" aria-label="Screenshot mode" onClick={() => window.location.assign('/documents/records/' + edition.slug + '.html#screenshot')}>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 6h4l2-3h4l2 3h4v11H2z"/><circle cx="10" cy="11" r="3"/></svg>
+              </button>
               <button type="button" title="Print" aria-label="Print" onClick={() => readingTool('print')}>
                 <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 7V2h10v5M5 14H2V7h16v7h-3M5 11h10v7H5zM14 9h2"/></svg>
               </button>
